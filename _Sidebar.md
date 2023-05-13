@@ -1,4 +1,4 @@
 - [Getting Started - create your first bot](https://github.com/abdiu34567/telesun.js/wiki/Home)
 - [Bot Methods](https://github.com/abdiu34567/telesun.js/wiki/Bot-Methods)
-- [Section 3](#section3)
+- [Context Object](https://github.com/abdiu34567/telesun.js/wiki/Context-Object)
 - [Section 4](#section4)
