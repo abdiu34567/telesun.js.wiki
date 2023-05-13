@@ -3,7 +3,8 @@
 - [Context Object](https://github.com/abdiu34567/telesun.js/wiki/Context-Object)
 - [Cache Storage](https://github.com/abdiu34567/telesun.js/wiki/Cache-Storage)
 - [Create Spreadsheet](https://github.com/abdiu34567/telesun.js/wiki/Create-Spreadsheet)
-- [Bot Methods](https://github.com/abdiu34567/telesun.js/wiki/Bot-Methods)
+- [Constant Variables](https://github.com/abdiu34567/telesun.js/wiki/Constant-Variables)
+
 - [Context Object](https://github.com/abdiu34567/telesun.js/wiki/Context-Object)
 - [Cache Storage](https://github.com/abdiu34567/telesun.js/wiki/Cache-Storage)
 - [Getting Started - create your first bot](https://github.com/abdiu34567/telesun.js/wiki/Home)
