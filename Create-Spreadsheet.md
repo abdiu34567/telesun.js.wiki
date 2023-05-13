@@ -19,4 +19,4 @@
 - `sheet name` found on the bottom of page
 - sheet name is `Sheet1` (can be edited or changed)
 
-![sheetId](https://github.com/abdiu34567/telesun.js/blob/main/assets/sheet/P4.png)
+![sheetId](https://github.com/abdiu34567/telesun.js/blob/main/assets/sheet/p4.png)
