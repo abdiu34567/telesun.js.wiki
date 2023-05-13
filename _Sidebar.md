@@ -15,6 +15,6 @@
 - [Set Webhook](https://github.com/abdiu34567/telesun.js/wiki/Set-Webhook)
 - [Best-Practice](https://github.com/abdiu34567/telesun.js/wiki/Best-Practice)
 -
-- [Middleware](https://github.com/abdiu34567/telesun.js/wiki/Middleware)
+- [Problems-You-Can-Face](https://github.com/abdiu34567/telesun.js/wiki/Problems-You-Can-Face)
 - [Getting Updates](https://github.com/abdiu34567/telesun.js/wiki/Getting-Updates)
 - [Sheet Database](https://github.com/abdiu34567/telesun.js/wiki/Sheet-Database)
