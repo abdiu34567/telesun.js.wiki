@@ -2,6 +2,7 @@
 - [Bot Methods](https://github.com/abdiu34567/telesun.js/wiki/Bot-Methods)
 - [Context Object](https://github.com/abdiu34567/telesun.js/wiki/Context-Object)
 - [Cache Storage](https://github.com/abdiu34567/telesun.js/wiki/Cache-Storage)
+- [Session Storage](https://github.com/abdiu34567/telesun.js/wiki/Session-Storage)
 - [Create Spreadsheet](https://github.com/abdiu34567/telesun.js/wiki/Create-Spreadsheet)
 - [Constant Variables](https://github.com/abdiu34567/telesun.js/wiki/Constant-Variables)
 - [Getting Started - Apps script](https://github.com/abdiu34567/telesun.js/wiki/Getting-Started)
@@ -9,4 +10,4 @@
 - [Long Polling](https://github.com/abdiu34567/telesun.js/wiki/Long-Polling)
 - [Middleware](https://github.com/abdiu34567/telesun.js/wiki/Middleware)
 - [Getting Updates](https://github.com/abdiu34567/telesun.js/wiki/Getting-Updates)
-- [Session](https://github.com/abdiu34567/telesun.js/wiki/Session)
+
