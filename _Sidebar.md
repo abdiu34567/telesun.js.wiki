@@ -12,7 +12,7 @@
 - [Getting Updates](https://github.com/abdiu34567/telesun.js/wiki/Getting-Updates)
 - [Sheet Database](https://github.com/abdiu34567/telesun.js/wiki/Sheet-Database)
 -
-- [Getting Started - Apps script](https://github.com/abdiu34567/telesun.js/wiki/Getting-Started)
+- [Stage](https://github.com/abdiu34567/telesun.js/wiki/Stage)
 - [Import Telesun](https://github.com/abdiu34567/telesun.js/wiki/Import-Telesun)
 - [Long Polling](https://github.com/abdiu34567/telesun.js/wiki/Long-Polling)
 - [Middleware](https://github.com/abdiu34567/telesun.js/wiki/Middleware)
