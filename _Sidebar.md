@@ -9,4 +9,4 @@
 - [Long Polling](https://github.com/abdiu34567/telesun.js/wiki/Long-Polling)
 - [Middleware](https://github.com/abdiu34567/telesun.js/wiki/Middleware)
 - [Getting Updates](https://github.com/abdiu34567/telesun.js/wiki/Getting-Updates)
-- [Cache Storage](https://github.com/abdiu34567/telesun.js/wiki/Cache-Storage)
+- [Session](https://github.com/abdiu34567/telesun.js/wiki/Session)
