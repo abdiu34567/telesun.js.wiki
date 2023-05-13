@@ -13,7 +13,7 @@
 - [Sheet Database](https://github.com/abdiu34567/telesun.js/wiki/Sheet-Database)
 -
 - [Stage](https://github.com/abdiu34567/telesun.js/wiki/Stage)
-- [Import Telesun](https://github.com/abdiu34567/telesun.js/wiki/Import-Telesun)
+- [Set Webhook](https://github.com/abdiu34567/telesun.js/wiki/Set-Webhook)
 - [Long Polling](https://github.com/abdiu34567/telesun.js/wiki/Long-Polling)
 - [Middleware](https://github.com/abdiu34567/telesun.js/wiki/Middleware)
 - [Getting Updates](https://github.com/abdiu34567/telesun.js/wiki/Getting-Updates)
