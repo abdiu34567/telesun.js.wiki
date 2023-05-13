@@ -1,4 +1,4 @@
 - [Section 1](https://github.com/abdiu34567/telesun.js/wiki/Home)
-- [Section 2](#section2)
+- [Section 2](https://github.com/abdiu34567/telesun.js/wiki/Bot-Methods)
 - [Section 3](#section3)
 - [Section 4](#section4)
