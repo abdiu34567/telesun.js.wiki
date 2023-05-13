@@ -6,7 +6,7 @@
 - [Constant Variables](https://github.com/abdiu34567/telesun.js/wiki/Constant-Variables)
 - [Getting Started - Apps script](https://github.com/abdiu34567/telesun.js/wiki/Getting-Started)
 - [Import Telesun](https://github.com/abdiu34567/telesun.js/wiki/Import-Telesun)
-- [Getting Started - create your first bot](https://github.com/abdiu34567/telesun.js/wiki/Home)
+- [Long Polling](https://github.com/abdiu34567/telesun.js/wiki/Long-Polling)
 - [Bot Methods](https://github.com/abdiu34567/telesun.js/wiki/Bot-Methods)
 - [Context Object](https://github.com/abdiu34567/telesun.js/wiki/Context-Object)
 - [Cache Storage](https://github.com/abdiu34567/telesun.js/wiki/Cache-Storage)
