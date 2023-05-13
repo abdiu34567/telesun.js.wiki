@@ -8,5 +8,5 @@
 - [Import Telesun](https://github.com/abdiu34567/telesun.js/wiki/Import-Telesun)
 - [Long Polling](https://github.com/abdiu34567/telesun.js/wiki/Long-Polling)
 - [Middleware](https://github.com/abdiu34567/telesun.js/wiki/Middleware)
-- [Context Object](https://github.com/abdiu34567/telesun.js/wiki/Context-Object)
+- [Getting Updates](https://github.com/abdiu34567/telesun.js/wiki/Getting-Updates)
 - [Cache Storage](https://github.com/abdiu34567/telesun.js/wiki/Cache-Storage)
