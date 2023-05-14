@@ -14,5 +14,5 @@ Bot.Use((ctx)=>{
     message_id: 432,
     media: medias,
   });
-}
+})
 ```
