@@ -21,4 +21,4 @@
   - [Menu Button](https://github.com/abdiu34567/telesun.js/wiki/Menu-Button)
   - [Permissions](https://github.com/abdiu34567/telesun.js/wiki/Permissions)
   - [Inline Keyboard Markup](https://github.com/abdiu34567/telesun.js/wiki/Inline-Keyboard-Markup)
-- [Problems You Can Face](https://github.com/abdiu34567/telesun.js/wiki/Problems-You-Can-Face)
+  - [ChatAdministratorRights](https://github.com/abdiu34567/telesun.js/wiki/ChatAdministratorRights)
