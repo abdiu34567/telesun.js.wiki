@@ -2,9 +2,10 @@
 
 ```js
 //how to use menu button
-let userAbdi = "1173180004";
+Bot.Use((ctx)=>{
 let menu_button = {
   type: "commands",
 };
-ctx.setChatMenuButton({ chat_id: userAbdi, menu_button: menu_button });
+ctx.setChatMenuButton({ chat_id: ctx.chat, menu_button: menu_button });
+}
 ```
