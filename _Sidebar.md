@@ -18,7 +18,7 @@
 - [Types](https://github.com/abdiu34567/telesun.js/wiki/Available-Types)
   - [Message Entities](https://github.com/abdiu34567/telesun.js/wiki/Message-Entities)
   - [Medias](https://github.com/abdiu34567/telesun.js/wiki/Medias)
-- [Stage](https://github.com/abdiu34567/telesun.js/wiki/Stage)
+  - [Menu Button](https://github.com/abdiu34567/telesun.js/wiki/menu-button)
 - [Set Webhook](https://github.com/abdiu34567/telesun.js/wiki/Set-Webhook)
 - [Best Practice](https://github.com/abdiu34567/telesun.js/wiki/Best-Practice)
 - [Problems You Can Face](https://github.com/abdiu34567/telesun.js/wiki/Problems-You-Can-Face)
