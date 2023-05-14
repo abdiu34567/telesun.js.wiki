@@ -16,7 +16,7 @@
 - [Best Practice](https://github.com/abdiu34567/telesun.js/wiki/Best-Practice)
 - [Problems You Can Face](https://github.com/abdiu34567/telesun.js/wiki/Problems-You-Can-Face)
 
-__Types__
+## __Types__
 - [Getting Updates](https://github.com/abdiu34567/telesun.js/wiki/Getting-Updates)
 - [Sheet Database](https://github.com/abdiu34567/telesun.js/wiki/Sheet-Database)
 - [Stage](https://github.com/abdiu34567/telesun.js/wiki/Stage)
