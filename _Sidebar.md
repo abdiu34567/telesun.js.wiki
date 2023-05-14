@@ -16,7 +16,7 @@
 - [Best Practice](https://github.com/abdiu34567/telesun.js/wiki/Best-Practice)
 - [Problems You Can Face](https://github.com/abdiu34567/telesun.js/wiki/Problems-You-Can-Face)
 - [Types](https://github.com/abdiu34567/telesun.js/wiki/Available-Types)
-- [Getting Updates](https://github.com/abdiu34567/telesun.js/wiki/Getting-Updates)
+  - [Message Entities](https://github.com/abdiu34567/telesun.js/wiki/Message-Entities)
 - [Sheet Database](https://github.com/abdiu34567/telesun.js/wiki/Sheet-Database)
 - [Stage](https://github.com/abdiu34567/telesun.js/wiki/Stage)
 - [Set Webhook](https://github.com/abdiu34567/telesun.js/wiki/Set-Webhook)
