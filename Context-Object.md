@@ -63,8 +63,9 @@ ctx is an `object` containing :
    * @Returns True on success
    */
   ctx.close()
-
+```
   [sendMessage](https://core.telegram.org/bots/api#sendmessage)
+```
     /**
    * Use this method to send text messages.
    *
