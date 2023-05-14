@@ -17,7 +17,7 @@
 - [Problems You Can Face](https://github.com/abdiu34567/telesun.js/wiki/Problems-You-Can-Face)
 - [Types](https://github.com/abdiu34567/telesun.js/wiki/Available-Types)
   - [Message Entities](https://github.com/abdiu34567/telesun.js/wiki/Message-Entities)
-- [Sheet Database](https://github.com/abdiu34567/telesun.js/wiki/Sheet-Database)
+  - [Medias](https://github.com/abdiu34567/telesun.js/wiki/Medias)
 - [Stage](https://github.com/abdiu34567/telesun.js/wiki/Stage)
 - [Set Webhook](https://github.com/abdiu34567/telesun.js/wiki/Set-Webhook)
 - [Best Practice](https://github.com/abdiu34567/telesun.js/wiki/Best-Practice)
