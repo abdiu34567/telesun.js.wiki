@@ -1,25 +1,8 @@
 > refer [Message Entities](https://core.telegram.org/bots/api#messageentity) for more
 
-```js
-let userAbdi = "1173180004";
-let entities = [
-  {
-    type: "mention",
-    offset: 0,
-    length: 10,
-  },
-];
-
-ctx.sendMessage({
-  chat_id: userAbdi,
-  text: "<b>Javascript is Love</b>",
-  parse_mode: "HTML",
-  entities: entities,
-});
-```
 
 ```js
-let userAbdi = "1173180004";
+bot.Use((ctx)=>{
 let entities = [
   {
     type: "bot_command",
@@ -33,10 +16,9 @@ let entities = [
   },
 ];
 
-ctx.sendMessage({
-  chat_id: userAbdi,
-  text: "<b>Javascript is Love</b>",
+ctx.reply("Javascript is Love",{
   parse_mode: "HTML",
   entities: entities,
 });
+}
 ```
