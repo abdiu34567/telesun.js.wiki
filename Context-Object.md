@@ -64,6 +64,7 @@ ctx is an `object` containing :
    */
   ctx.close()
 
+  [sendMessage](https://core.telegram.org/bots/api#sendmessage)
     /**
    * Use this method to send text messages.
    *
