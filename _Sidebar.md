@@ -20,5 +20,5 @@
   - [Medias](https://github.com/abdiu34567/telesun.js/wiki/Medias)
   - [Menu Button](https://github.com/abdiu34567/telesun.js/wiki/Menu-Button)
   - [Permissions](https://github.com/abdiu34567/telesun.js/wiki/Permissions)
-- [Best Practice](https://github.com/abdiu34567/telesun.js/wiki/Best-Practice)
+  - [Inline Keyboard Markup](https://github.com/abdiu34567/telesun.js/wiki/Inline-Keyboard-Markup)
 - [Problems You Can Face](https://github.com/abdiu34567/telesun.js/wiki/Problems-You-Can-Face)
