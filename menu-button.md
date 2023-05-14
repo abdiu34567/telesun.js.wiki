@@ -3,9 +3,9 @@
 ```js
 //how to use menu button
 Bot.Use((ctx)=>{
-let menu_button = {
-  type: "commands",
-};
-ctx.setChatMenuButton({ chat_id: ctx.chat, menu_button: menu_button });
+  let menu_button = {
+    type: "commands",
+  };
+  ctx.setChatMenuButton({ chat_id: ctx.chat, menu_button: menu_button });
 }
 ```
