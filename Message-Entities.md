@@ -3,22 +3,22 @@
 
 ```js
 bot.Use((ctx)=>{
-let entities = [
-  {
-    type: "bot_command",
-    offset: 0,
-    length: 10,
-  },
-  {
-    type: "mention",
-    offset: 0,
-    length: 10,
-  },
-];
+  let entities = [
+    {
+      type: "bot_command",
+      offset: 0,
+      length: 10,
+    },
+    {
+      type: "mention",
+      offset: 0,
+      length: 10,
+    },
+  ];
 
-ctx.reply("Javascript is Love",{
-  parse_mode: "HTML",
-  entities: entities,
-});
-}
+  ctx.reply("Javascript is Love",{
+    parse_mode: "HTML",
+    entities: entities,
+  });
+})
 ```
