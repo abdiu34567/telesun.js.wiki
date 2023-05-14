@@ -22,3 +22,4 @@
   - [Permissions](https://github.com/abdiu34567/telesun.js/wiki/Permissions)
   - [Inline Keyboard Markup](https://github.com/abdiu34567/telesun.js/wiki/Inline-Keyboard-Markup)
   - [ChatAdministratorRights](https://github.com/abdiu34567/telesun.js/wiki/ChatAdministratorRights)
+  - [Scope](https://github.com/abdiu34567/telesun.js/wiki/Scope)
