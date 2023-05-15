@@ -29,4 +29,4 @@
   - [Google Books Preveiwer Bot](https://github.com/abdiu34567/telesun.js/wiki/Google-Books-Preveiwer-Bot) 
   - [Image Changer Bot](https://github.com/abdiu34567/telesun.js/wiki/Image-Changer-Bot)
   - [Inline Query Bot](https://github.com/abdiu34567/telesun.js/wiki/Inline-Query-Bot)
-- [Scope](https://github.com/abdiu34567/telesun.js/wiki/Scope)
+  - [Typing Bot](https://github.com/abdiu34567/telesun.js/wiki/Typing-Bot)
