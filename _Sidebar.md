@@ -28,5 +28,5 @@
   - [Command Bot](https://github.com/abdiu34567/telesun.js/wiki/Command-Bot)
   - [Google Books Preveiwer Bot](https://github.com/abdiu34567/telesun.js/wiki/Google-Books-Preveiwer-Bot) 
   - [Image Changer Bot](https://github.com/abdiu34567/telesun.js/wiki/Image-Changer-Bot)
-- [ChatAdministratorRights](https://github.com/abdiu34567/telesun.js/wiki/ChatAdministratorRights)
+  - [Inline Query Bot](https://github.com/abdiu34567/telesun.js/wiki/Inline-Query-Bot)
 - [Scope](https://github.com/abdiu34567/telesun.js/wiki/Scope)
