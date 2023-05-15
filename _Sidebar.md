@@ -24,7 +24,7 @@
   - [ChatAdministratorRights](https://github.com/abdiu34567/telesun.js/wiki/ChatAdministratorRights)
   - [Scope](https://github.com/abdiu34567/telesun.js/wiki/Scope)
 - [Old Ways](https://github.com/abdiu34567/telesun.js/wiki/Old-Ways)
-- [Medias](https://github.com/abdiu34567/telesun.js/wiki/Medias)
+- [Example Bots](https://github.com/abdiu34567/telesun.js/wiki/Example-Bots)
 - [Menu Button](https://github.com/abdiu34567/telesun.js/wiki/Menu-Button)
 - [Permissions](https://github.com/abdiu34567/telesun.js/wiki/Permissions)
 - [Inline Keyboard Markup](https://github.com/abdiu34567/telesun.js/wiki/Inline-Keyboard-Markup)
