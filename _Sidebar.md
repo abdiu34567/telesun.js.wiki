@@ -26,7 +26,7 @@
 - [Old Ways](https://github.com/abdiu34567/telesun.js/wiki/Old-Ways)
 - [Example Bots](https://github.com/abdiu34567/telesun.js/wiki/Example-Bots)
   - [Command Bot](https://github.com/abdiu34567/telesun.js/wiki/Command-Bot)
-- [Permissions](https://github.com/abdiu34567/telesun.js/wiki/Permissions)
+  - [Google Books Preveiwer Bot](https://github.com/abdiu34567/telesun.js/wiki/Google-Books-Preveiwer-Bot)
 - [Inline Keyboard Markup](https://github.com/abdiu34567/telesun.js/wiki/Inline-Keyboard-Markup)
 - [ChatAdministratorRights](https://github.com/abdiu34567/telesun.js/wiki/ChatAdministratorRights)
 - [Scope](https://github.com/abdiu34567/telesun.js/wiki/Scope)
