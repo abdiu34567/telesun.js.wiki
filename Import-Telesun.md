@@ -26,11 +26,11 @@ There is multiple ways to import library
 > **Script Id :**
 
 ```js
-1dIf0iiRfVTW4mtuemogbhHkDtolPNCjZWrpKOtnru3OgxftfbGQA7o1z
+1UevdI69IINYNsHC3la4NwzHJiIU04_evcOyfFYcDn51N6n1G2g4N5j7o
 ```
 
 ```js
-1G1iCbi5C9LZShW0zd-5qAaKCfydqJJdlhrbtkftV-7tcnqP2EMl4Logl
+1iQl_juFSmYfMs-IsA4A7PkfSOGScy1_k_xyJ7G0rMMcI5YFWZ_d3WRCl
 ```
 
 > - `copy` one of the script Id and paste on `Script Id` text input
@@ -50,4 +50,4 @@ There is multiple ways to import library
 
 ![Add](https://github.com/abdiu34567/telesun.js/blob/main/assets/G6.png)
 
-🌟💪 **congratulation**, u are now imported the library
+🌟💪 **congratulation**, u have now imported the library
