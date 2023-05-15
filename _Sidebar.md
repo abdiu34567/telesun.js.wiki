@@ -23,7 +23,7 @@
   - [Inline Keyboard Markup](https://github.com/abdiu34567/telesun.js/wiki/Inline-Keyboard-Markup)
   - [ChatAdministratorRights](https://github.com/abdiu34567/telesun.js/wiki/ChatAdministratorRights)
   - [Scope](https://github.com/abdiu34567/telesun.js/wiki/Scope)
-- [Message Entities](https://github.com/abdiu34567/telesun.js/wiki/Message-Entities)
+- [Old Ways](https://github.com/abdiu34567/telesun.js/wiki/Old-Ways)
 - [Medias](https://github.com/abdiu34567/telesun.js/wiki/Medias)
 - [Menu Button](https://github.com/abdiu34567/telesun.js/wiki/Menu-Button)
 - [Permissions](https://github.com/abdiu34567/telesun.js/wiki/Permissions)
