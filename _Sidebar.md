@@ -30,3 +30,4 @@
   - [Image Changer Bot](https://github.com/abdiu34567/telesun.js/wiki/Image-Changer-Bot)
   - [Inline Query Bot](https://github.com/abdiu34567/telesun.js/wiki/Inline-Query-Bot)
   - [Typing Bot](https://github.com/abdiu34567/telesun.js/wiki/Typing-Bot)
+  - [User Identifier Bot](https://github.com/abdiu34567/telesun.js/wiki/User-Identifier-Bot)
