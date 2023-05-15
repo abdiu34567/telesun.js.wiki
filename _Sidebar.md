@@ -32,4 +32,5 @@
   - [Typing Bot](https://github.com/abdiu34567/telesun.js/wiki/Typing-Bot)
   - [User Identifier Bot](https://github.com/abdiu34567/telesun.js/wiki/User-Identifier-Bot)
 - [Deployment](https://github.com/abdiu34567/telesun.js/wiki/Deployments)
-  - [Initial-Deployment](https://github.com/abdiu34567/telesun.js/wiki/Initial-Deployment)
+  - [Initial Deployment](https://github.com/abdiu34567/telesun.js/wiki/Initial-Deployment)
+  - [Manage Deployments](https://github.com/abdiu34567/telesun.js/wiki/Manage-Deployments)
