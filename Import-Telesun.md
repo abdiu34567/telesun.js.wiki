@@ -9,7 +9,7 @@ There is multiple ways to import library
 
 `importing source code` got better <u>performance</u> and auto completion comparing to `library token`
 
--- copy and paste the [ [source code](https://script.google.com/home/projects/1naKPHeBGcpgARUWtq7F-12VjQirwjSv4i4ESdD3hAkXQnnHYhnWiYIKQ/edit) ]⬅️ , to your script project --
+-- copy and paste the [ [source code](https://github.com/abdiu34567/telesun.js) ]⬅️ , to your script project --
 
 ⛔️ `you don't need to import library token, if you import the source code already`
 
