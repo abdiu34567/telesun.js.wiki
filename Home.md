@@ -9,6 +9,8 @@ Modern Telegram Bot API framework for App Script
 [![Telesun](https://img.shields.io/badge/telesun-v1.0-f36caf.svg?style=flat-square)](https://core.telegram.org/bots/api)
 [![English chat](https://img.shields.io/badge/English%20chat-grey?style=flat-square&logo=telegram)](https://t.me/App_Script_Js)
 
+![JavaScript](https://img.shields.io/github/languages/top/abdiu34567/Lost-and-Found)
+
 </header>
 
 ## Introduction
