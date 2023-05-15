@@ -13,7 +13,7 @@ Google sheets are :
 
 ### Getting Started
 
-> - To find spread sheet Id & Sheet Name, check [HERE](https://github.com/abdiu34567/telesun.js/blob/main/CreatSpreadsheet.md)
+> - To find spread sheet Id & Sheet Name, check [HERE](https://github.com/abdiu34567/telesun.js/wiki/Create-Spreadsheet)
 
 ---
 
