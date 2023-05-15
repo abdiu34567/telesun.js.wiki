@@ -6,9 +6,9 @@
 
 ## Getting Started
 
-- first setup [Apps script project](https://github.com/abdiu34567/telesun.js/blob/main/Getting%20Started%20With%20App%20Script.md)
+- first setup [Apps script project](https://github.com/abdiu34567/telesun.js/wiki/Getting-Started)
 - then we need `bot token` from [BotFather](https://t.me/BotFather)
-- then `import` bot library, you can follow [here](https://github.com/abdiu34567/telesun.js/blob/main/ImportingLib.md)
+- then `import` bot library, you can follow [here](https://github.com/abdiu34567/telesun.js/wiki/Import-Telesun)
 - in order for inline query to work for your bot follow :
   - `Bot Father -> /mybots -> (chose your bot) -> Bot Setting -> inline mode -> Turn inline mode on`
 
@@ -137,7 +137,7 @@ function doPost(e) {
 
 ```
 
-- Then **[Deploy](https://github.com/abdiu34567/telesun.js/tree/main/Deployments)** your code
+- Then **[Deploy](https://github.com/abdiu34567/telesun.js/wiki/Deployments)** your code
 
 <br>
 
