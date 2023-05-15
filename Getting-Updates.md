@@ -2,8 +2,8 @@
 
 There is 2 ways to get updates from your bot
 
-> - [Webhook](https://github.com/abdiu34567/telesun.js/blob/main/WebHooks.md)
-> - [Polling](https://github.com/abdiu34567/telesun.js/blob/main/LongPolling.md)
+> - [Webhook](https://github.com/abdiu34567/telesun.js/wiki/Set-Webhook)
+> - [Polling](https://github.com/abdiu34567/telesun.js/wiki/Long-Polling)
 
 How To Use :
 
