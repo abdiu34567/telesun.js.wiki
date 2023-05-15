@@ -4,7 +4,7 @@
 >
 > the bot will make a search for any specific word sent to bot
 >
-> ![Result](../../assets/example/googlebook.png)
+> ![Result](https://github.com/abdiu34567/telesun.js/blob/main/assets/example/googlebook.png)
 
 ## Getting Started
 
