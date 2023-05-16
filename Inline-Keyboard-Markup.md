@@ -1,7 +1,7 @@
 > Refer [Inline Keyboard Markup](https://core.telegram.org/bots/api#inlinekeyboardmarkup) for more
 
 ```js
-Bot.Use((ctx) => {
+bot.Use((ctx) => {
   let inlineKeyboard = {
     inline_keyboard: [
       [
@@ -28,7 +28,7 @@ Bot.Use((ctx) => {
 ```
 
 ```js
-Bot.Use((ctx) => {
+bot.Use((ctx) => {
   let inlineKeyboard2 = {
     inline_keyboard: [
       [
@@ -64,7 +64,7 @@ Bot.Use((ctx) => {
 > Refer [Reply Keyboard Markup](https://core.telegram.org/bots/api#replykeyboardmarkup) for more
 
 ```js
-Bot.Use((ctx) => {
+bot.Use((ctx) => {
   let replyKeyboard = {
     keyboard: [
       [{ text: "🧭 BOLLO" }, { text: "🧭 GENDEGARA" }],
@@ -84,7 +84,7 @@ Bot.Use((ctx) => {
 > Refer [ReplyKeyboardRemove](https://core.telegram.org/bots/api#replykeyboardremove) for more
 
 ```js
-Bot.Use((ctx) => {
+bot.Use((ctx) => {
   let removingReply = {
     remove_keyboard: true,
   };
@@ -98,7 +98,7 @@ Bot.Use((ctx) => {
 > Refer [ForceReply](https://core.telegram.org/bots/api#forcereply) for more
 
 ```js
-Bot.Use((ctx) => {
+bot.Use((ctx) => {
   let forceReply = {
     force_reply: true,
   };
