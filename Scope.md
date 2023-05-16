@@ -1,7 +1,7 @@
 > refer [scope](https://core.telegram.org/bots/api#botcommandscope) for more
 
 ```js
-Bot.Use((ctx) => {
+bot.Use((ctx) => {
   let cmd = [
     {
       command: "start",
