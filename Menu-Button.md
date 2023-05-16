@@ -2,7 +2,7 @@
 
 ```js
 //how to use menu button
-Bot.Use((ctx)=>{
+bot.Use((ctx)=>{
   let menu_button = {
     type: "commands",
   };
