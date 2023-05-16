@@ -30,12 +30,11 @@ To `set webhook` then you need to `create` and `run` the function like the follo
 function SettingWebHook() {
   // find from bot father
   let botToken = "123456789:AbCdfGhIJKlmNoQQRsTUVwxyZ";
-  Bot.Telesun(botToken);
 
   //you will found the url after you deploy your code
   let webhookUrl =
     "https://script.google.com/macros/s/AKfycbyTJNTD5HsnQMUsT-qX4AUQCd6Moex3zyf9cgdmlzly-mPxmlRlaxzt8lKhljq1zr6Ow/exec";
-  Bot.setWebHook({ url: webhookUrl });
+  Bot.setWebHook(botToken, { url: webhookUrl });
 }
 ```
 
@@ -51,9 +50,6 @@ You can `❌ delete SettingWebHook()` function once after successfully set your 
 //run this function by clicking run button and selecting deletingWebHook function
 function deletingWebHook() {
   let botToken = "123456789:AbCdfGhIJKlmNoQQRsTUVwxyZ";
-
-  Bot.Telesun(botToken);
-
-  Bot.deleteWebhook();
+  Bot.deleteWebhook(botToken);
 }
 ```
