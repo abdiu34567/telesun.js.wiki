@@ -1,7 +1,7 @@
 > refer [permissions](https://core.telegram.org/bots/api#chatpermissions) for more
 
 ```js
-Bot.Use((ctx)=>{
+bot.Use((ctx)=>{
   let group_username = '@App_Script_Js'
   let permissions	 =
      {
