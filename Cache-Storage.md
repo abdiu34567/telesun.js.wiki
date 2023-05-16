@@ -14,11 +14,15 @@ Temporary caches are time based caches, which by default will be deleted after `
 Used as :
 
 ```js
+const bot = new Bot.Telesun("your-bot-token");
+```
+
+```js
 /**
  * @param {string|number} key
  * @returns value belongs to key
  */
-Bot.TCache.get(key);
+bot.TCache.get(key);
 
 /**
  * store specific key value for a specific amount of time
@@ -27,32 +31,32 @@ Bot.TCache.get(key);
  * @param {number} [timer=10M]
  * @returns value belongs to key
  */
-Bot.TCache.set(key, value, timer);
+bot.TCache.set(key, value, timer);
 
 /**
  * retrieve multiple key value
  * @param {array} Arrayofkey
  * @returns object
  */
-Bot.TCache.getAll(Arrayofkeys);
+bot.TCache.getAll(Arrayofkeys);
 
 /**
  * store multiple key value pair specified in object
  * @param {object} Obj - object of key's and values
  */
-Bot.TCache.setAll(Obj);
+bot.TCache.setAll(Obj);
 
 /**
  * remove specific key value pair
  * @param {string|number} key - keys to be removed
  */
-Bot.TCache.remove(key);
+bot.TCache.remove(key);
 
 /**
  * remove multiple key value pair
  * @param {array} ArrayofKeys
  */
-Bot.TCache.removeAll(ArrayofKeys);
+bot.TCache.removeAll(ArrayofKeys);
 ```
 
 ### Permanent Cache
@@ -66,34 +70,34 @@ Used as :
  * @param {number|string} key
  * @returns returns value belongs to key
  */
-Bot.PCache.get(key);
+bot.PCache.get(key);
 
 /**
  * @param {string|number} key
  * @param {string|number} value
  */
-Bot.PCache.set(key, value);
+bot.PCache.set(key, value);
 
 /**
  * get single value for specified key
  * @returns Total cache
  */
-Bot.PCache.getAll();
+bot.PCache.getAll();
 
 /**
  * store multiple key value pair specified in object
  * @param {object} Obj - object of key's and values
  */
-Bot.PCache.setAll(ObjectofKeys);
+bot.PCache.setAll(ObjectofKeys);
 
 /**
  * remove specific key value pair
  * @param {string|number} key - keys to be removed
  */
-Bot.PCache.remove(key);
+bot.PCache.remove(key);
 
 /**
  * Delete complete cache
  */
-Bot.PCache.delete();
+bot.PCache.delete();
 ```
