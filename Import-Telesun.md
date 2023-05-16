@@ -26,11 +26,11 @@ There is multiple ways to import library
 > **Script Id :**
 
 ```js
-1UevdI69IINYNsHC3la4NwzHJiIU04_evcOyfFYcDn51N6n1G2g4N5j7o
+1Kfhs6aTHAdKs-Hmv14JV76mVfaYkjt66MLTmc3jAKmWhcweGnOH3b9Ir
 ```
 
 ```js
-1iQl_juFSmYfMs-IsA4A7PkfSOGScy1_k_xyJ7G0rMMcI5YFWZ_d3WRCl
+1UEBSz8k-wBSBEBZ2mZUo09k8ethHHuo3eDnf1HGF_16aHMtDFrRqS2Rh
 ```
 
 > - `copy` one of the script Id and paste on `Script Id` text input
