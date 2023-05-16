@@ -44,19 +44,19 @@ once you `import library`, then you can create the following function and `go se
 
 function WelcomeToTelesun() {
   //pass your bot token
-  Bot.Telesun(<<botToken>>);
+  const bot = new Bot.Telesun(<<botToken>>);
 
   //will executed always
-  Bot.Use((ctx) => ctx.reply("Hello World!"));
+  bot.Use((ctx) => ctx.reply("Hello World!"));
 
   //executed when <</start>> command sent to bot
-  Bot.Start((ctx)=> ctx.reply("This is start Command"))
+  bot.Start((ctx)=> ctx.reply("This is start Command"))
 
   //when <hello> message sent
-  Bot.Hears('hello', (ctx)=> ctx.reply("This is hello message"))
+  bot.Hears('hello', (ctx)=> ctx.reply("This is hello message"))
 
   //when photo sent
-  Bot.Photo((ctx)=> ctx.reply("This is photo"))
+  bot.Photo((ctx)=> ctx.reply("This is photo"))
 }
 ```
 
@@ -68,7 +68,7 @@ For additional bot examples see [examples](https://github.com/abdiu34567/telesun
 
 - **[Telegram Group](https://t.me/App_Script_Js)**
 - **[GitHub Discussions](https://github.com/abdiu34567/telesn.js/discussions)**
-- **[Telesun Json Dumper bot](https://t.me/telesun_bot)**
+- **[Documentation](https://github.com/abdiu34567/telesun.js/wiki)**
 
 <br>
 
@@ -107,14 +107,14 @@ BotFather will give you a token, something like `123456789:AbCdfGhIJKlmNoQQRsTUV
  * pass your bot token
  * connecting the bot to Telesun Library
 */
-Bot.Telesun(<<botToken>>);
+const bot = new Bot.Telesun(<<botToken>>);
 
 function doPost(){
 
  /**
   * when user send /startreg command
   */
-  Bot.Command('startreg',(ctx)=>{
+  bot.Command('startreg',(ctx)=>{
 
     //ask user to send thier username
     ctx.reply("Please type Your username ?")
@@ -139,7 +139,7 @@ function doPost(){
   ......//❌ don't remove previos codes
 
   //if stage is already username
-  Bot.Stage('username', (ctx)=>{
+  bot.Stage('username', (ctx)=>{
       //accessing message text as username
       let _Username = ctx.message().text
 
@@ -170,7 +170,7 @@ function doPost(){
   ......//❌ don't remove previos codes
 
    //if stage is already password
-  Bot.Stage('password', (ctx)=>{
+  bot.Stage('password', (ctx)=>{
 
        //accessing username from temporary session
       let _Username = Bot.TSession.getValue('username')
@@ -207,11 +207,27 @@ Then, we need to `set webhook` <br>
  */
 function settingWebhook() {
   const token = "5862849341:AAHvKz2HGq5y9NBD4B4YAsEI0X9qE";
-  Bot.Telesun(token);
+  const bot = new Bot.Telesun(token);
 
   //use your webhook url as url object parameter
-  Bot.setWebHook({ url: "https://..." });
+  bot.setWebHook({ url: "https://..." });
 }
 ```
 
 🌟💪 `Finally Check Your Bot`
+
+<br>
+
+## License
+
+The Telesun library is open-source software released under the [MIT License](https://opensource.org/licenses/MIT).
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
+Copyright (c) 2022 Abdi Urgessa
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
