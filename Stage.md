@@ -12,10 +12,13 @@ you can create your stages by using `numbers`, `strings`, and more
 
 let say you want to register users by thier `username` and `password`
 
+```js
+const bot = new Bot.Telesun("your-bot-token");
+```
 
 first ask users to type thier username and save stage as waiting for `username`
 ```js
-Bot.Text((ctx)=>{
+bot.Text((ctx)=>{
     ctx.reply('Please type your username ?')
     ctx.setStage('username')
 })
@@ -23,7 +26,7 @@ Bot.Text((ctx)=>{
 
 then after user type thier username, you can ask their password and set stage as waiting for `password`
 ```js
-Bot.Stage('username', (ctx)=>{
+bot.Stage('username', (ctx)=>{
     ctx.reply('Please type your password ?')
     ctx.setStage('password')
 })
@@ -31,7 +34,7 @@ Bot.Stage('username', (ctx)=>{
 
 finally you can finish registraion, when user send thier password
 ```js
-Bot.Stage('password', (ctx)=>{
+bot.Stage('password', (ctx)=>{
     ctx.reply('Registration succesfully completed')
 })
 ```
@@ -45,7 +48,7 @@ Stages can be used :
  * @param {*} function
 */
 
-Bot.Stage(name , (ctx)=>{})
+bot.Stage(name , (ctx)=>{})
 
 /**
  * save stage with either number or string
