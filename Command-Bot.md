@@ -24,7 +24,7 @@
 
 function doPost() {
   const token = "5862849341:AAHvKMVz2HGq5y9NBD4B4YAsEI0X9qE";
-  Bot.Telesun(token);
+  const bot = new Bot.Telesun(token);
 }
 ```
 
@@ -38,22 +38,22 @@ function doPost() {
   ...// don't remove previous codes
 
   //Executed when user sent /start command
-  Bot.Command('start',(ctx)=>{
+  bot.Command('start',(ctx)=>{
       ctx.reply('start command sent')
   })
 
   //Executed when user sent /inlinekeyboard command
-  Bot.Command('inlinekeyboard',(ctx)=>{
+  bot.Command('inlinekeyboard',(ctx)=>{
       ctx.reply('inlinekeyboard command sent')
   })
 
   //Executed when user sent /replykeyboard command
-  Bot.Command('replykeyboard',(ctx)=>{
+  bot.Command('replykeyboard',(ctx)=>{
       ctx.reply('replykeyboard command sent')
   })
 
   //Executed when user sent /hidekeyboard command
-  Bot.Command('hidekeyboard',(ctx)=>{
+  bot.Command('hidekeyboard',(ctx)=>{
       ctx.reply('hidekeyboard command sent')
   })
 }
@@ -77,7 +77,7 @@ function doPost() {
   ...// don't remove previous codes
 
   //Executed when user sent /start command
-  Bot.Command('start',(ctx)=>{
+  bot.Command('start',(ctx)=>{
       //active user first name
       let User = ctx.chat().first_name
 
@@ -94,7 +94,7 @@ function doPost() {
   })
 
   //Executed when user sent /inlinekeyboard command
-  Bot.Command('inlinekeyboard',(ctx)=>{
+  bot.Command('inlinekeyboard',(ctx)=>{
         //message to be sent
         let Message = `I Love Js, What about you ?`
 
@@ -115,7 +115,7 @@ function doPost() {
   })
 
   //Executed when user sent /replykeyboard command
-  Bot.Command('replykeyboard',(ctx)=>{
+  bot.Command('replykeyboard',(ctx)=>{
 
     //messages to send
     let Message = `I Love Js, What about you`
@@ -136,7 +136,7 @@ function doPost() {
   })
 
   //Executed when user sent /hidekeyboard command
-  Bot.Command('hidekeyboard',(ctx)=>{
+  bot.Command('hidekeyboard',(ctx)=>{
 
         //message to send
         let Message = ` Reply Keyboard hidden`
@@ -170,7 +170,7 @@ Now, Let Us `Deploy our code and make our bot live`
 
 function doPost(e) {
   const token = "5862849341:AAHvKMVz2HGq5y9NBD4B4YAsEI0X9qE";
-  Bot.Telesun(token,e);
+  const bot = new Bot.Telesun(token,e);
 
   ...//don't remove other codes
 
@@ -191,10 +191,9 @@ After, you have deployed your code and get your `webhook url` :
  */
 function settingWebhook() {
   const token = "5862849341:AAHvKMVz2H5y9NBD4B4YAsEI0X9qE";
-  Bot.Telesun(token);
 
   //use your webhook url as url object parameter
-  Bot.setWebHook({ url: "https://..." });
+  Bot.setWebHook(token, { url: "https://..." });
 }
 ```
 
