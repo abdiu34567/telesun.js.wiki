@@ -12,7 +12,7 @@ Example :
 > - create as the following codes
 > - go to your bot and send anything
 > - then go back to apps script editor and run `Polling()` function
-> - finally u will see `hello user...` message sent to your bot because, `Bot.Use()` runs at all cases
+> - finally u will see `hello user...` message sent to your bot because, `bot.Use()` runs at all cases
 
 ```js
 
