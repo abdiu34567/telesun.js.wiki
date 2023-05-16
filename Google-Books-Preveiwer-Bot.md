@@ -19,7 +19,7 @@
 
 function doPost() {
   const token = "5862849341:AAHvKMVz2HGq5y9NBD4B4YAsEI0X9qE";
-  Bot.Telesun(token);
+  const bot = new Bot.Telesun(token);
 }
 ```
 
@@ -31,7 +31,7 @@ function doPost(){
     ...//don't remove previous codes
 
     //Executes at all cases
-    Bot.Use((ctx)=>{
+    bot.Use((ctx)=>{
         ctx.reply('working..')
     })
 }
@@ -51,7 +51,7 @@ function doPost(){
 
     ...//don't remove previous codes
 
-  Bot.Use((ctx)=>{
+  bot.Use((ctx)=>{
     let query = ctx.message().text
     const books = UrlFetchApp.fetch(
       `https://www.googleapis.com/books/v1/volumes?q=${query}&key=AIzaSyARWN-E4fPF-Qqva71wyLelQtO51Ysb81Y&country=DE`
@@ -103,7 +103,7 @@ Now, Let Us `Deploy our code and make our bot live`
 
 function doPost(e) {
   const token = "5862849341:AAHvKMVz2HGq5y9NBD4B4YAsEI0X9qE";
-  Bot.Telesun(token,e);
+  const bot = new Bot.Telesun(token,e);
 
   ...//don't remove other codes
 
@@ -124,10 +124,9 @@ After, you have deployed your code and get your `webhook url` :
  */
 function settingWebhook() {
   const token = "5862849341:AAHvKMVzGq5y9NBD4B4YAsEI0X9qE";
-  Bot.Telesun(token);
 
   //use your webhook url as url object parameter
-  Bot.setWebHook({ url: "https://..." });
+  Bot.setWebHook(token, { url: "https://..." });
 }
 ```
 
