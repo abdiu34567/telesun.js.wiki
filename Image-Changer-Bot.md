@@ -17,7 +17,7 @@
 
 function doPost() {
   const token = "5862849341:AAHvKMVz2HGq5y9NBD4B4YAsEI0X9qE";
-  Bot.Telesun(token);
+  const bot = new Bot.Telesun(token);
 }
 ```
 
@@ -32,7 +32,7 @@ function doPost() {
 
   //when /start command sent to bot
 
-  Bot.Start((ctx)=>{
+  bot.Start((ctx)=>{
 
     //photo from online to send to bot
     let photo = 'https://www.solvetic.com/uploads/monthly_11_2014/tutorials-2308-0-91146200-1417046587.jpg'
@@ -75,13 +75,13 @@ function doPost() {
   ...// don't remove previous codes
 
   //if clicked on 'next' inline keyboard
-  Bot.Action('next',(ctx)=>{
+  bot.Action('next',(ctx)=>{
     ctx.reply('this is next command')
 
   })
 
   //if clicked on 'prev' inline keyboard
-  Bot.Action('prev',(ctx)=>{
+  bot.Action('prev',(ctx)=>{
     ctx.reply('this is prev inline keyboard')
 
   })
@@ -105,7 +105,7 @@ function doPost() {
   ...// don't remove previous codes
 
   //if clicked on 'next' inline keyboard
-  Bot.Action('next',(ctx)=>{
+  bot.Action('next',(ctx)=>{
     let media = {
         type: "photo",
         media:
@@ -132,7 +132,7 @@ function doPost() {
   })
 
   //if clicked on 'prev' inline keyboard
-  Bot.Action('prev',(ctx)=>{
+  bot.Action('prev',(ctx)=>{
     let media = {
         type: "photo",
         media:
@@ -179,7 +179,7 @@ Now, Let Us `Deploy our code and make our bot live`
 
 function doPost(e) {
   const token = "5862849341:AAHvKMVz2HGq5y9NBD4B4YAsEI0X9qE";
-  Bot.Telesun(token,e);
+  const bot = new Bot.Telesun(token,e);
 
   ...//don't remove other codes
 
@@ -200,10 +200,9 @@ After, you have deployed your code and get your `webhook url` :
  */
 function settingWebhook() {
   const token = "5862849341:AAHvKz2HGq5y9NBD4B4YAsEI0X9qE";
-  Bot.Telesun(token);
 
   //use your webhook url as url object parameter
-  Bot.setWebHook({ url: "https://..." });
+  Bot.setWebHook(token, { url: "https://..." });
 }
 ```
 
