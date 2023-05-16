@@ -2,7 +2,7 @@
 
 
 ```js
-Bot.Use((ctx)=>{
+bot.Use((ctx)=>{
   let entities = [
     {
       type: "bot_command",
