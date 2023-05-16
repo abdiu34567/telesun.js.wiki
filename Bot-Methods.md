@@ -5,95 +5,99 @@ Bot is a default `identifier` name to access the following functions in Telesun 
 > you can change the `identifier` name from `Bot` to anything you like
 
 ```js
+const bot = new Bot.Telesun("your-bot-token");
+```
+
+```js
 //Execute at all cases
-Bot.Use((ctx)=>{...})
+bot.Use((ctx)=>{...})
 
 //Executes on /start command
-Bot.Start((ctx)=>{...})
+bot.Start((ctx)=>{...})
 
 //Executes when <hello> message sent to bot
-Bot.Hears('hello',(ctx)=>{...})
+bot.Hears('hello',(ctx)=>{...})
 
 //Executes on /help command
-Bot.Help((ctx)=>{...})
+bot.Help((ctx)=>{...})
 
 //Executes on any Message
-Bot.Message((ctx)=>{...})
+bot.Message((ctx)=>{...})
 
 //Executes on any inline keyboard clicked
-Bot.Cbquery((ctx)=>{...})
+bot.Cbquery((ctx)=>{...})
 
 //Executed when mykeyboard inline keyboard clicked
-Bot.Action('mykeyboard',(ctx)=>{...})
+bot.Action('mykeyboard',(ctx)=>{...})
 
 //Executes when contact sent
-Bot.Contact((ctx)=>{...})
+bot.Contact((ctx)=>{...})
 
 //Executes on searching for inline queries
-Bot.Inline_query((ctx)=>{...})
+bot.Inline_query((ctx)=>{...})
 
 //Executes on any photo sent
-Bot.Photo((ctx)=>{...})
+bot.Photo((ctx)=>{...})
 
 //Executes on any video sent
-Bot.Video((ctx)=>{...})
+bot.Video((ctx)=>{...})
 
 //Executes on any voice sent
-Bot.Voice((ctx)=>{...})
+bot.Voice((ctx)=>{...})
 
 //Executes on any document sent
-Bot.Document((ctx)=>{...})
+bot.Document((ctx)=>{...})
 
 //Executes on any audio sent
-Bot.Audio((ctx)=>{...})
+bot.Audio((ctx)=>{...})
 
 //Executes on any Text sent
-Bot.Text((ctx)=>{...})
+bot.Text((ctx)=>{...})
 
 //Executes on any sticker sent
-Bot.Stiker((ctx)=>{...})
+bot.Stiker((ctx)=>{...})
 
 //Executes on any commands sent
-Bot.Commands((ctx)=>{...})
+bot.Commands((ctx)=>{...})
 
 //Executes on hello command only
-Bot.Command('hello',(ctx)=>{...})
+bot.Command('hello',(ctx)=>{...})
 
 //Executes on username stage only
-Bot.Stage('username', (ctx)=>{...})
+bot.Stage('username', (ctx)=>{...})
 
 //Executes on any Edited messages
-Bot.Edited_message((ctx)=>{})
+bot.Edited_message((ctx)=>{})
 
 //Executes on any channel post
-Bot.Channel_post((ctx)=>{})
+bot.Channel_post((ctx)=>{})
 
 //Executes on any edited channel posts
-Bot.Edited_channel_post((ctx)=>{})
+bot.Edited_channel_post((ctx)=>{})
 
 //Executes on any chosen inline result
-Bot.Chosen_inline_result((ctx)=>{})
+bot.Chosen_inline_result((ctx)=>{})
 
 //Executes on shipping query
-Bot.Shipping_query((ctx)=>{}))
+bot.Shipping_query((ctx)=>{}))
 
 //Executes on pre checkout query
-Bot.Pre_checkout_query((ctx)=>{})
+bot.Pre_checkout_query((ctx)=>{})
 
 //Executes on Poll sent by bots
-Bot.Poll((ctx)=>{})
+bot.Poll((ctx)=>{})
 
 //Executes on answered poll
-Bot.Poll_answer((ctx)=>{})
+bot.Poll_answer((ctx)=>{})
 
 //Executes on when bot is blocker or unblocked on chats
-Bot.My_chat_member((ctx)=>{})
+bot.My_chat_member((ctx)=>{})
 
 //Executes when a chat member's status was updated in a chat
-Bot.Chat_member((ctx)=>{})
+bot.Chat_member((ctx)=>{})
 
 //Executes when request to join the chat has been sent
-Bot.Chat_join_request((ctx)=>{})
+bot.Chat_join_request((ctx)=>{})
 ```
 
 ### Use()
@@ -113,13 +117,13 @@ Bot.Chat_join_request((ctx)=>{})
 /**
  * Executes when user type <hello> on bot
  */
-Bot.Hears('hello',(ctx)=>{...})
+bot.Hears('hello',(ctx)=>{...})
 
 /**regex*/
-Bot.Hears(/hello/,(ctx)=>{...})
+bot.Hears(/hello/,(ctx)=>{...})
 
 /**array as string*/
-Bot.Hears(['hello', 'hi'],(ctx)=>{...})
+bot.Hears(['hello', 'hi'],(ctx)=>{...})
 ```
 
 > ### Help()
@@ -142,13 +146,13 @@ Bot.Hears(['hello', 'hi'],(ctx)=>{...})
 /**
  * Executes only when mykeyboard clicked
 */
-Bot.Action('mykeyboard',(ctx)=>{...})
+bot.Action('mykeyboard',(ctx)=>{...})
 
 /**regex*/
-Bot.Action(/mykeyboard/,(ctx)=>{...})
+bot.Action(/mykeyboard/,(ctx)=>{...})
 
 /**array as string*/
-Bot.Action(['mykeyboard', 'secondkbd'],(ctx)=>{...})
+bot.Action(['mykeyboard', 'secondkbd'],(ctx)=>{...})
 ```
 
 > ### Contact()
@@ -201,13 +205,13 @@ Bot.Action(['mykeyboard', 'secondkbd'],(ctx)=>{...})
  * Executed when user sent /mycommand command
 */
 
-Bot.Command('mycommand',(ctx)=>{...})
+bot.Command('mycommand',(ctx)=>{...})
 
 /**regex*/
-Bot.Command(/mycommand/,(ctx)=>{...})
+bot.Command(/mycommand/,(ctx)=>{...})
 
 /**array as string*/
-Bot.Command(['mycommand', 'command2'],(ctx)=>{...})
+bot.Command(['mycommand', 'command2'],(ctx)=>{...})
 
 ```
 
@@ -220,7 +224,7 @@ Bot.Command(['mycommand', 'command2'],(ctx)=>{...})
 /**
  * Executes if username string is saved as stage
 */
-Bot.Stage('username', (ctx)=>{...})
+bot.Stage('username', (ctx)=>{...})
 ```
 
 💪 **if you like us to add some more methods, then contact [`--ME--`](https://t.me/Me_abd)**
