@@ -16,11 +16,11 @@ Example :
 
 ```js
 
-Bot.Telesun(<<bottoken>>)
+const bot = new Bot.Telesun(<<bottoken>>)
 
 function Polling(){
 
-    Bot.Use((ctx)=>ctx.reply('hello user...'))
+    bot.Use((ctx)=>ctx.reply('hello user...'))
 }
 
 ```
