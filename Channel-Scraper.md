@@ -11,3 +11,5 @@
 ## Source Code
 
 - Check source code here: 👉 **[--- Source Code ---](https://docs.google.com/spreadsheets/d/1qPFiOsnsnsJDUEariUVqQRc3ZU3uucNQEwnz7FBuZ1w/edit?usp=sharing)**
+
+If you don't see the source code, then find the <u><b>Extension</b></u> tab and open the <b>Apps script</b>
