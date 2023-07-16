@@ -25,6 +25,7 @@
   - [Scope](https://github.com/abdiu34567/telesun.js/wiki/Scope)
 - [Old Ways](https://github.com/abdiu34567/telesun.js/wiki/Old-Ways)
 - [Example Bots](https://github.com/abdiu34567/telesun.js/wiki/Example-Bots)
+  - [Json Dumper Bot](https://github.com/abdiu34567/telesun.js/wiki/Json-Dumper-Bot) 
   - [Command Bot](https://github.com/abdiu34567/telesun.js/wiki/Command-Bot)
   - [Google Books Preveiwer Bot](https://github.com/abdiu34567/telesun.js/wiki/Google-Books-Preveiwer-Bot) 
   - [Image Changer Bot](https://github.com/abdiu34567/telesun.js/wiki/Image-Changer-Bot)
