@@ -66,34 +66,34 @@ Used as :
  * @param {number|string} key
  * @returns returns value belongs to key
  */
-Bot.PCache.get(key);
+Bot.PCache.getCacheValue(key);
 
 /**
  * @param {string|number} key
  * @param {string|number} value
  */
-Bot.PCache.set(key, value);
+Bot.PCache.setCacheValue(key, value);
 
 /**
  * get single value for specified key
  * @returns Total cache
  */
-Bot.PCache.getAll();
+Bot.PCache.getCache();
 
 /**
  * store multiple key value pair specified in object
  * @param {object} Obj - object of key's and values
  */
-Bot.PCache.setAll(ObjectofKeys);
+Bot.PCache.setCacheValues(ObjectofKeys);
 
 /**
  * remove specific key value pair
  * @param {string|number} key - keys to be removed
  */
-Bot.PCache.remove(key);
+Bot.PCache.removeCacheValue(key);
 
 /**
  * Delete complete cache
  */
-Bot.PCache.delete();
+Bot.PCache.deleteCache();
 ```
