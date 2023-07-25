@@ -15,17 +15,17 @@ ctx.api;
 /**
  * @returns message content from updated api body
  */
-ctx.message();
+ctx.message;
 
 /**
  * @returns chat content from updated api body
  */
-ctx.chat();
+ctx.chat;
 
 /**
  * @returns from content from updated api body
  */
-ctx.from();
+ctx.from;
 
 /**
  * @returns Saved Stage of active user
