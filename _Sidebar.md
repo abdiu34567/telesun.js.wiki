@@ -20,7 +20,7 @@
   - [Medias](https://github.com/abdiu34567/telesun.js/wiki/Medias)
   - [Menu Button](https://github.com/abdiu34567/telesun.js/wiki/Menu-Button)
   - [Permissions](https://github.com/abdiu34567/telesun.js/wiki/Permissions)
-  - [Keyboard Markup](https://github.com/abdiu34567/telesun.js/wiki/Inline-Keyboard-Markup)
+  - [Keyboard Markup](https://github.com/abdiu34567/telesun.js/wiki/Keyboard-Markup)
   - [ChatAdministratorRights](https://github.com/abdiu34567/telesun.js/wiki/ChatAdministratorRights)
   - [Scope](https://github.com/abdiu34567/telesun.js/wiki/Scope)
 - [Old Ways](https://github.com/abdiu34567/telesun.js/wiki/Old-Ways)
