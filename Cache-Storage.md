@@ -18,7 +18,7 @@ Used as :
  * @param {string|number} key
  * @returns value belongs to key
  */
-Bot.TCache.get(key);
+Bot.TCache.getCacheValue(key);
 
 /**
  * store specific key value for a specific amount of time
@@ -27,32 +27,32 @@ Bot.TCache.get(key);
  * @param {number} [timer=10M]
  * @returns value belongs to key
  */
-Bot.TCache.set(key, value, timer);
+Bot.TCache.setCacheValue(key, value, timer);
 
 /**
  * retrieve multiple key value
  * @param {array} Arrayofkey
  * @returns object
  */
-Bot.TCache.getAll(Arrayofkeys);
+Bot.TCache.getCacheValues(Arrayofkeys);
 
 /**
  * store multiple key value pair specified in object
  * @param {object} Obj - object of key's and values
  */
-Bot.TCache.setAll(Obj);
+Bot.TCache.setCacheValues(Obj);
 
 /**
  * remove specific key value pair
  * @param {string|number} key - keys to be removed
  */
-Bot.TCache.remove(key);
+Bot.TCache.removeCacheValue(key);
 
 /**
  * remove multiple key value pair
  * @param {array} ArrayofKeys
  */
-Bot.TCache.removeAll(ArrayofKeys);
+Bot.TCache.removeCacheValues(ArrayofKeys);
 ```
 
 ### Permanent Cache
