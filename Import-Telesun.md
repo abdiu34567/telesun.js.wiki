@@ -1,17 +1,5 @@
 ## Imporing Library
 
-There is multiple ways to import library
-
-- by `importing source code`
-- by using `library token`
-
-### Importing by Source Code
-
-`importing source code` got better <u>performance</u> and auto completion comparing to `library token`
-
--- copy and paste the [ [source code](https://github.com/abdiu34567/telesun.js) ]⬅️ , to your script project --
-
-⛔️ `you don't need to import library token, if you import the source code already`
 
 ### Importing by Library Token
 
