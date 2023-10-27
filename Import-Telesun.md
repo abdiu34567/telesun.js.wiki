@@ -1,8 +1,6 @@
 ## Imporing Library
 
 
-### Importing by Library Token
-
 > - Click on The `+` button in the right side of `libraries`
 
 ---
