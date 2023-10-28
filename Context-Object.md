@@ -72,1495 +72,1529 @@ ctx.close();
  * Send a text message.
  */
 ctx.sendMessage({
-  chat_id: 123456789,                 // Required: Unique identifier for the chat or channel (e.g., 123456789)
-  text: "Hello, World!",             // Required: The text message (1-4096 characters) (e.g., "Hello, World!")
-  message_thread_id: 987654321,      // Optional: Unique identifier for forum topics (for supergroups) (e.g., 987654321)
-  reply_markup: {                    // Optional: Custom keyboard or user instructions (e.g., { "keyboard": [["Option 1", "Option 2"]] })
-    keyboard: [["Option 1", "Option 2"]]
+  chat_id: 123456789, // Required: Unique identifier for the chat or channel (e.g., 123456789)
+  text: "Hello, World!", // Required: The text message (1-4096 characters) (e.g., "Hello, World!")
+  message_thread_id: 987654321, // Optional: Unique identifier for forum topics (for supergroups) (e.g., 987654321)
+  reply_markup: {
+    // Optional: Custom keyboard or user instructions (e.g., { "keyboard": [["Option 1", "Option 2"]] })
+    keyboard: [["Option 1", "Option 2"]],
   },
-  parse_mode: "HTML",                // Optional: Text formatting mode (e.g., "HTML")
-  entities: [                        // Optional: Special text entities (e.g., [{ "type": "bold", "offset": 0, "length": 5 }])
-    { type: "bold", offset: 0, length: 5 }
+  parse_mode: "HTML", // Optional: Text formatting mode (e.g., "HTML")
+  entities: [
+    // Optional: Special text entities (e.g., [{ "type": "bold", "offset": 0, "length": 5 }])
+    { type: "bold", offset: 0, length: 5 },
   ],
-  disable_web_page_preview: true,    // Optional: Disable link previews (e.g., true)
-  disable_notification: false,      // Optional: Send the message silently (no sound notification) (e.g., false)
-  protect_content: true,             // Optional: Prevent forwarding and saving the message (e.g., true)
-  reply_to_message_id: 1234,         // Optional: ID of the original message if it's a reply (e.g., 1234)
-  allow_sending_without_reply: true  // Optional: Send the message even if the replied-to message is not found (e.g., true)
+  disable_web_page_preview: true, // Optional: Disable link previews (e.g., true)
+  disable_notification: false, // Optional: Send the message silently (no sound notification) (e.g., false)
+  protect_content: true, // Optional: Prevent forwarding and saving the message (e.g., true)
+  reply_to_message_id: 1234, // Optional: ID of the original message if it's a reply (e.g., 1234)
+  allow_sending_without_reply: true, // Optional: Send the message even if the replied-to message is not found (e.g., true)
 });
 ```
 
 [**forwardMessage**](https://core.telegram.org/bots/api#forwardmessage)
 
 ```js
-    /**
-   * Use this method to forward messages of any kind. Service messages can't be forwarded
-   *
-   *
-   * @param {object} Param - Object Parameter to forward message
-   * @param {string} Param.chat_id - Unique identifier for the target chat or username of the target
-   * @param {string} Param.from_chat_id - Unique identifier for the chat where the original message was sent
-   * @param {number} Param.message_id - Message identifier in the chat specified in from_chat_id
-   * @param {number} [Param.message_thread_id] - Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
-   * @param {boolean} [Param.disable_notification] - Sends the message silently. Users will receive a notification with no sound
-   * @param {boolean} [Param.protect_content] - Protects the contents of the forwarded message from forwarding and saving
-   * @returns the sent Message
-   */
-  ctx.forwardMessage({chat_id:?, from_chat_id:?, message_id:?,...})
+/**
+ * Forward a message.
+ */
+ctx.forwardMessage({
+  chat_id: "TargetChat", // Unique identifier for the target chat or username (e.g., 'TargetChat')
+  from_chat_id: "SourceChat", // Unique identifier for the chat where the original message was sent (e.g., 'SourceChat')
+  message_id: 12345, // Message identifier in the source chat (e.g., 12345)
+  message_thread_id: 9876, // Optional: Unique identifier for forum topics (for supergroups) (e.g., 9876)
+  disable_notification: true, // Optional: Send the message silently (no sound notification) (e.g., true)
+  protect_content: false, // Optional: Prevent forwarding and saving the forwarded message (e.g., false)
+});
 ```
 
 [**copyMessage**](https://core.telegram.org/bots/api#copymessage)
 
 ```js
-   /**
-   * Use this method to copy messages of any kind. Service messages and invoice messages can't be copied. A quiz poll can be copied only if the value of the field correct_option_id is known to the bot. The method is analogous to the method forwardMessage, but the copied message doesn't have a link to the original message
-   *
-   *
-   * @param {object} Param - Object Parameter to copy message
-   * @param {string} Param.chat_id - Unique identifier for the target chat or username of the target
-   * @param {string} Param.from_chat_id - Unique identifier for the chat where the original message was sent (or channel username
-   * @param {number} Param.message_id - Message identifier in the chat specified in from_chat_id
-   * @param {number} [Param.message_thread_id] - Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
-   * @param {object} [Param.reply_markup] - object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user
-   * @param {string} [Param.caption] - New caption for media, 0-1024 characters after entities parsing. If not specified, the original caption is kept
-   * @param {string} [Param.parse_mode] - Mode for parsing entities in the new caption
-   * @param {object} [Param.caption_entities] - list of special entities that appear in the new caption
-   * @param {boolean} [Param.disable_notification] - Sends the message silently. Users will receive a notification with no sound
-   * @param {boolean} [Param.protect_content] - Protects the contents of the sent message from forwarding and saving
-   * @param {number} [Param.reply_to_message_id] - If the message is a reply, ID of the original message
-   * @param {boolean} [Param.allow_sending_without_reply] - Pass True if the message should be sent even if the specified replied-to message is not found
-   * @Returns the MessageId of the sent message
-   */
-  ctx.copyMessage({chat_id:?, from_chat_id:?,...})
+/**
+ * Copy a message.
+ */
+ctx.copyMessage({
+  chat_id: "TargetChat", // Unique identifier for the target chat or username (e.g., 'TargetChat')
+  from_chat_id: "SourceChat", // Unique identifier for the chat where the original message was sent (or channel username) (e.g., 'SourceChat')
+  message_id: 12345, // Message identifier in the source chat (e.g., 12345)
+  message_thread_id: 9876, // Optional: Unique identifier for forum topics (for supergroups) (e.g., 9876)
+  reply_markup: {
+    // Optional: Custom keyboard or user instructions (e.g., { "keyboard": [["Option 1", "Option 2"]] })
+    keyboard: [["Option 1", "Option 2"]],
+  },
+  caption: "NewCaption", // Optional: New caption for media (e.g., 'NewCaption')
+  parse_mode: "HTML", // Optional: Mode for parsing entities in the new caption (e.g., 'HTML')
+  caption_entities: [
+    // Optional: Special entities in the new caption (e.g., [{ "type": "bold", "offset": 0, "length": 5 }])
+    { type: "bold", offset: 0, length: 5 },
+  ],
+  disable_notification: true, // Optional: Send the message silently (no sound notification) (e.g., true)
+  protect_content: false, // Optional: Prevent forwarding and saving the copied message (e.g., false)
+  reply_to_message_id: 1234, // Optional: ID of the original message if it's a reply (e.g., 1234)
+  allow_sending_without_reply: true, // Optional: Send the message even if the replied-to message is not found (e.g., true)
+});
 ```
 
 [sendPhoto](https://core.telegram.org/bots/api#sendphoto)
 
 ```js
-    /**
-   * use this method to send photos
-   *
-   *
-   * @param {object} Param - Object Parameter to send photo
-   * @param {string} Param.chat_id - Unique identifier for the target chat or username of the target channel
-   * @param {string} Param.photo - Photo to send. Pass a file_id as String to send a photo that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a photo from the Internet, or upload a new photo using multipart/form-data. The photo must be at most 10 MB in size. The photo's width and height must not exceed 10000 in total. Width and height ratio must be at most 20
-   * @param {number} [Param.message_thread_id] - Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
-   * @param {string} [Param.parse_mode] - Mode for parsing entities in the photo caption
-   * @param {string} [Param.caption] - Photo caption (may also be used when resending photos by file_id), 0-1024 characters after entities parsing
-   * @param {object} [Param.reply_markup] - object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user
-   * @param {object} [Param.caption_entities] - list of special entities that appear in the caption, which can be specified instead of parse_mode
-   * @param {boolean} [Param.disable_notification] - Sends the message silently. Users will receive a notification with no sound
-   * @param {boolean} [Param.protect_content] - Protects the contents of the sent message from forwarding and saving
-   * @param {number} [Param.reply_to_message_id] - If the message is a reply, ID of the original message
-   * @param {boolean} [Param.allow_sending_without_reply] - Pass True if the message should be sent even if the specified replied-to message is not found
-   * @returns the sent Message
-   */
-  ctx.sendPhoto({chat_id:?,photo:?,...})
+/**
+ * Send a photo.
+ */
+ctx.sendPhoto({
+  chat_id: "TargetChat", // Unique identifier for the target chat or username (e.g., 'TargetChat')
+  photo: "photoFileID", // Photo to send (file_id, HTTP URL, or multipart/form-data) (e.g., 'photoFileID')
+  message_thread_id: 9876, // Optional: Unique identifier for forum topics (for supergroups) (e.g., 9876)
+  parse_mode: "HTML", // Optional: Mode for parsing entities in the photo caption (e.g., 'HTML')
+  caption: "PhotoCaption", // Optional: Photo caption (0-1024 characters) (e.g., 'PhotoCaption')
+  reply_markup: {
+    // Optional: Custom keyboard or user instructions (e.g., { "keyboard": [["Option 1", "Option 2"]] })
+    keyboard: [["Option 1", "Option 2"]],
+  },
+  caption_entities: [
+    // Optional: Special entities in the caption (e.g., [{ "type": "bold", "offset": 0, "length": 5 }])
+    { type: "bold", offset: 0, length: 5 },
+  ],
+  disable_notification: true, // Optional: Send the message silently (no sound notification) (e.g., true)
+  protect_content: false, // Optional: Prevent forwarding and saving the sent message (e.g., false)
+  reply_to_message_id: 1234, // Optional: ID of the original message if it's a reply (e.g., 1234)
+  allow_sending_without_reply: true, // Optional: Send the message even if the replied-to message is not found (e.g., true)
+});
 ```
 
 [sendAudio](https://core.telegram.org/bots/api#sendaudio)
 
 ```js
-  /**
-   * Use this method to send audio files, if you want Telegram clients to display them in the music player. Your audio must be in the .MP3 or .M4A format. On success, the sent Message is returned. Bots can currently send audio files of up to 50 MB in size, this limit may be changed in the future
-   *
-   * @param {object} Param - Object Parameter to send Audio
-   * @param {string} Param.chat_id - Unique identifier for the target chat or username of the target channel
-   * @param {string} Param.audio - Audio file to send. Pass a file_id as String to send an audio file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get an audio file from the Internet, or upload a new one using multipart/form-data
-   * @param {number} [Param.message_thread_id] - Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
-   * @param {string} [Param.caption] - Audio caption, 0-1024 characters after entities parsing
-   * @param {string} [Param.parse_mode] - Mode for parsing entities in the audio caption
-   * @param {object} [Param.reply_markup] - object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user
-   * @param {object} [Param.caption_entities] - list of special entities that appear in the caption, which can be specified instead of parse_mode
-   * @param {number} [Param.duration] - Duration of the audio in seconds
-   * @param {string} [Param.performer] - Performer
-   * @param {string} [Param.title] - Track name
-   * @param {string} [Param.thumb] - Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>
-   * @param {boolean} [Param.disable_notification] - Sends the message silently. Users will receive a notification with no sound
-   * @param {boolean} [Param.protect_content] - Protects the contents of the sent message from forwarding and saving
-   * @param {number} [Param.reply_to_message_id] - If the message is a reply, ID of the original message
-   * @param {boolean} [Param.allow_sending_without_reply] - Pass True if the message should be sent even if the specified replied-to message is not found
-   * @returns the sent Message
-   */
-  ctx.sendAudio({chat_id:?, audio:?,...})
+/**
+ * Send an audio file.
+ */
+ctx.sendAudio({
+  chat_id: "TargetChat", // Unique identifier for the target chat or username (e.g., 'TargetChat')
+  audio: "audioFileID", // Audio file to send (file_id, HTTP URL, or multipart/form-data) (e.g., 'audioFileID')
+  message_thread_id: 9876, // Optional: Unique identifier for forum topics (for supergroups) (e.g., 9876)
+  caption: "AudioCaption", // Optional: Audio caption (0-1024 characters) (e.g., 'AudioCaption')
+  parse_mode: "HTML", // Optional: Mode for parsing entities in the audio caption (e.g., 'HTML')
+  reply_markup: {
+    // Optional: Custom keyboard or user instructions (e.g., { "keyboard": [["Option 1", "Option 2"]] })
+    keyboard: [["Option 1", "Option 2"]],
+  },
+  caption_entities: [
+    // Optional: Special entities in the caption (e.g., [{ "type": "bold", "offset": 0, "length": 5 }])
+    { type: "bold", offset: 0, length: 5 },
+  ],
+  duration: 180, // Optional: Duration of the audio in seconds (e.g., 180)
+  performer: "Artist", // Optional: Performer (e.g., 'Artist')
+  title: "Song Title", // Optional: Track name (e.g., 'Song Title')
+  thumb: "attach://thumbnail.jpg", // Optional: Thumbnail (if applicable, use "attach://<file_attach_name>") (e.g., 'attach://thumbnail.jpg')
+  disable_notification: true, // Optional: Send the message silently (no sound notification) (e.g., true)
+  protect_content: false, // Optional: Prevent forwarding and saving the sent message (e.g., false)
+  reply_to_message_id: 1234, // Optional: ID of the original message if it's a reply (e.g., 1234)
+  allow_sending_without_reply: true, // Optional: Send the message even if the replied-to message is not found (e.g., true)
+});
 ```
 
 [sendDocument](https://core.telegram.org/bots/api#senddocument)
 
 ```js
-   /**
-   * Use this method to send general files. On success, the sent Message is returned. Bots can currently send files of any type of up to 50 MB in size, this limit may be changed in the future
-   *
-   * @param {object} Param - Object Parameter to send Document
-   * @param {string} Param.chat_id - Unique identifier for the target chat or username of the target channel
-   * @param {string} Param.document - File to send. Pass a file_id as String to send a file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a file from the Internet, or upload a new one using multipart/form-data
-   * @param {number} [Param.message_thread_id] - Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
-   * @param {string} [Param.thumb] - Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under
-   * @param {string} [Param.caption] - Document caption (may also be used when resending documents by file_id), 0-1024 characters after entities parsing
-   * @param {string} [Param.parse_mode] - Mode for parsing entities in the document caption
-   * @param {object} [Param.reply_markup] - object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user
-   * @param {object} [Param.caption_entities] - list of special entities that appear in the caption, which can be specified instead of parse_mode
-   * @param {boolean} [Param.disable_content_type_detection] - Disables automatic server-side content type detection for files uploaded using multipart/form-data
-   * @param {boolean} [Param.disable_notification] - Sends the message silently. Users will receive a notification with no sound
-   * @param {boolean} [Param.protect_content] - Protects the contents of the sent message from forwarding and saving
-   * @param {number} [Param.reply_to_message_id] - If the message is a reply, ID of the original message
-   * @param {boolean} [Param.allow_sending_without_reply] - Pass True if the message should be sent even if the specified replied-to message is not found
-   * @returns the sent Message
-   */
-  ctx.sendDocument({chat_id:?, document:?,...})
+/**
+ * Send a document.
+ */
+ctx.sendDocument({
+  chat_id: "TargetChat", // Unique identifier for the target chat or username (e.g., 'TargetChat')
+  document: "documentFileID", // Document file to send (file_id, HTTP URL, or multipart/form-data) (e.g., 'documentFileID')
+  message_thread_id: 9876, // Optional: Unique identifier for forum topics (for supergroups) (e.g., 9876)
+  thumb: "attach://thumbnail.jpg", // Optional: Thumbnail (if applicable, use "attach://<file_attach_name>") (e.g., 'attach://thumbnail.jpg')
+  caption: "DocumentCaption", // Optional: Document caption (0-1024 characters) (e.g., 'DocumentCaption')
+  parse_mode: "HTML", // Optional: Mode for parsing entities in the document caption (e.g., 'HTML')
+  reply_markup: {
+    // Optional: Custom keyboard or user instructions (e.g., { "keyboard": [["Option 1", "Option 2"]] })
+    keyboard: [["Option 1", "Option 2"]],
+  },
+  caption_entities: [
+    // Optional: Special entities in the caption (e.g., [{ "type": "bold", "offset": 0, "length": 5 }])
+    { type: "bold", offset: 0, length: 5 },
+  ],
+  disable_content_type_detection: false, // Optional: Disable content type detection for files uploaded using multipart/form-data (e.g., false)
+  disable_notification: true, // Optional: Send the message silently (no sound notification) (e.g., true)
+  protect_content: false, // Optional: Prevent forwarding and saving the sent message (e.g., false)
+  reply_to_message_id: 1234, // Optional: ID of the original message if it's a reply (e.g., 1234)
+  allow_sending_without_reply: true, // Optional: Send the message even if the replied-to message is not found (e.g., true)
+});
 ```
 
 [sendVideo](https://core.telegram.org/bots/api#sendvideo)
 
 ```js
-   /**
-   * Use this method to send video files, Telegram clients support MPEG4 videos (other formats may be sent as Document). On success, the sent Message is returned. Bots can currently send video files of up to 50 MB in size, this limit may be changed in the future
-   *
-   * @param {object} Param - Object Parameter to send Video
-   * @param {string} Param.chat_id - Unique identifier for the target chat or username of the target channel
-   * @param {string} Param.video - Video to send. Pass a file_id as String to send a video that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a video from the Internet, or upload a new video using multipart/form-data
-   * @param {number} [Param.message_thread_id] - Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
-   * @param {string} [Param.caption] - Video caption (may also be used when resending videos by file_id), 0-1024 characters after entities parsing
-   * @param {string} [Param.parse_mode] - Mode for parsing entities in the video caption
-   * @param {object} [Param.reply_markup] - object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user
-   * @param {number} [Param.duration] - Duration of sent video in seconds
-   * @param {number} [Param.width] - Video width
-   * @param {number} [Param.height] - Video height
-   * @param {string} [Param.thumb] - Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>
-   * @param {object} [Param.caption_entities] - list of special entities that appear in the caption, which can be specified instead of parse_mode
-   * @param {boolean} [Param.supports_streaming] - Pass True if the uploaded video is suitable for streaming
-   * @param {boolean} [Param.disable_notification] - Sends the message silently. Users will receive a notification with no sound
-   * @param {boolean} [Param.protect_content] - Protects the contents of the sent message from forwarding and saving
-   * @param {number} [Param.reply_to_message_id] - If the message is a reply, ID of the original message
-   * @param {boolean} [Param.allow_sending_without_reply] - Pass True if the message should be sent even if the specified replied-to message is not found
-   * @returns the sent Message
-   */
-  ctx.sendVideo({chat_id:?, video:?,...})
+/**
+ * Send a video.
+ */
+ctx.sendVideo({
+  chat_id: "TargetChat", // Unique identifier for the target chat or username (e.g., 'TargetChat')
+  video: "videoFileID", // Video file to send (file_id, HTTP URL, or multipart/form-data) (e.g., 'videoFileID')
+  message_thread_id: 9876, // Optional: Unique identifier for forum topics (for supergroups) (e.g., 9876)
+  caption: "VideoCaption", // Optional: Video caption (0-1024 characters) (e.g., 'VideoCaption')
+  parse_mode: "HTML", // Optional: Mode for parsing entities in the video caption (e.g., 'HTML')
+  reply_markup: {
+    // Optional: Custom keyboard or user instructions (e.g., { "keyboard": [["Option 1", "Option 2"]] })
+    keyboard: [["Option 1", "Option 2"]],
+  },
+  duration: 120, // Optional: Duration of the sent video in seconds (e.g., 120)
+  width: 640, // Optional: Video width (e.g., 640)
+  height: 480, // Optional: Video height (e.g., 480)
+  thumb: "attach://thumbnail.jpg", // Optional: Thumbnail (if applicable, use "attach://<file_attach_name>") (e.g., 'attach://thumbnail.jpg')
+  caption_entities: [
+    // Optional: Special entities in the caption (e.g., [{ "type": "bold", "offset": 0, "length": 5 }])
+    { type: "bold", offset: 0, length: 5 },
+  ],
+  supports_streaming: true, // Optional: Set to true if the video is suitable for streaming (e.g., true)
+  disable_notification: true, // Optional: Send the message silently (no sound notification) (e.g., true)
+  protect_content: false, // Optional: Prevent forwarding and saving the sent message (e.g., false)
+  reply_to_message_id: 1234, // Optional: ID of the original message if it's a reply (e.g., 1234)
+  allow_sending_without_reply: true, // Optional: Send the message even if the replied-to message is not found (e.g., true)
+});
 ```
 
 [sendAnimation](https://core.telegram.org/bots/api#sendanimation)
 
 ```js
-   /**
-   * Use this method to send animation files (GIF or H.264/MPEG-4 AVC video without sound). On success, the sent Message is returned. Bots can currently send animation files of up to 50 MB in size, this limit may be changed in the future
-   *
-   * @param {object} Param - Object Parameter to send animation
-   * @param {string} Param.chat_id - Unique identifier for the target chat or username of the target channel
-   * @param {string} Param.animation - Animation to send. Pass a file_id as String to send an animation that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get an animation from the Internet, or upload a new animation using multipart/form-data
-   * @param {number} [Param.message_thread_id] - Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
-   * @param {string} [Param.caption] - Animation caption (may also be used when resending animation by file_id), 0-1024 characters after entities parsing
-   * @param {string} [Param.parse_mode] - Mode for parsing entities in the animation captio
-   * @param {object} [Param.reply_markup] - object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user
-   * @param {number} [Param.duration] - Duration of sent animation in seconds
-   * @param {number} [Param.width] - Animation width
-   * @param {number} [Param.height] - Animation height
-   * @param {string} [Param.thumb] - Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>
-   * @param {object} [Param.caption_entities] - list of special entities that appear in the caption, which can be specified instead of parse_mode
-   * @param {boolean} [Param.disable_notification] - Sends the message silently. Users will receive a notification with no sound
-   * @param {boolean} [Param.protect_content] - Protects the contents of the sent message from forwarding and saving
-   * @param {number} [Param.reply_to_message_id] - If the message is a reply, ID of the original message
-   * @param {boolean} [Param.allow_sending_without_reply] - Pass True if the message should be sent even if the specified replied-to message is not found
-   * @returns the sent Message
-   */
-  ctx.sendAnimation({chat_id:?, animation:?,...})
+/**
+ * Send an animation.
+ */
+ctx.sendAnimation({
+  chat_id: "TargetChat", // Unique identifier for the target chat or username (e.g., 'TargetChat')
+  animation: "animationFileID", // Animation file to send (file_id, HTTP URL, or multipart/form-data) (e.g., 'animationFileID')
+  message_thread_id: 9876, // Optional: Unique identifier for forum topics (for supergroups) (e.g., 9876)
+  caption: "AnimationCaption", // Optional: Animation caption (0-1024 characters) (e.g., 'AnimationCaption')
+  parse_mode: "HTML", // Optional: Mode for parsing entities in the animation caption (e.g., 'HTML')
+  reply_markup: {
+    // Optional: Custom keyboard or user instructions (e.g., { "keyboard": [["Option 1", "Option 2"]] })
+    keyboard: [["Option 1", "Option 2"]],
+  },
+  duration: 10, // Optional: Duration of the sent animation in seconds (e.g., 10)
+  width: 320, // Optional: Animation width (e.g., 320)
+  height: 240, // Optional: Animation height (e.g., 240)
+  thumb: "attach://thumbnail.jpg", // Optional: Thumbnail (if applicable, use "attach://<file_attach_name>") (e.g., 'attach://thumbnail.jpg')
+  caption_entities: [
+    // Optional: Special entities in the caption (e.g., [{ "type": "bold", "offset": 0, "length": 5 }])
+    { type: "bold", offset: 0, length: 5 },
+  ],
+  disable_notification: true, // Optional: Send the message silently (no sound notification) (e.g., true)
+  protect_content: false, // Optional: Prevent forwarding and saving the sent message (e.g., false)
+  reply_to_message_id: 1234, // Optional: ID of the original message if it's a reply (e.g., 1234)
+  allow_sending_without_reply: true, // Optional: Send the message even if the replied-to message is not found (e.g., true)
+});
 ```
 
 [sendVoice](https://core.telegram.org/bots/api#sendvoice)
 
 ```js
-   /**
-   * Use this method to send audio files, if you want Telegram clients to display the file as a playable voice message. For this to work, your audio must be in an .OGG file encoded with OPUS (other formats may be sent as Audio or Document). On success, the sent Message is returned. Bots can currently send voice messages of up to 50 MB in size, this limit may be changed in the future
-   *
-   * @param {object} Param - Object Parameter to send voice
-   * @param {string} Param.chat_id - Unique identifier for the target chat or username of the target channel (in the format
-   * @param {string} Param.voice - Audio file to send. Pass a file_id as String to send a file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a file from the Internet, or upload a new one using multipart/form-data
-   * @param {number} [Param.message_thread_id] - Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
-   * @param {string} [Param.caption] - Voice message caption, 0-1024 characters after entities parsing
-   * @param {string} [Param.parse_mode] - Mode for parsing entities in the voice message caption
-   * @param {object} [Param.reply_markup] - object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user
-   * @param {object} [Param.caption_entities] - list of special entities that appear in the caption, which can be specified instead of parse_mode
-   * @param {number} [Param.duration] - Duration of the voice message in seconds
-   * @param {boolean} [Param.disable_notification] - Sends the message silently. Users will receive a notification with no sound
-   * @param {boolean} [Param.protect_content] - Protects the contents of the sent message from forwarding and saving
-   * @param {number} [Param.reply_to_message_id] - If the message is a reply, ID of the original message
-   * @param {boolean} [Param.allow_sending_without_reply] - Pass True if the message should be sent even if the specified replied-to message is not found
-   */
-  ctx.sendVoice({chat_id:?, voice:?,...})
+/**
+ * Send a voice message.
+ */
+ctx.sendVoice({
+  chat_id: "TargetChat", // Unique identifier for the target chat or username (e.g., 'TargetChat')
+  voice: "voiceFileID", // Voice file to send (file_id, HTTP URL, or multipart/form-data) (e.g., 'voiceFileID')
+  message_thread_id: 9876, // Optional: Unique identifier for forum topics (for supergroups) (e.g., 9876)
+  caption: "VoiceCaption", // Optional: Voice message caption (0-1024 characters) (e.g., 'VoiceCaption')
+  parse_mode: "HTML", // Optional: Mode for parsing entities in the voice message caption (e.g., 'HTML')
+  reply_markup: {
+    // Optional: Custom keyboard or user instructions (e.g., { "keyboard": [["Option 1", "Option 2"]] })
+    keyboard: [["Option 1", "Option 2"]],
+  },
+  caption_entities: [
+    // Optional: Special entities in the caption (e.g., [{ "type": "bold", "offset": 0, "length": 5 }])
+    { type: "bold", offset: 0, length: 5 },
+  ],
+  duration: 30, // Optional: Duration of the voice message in seconds (e.g., 30)
+  disable_notification: true, // Optional: Send the message silently (no sound notification) (e.g., true)
+  protect_content: false, // Optional: Prevent forwarding and saving the sent message (e.g., false)
+  reply_to_message_id: 1234, // Optional: ID of the original message if it's a reply (e.g., 1234)
+  allow_sending_without_reply: true, // Optional: Send the message even if the replied-to message is not found (e.g., true)
+});
 ```
 
 [sendVideoNote](https://core.telegram.org/bots/api#sendvideonote)
 
 ```js
-  /**
-   * As of v.4.0, Telegram clients support rounded square MPEG4 videos of up to 1 minute long. Use this method to send video messages
-   *
-   * @param {object} Param - Object Parameter to send video note
-   * @param {string} Param.chat_id - Unique identifier for the target chat or username of the target channel
-   * @param {string} Param.video_note - Video note to send. Pass a file_id as String to send a video note that exists on the Telegram servers (recommended) or upload a new video using multipart/form-data. More information on Sending Files ». Sending video notes by a URL is currently unsupported
-   * @param {number} [Param.message_thread_id] - Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
-   * @param {object} [Param.reply_markup] - object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user
-   * @param {number} [Param.duration] - Duration of sent video in seconds
-   * @param {number} [Param.length] - Video width and height, i.e. diameter of the video message
-   * @param {string} [Param.thumb] - Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>
-   * @param {boolean} [Param.disable_notification] - Sends the message silently. Users will receive a notification with no sound
-   * @param {boolean} [Param.protect_content] - Protects the contents of the sent message from forwarding and saving
-   * @param {number} [Param.reply_to_message_id] - If the message is a reply, ID of the original message
-   * @param {boolean} [Param.allow_sending_without_reply] - Pass True if the message should be sent even if the specified replied-to message is not found
-   * @returns the sent Message
-   */
-  ctx.sendVideoNote({chat_id: ?, video_note: ?,...})
+/**
+ * Send a video note.
+ */
+ctx.sendVideoNote({
+  chat_id: "TargetChat", // Unique identifier for the target chat or username (e.g., 'TargetChat')
+  video_note: "videoNoteFileID", // Video note to send (file_id, recommended) (e.g., 'videoNoteFileID')
+  message_thread_id: 9876, // Optional: Unique identifier for forum topics (for supergroups) (e.g., 9876)
+  reply_markup: {
+    // Optional: Custom keyboard or user instructions (e.g., { "keyboard": [["Option 1", "Option 2"]] })
+    keyboard: [["Option 1", "Option 2"]],
+  },
+  duration: 30, // Optional: Duration of the video note in seconds (e.g., 30)
+  length: 240, // Optional: Diameter of the video message (width and height) (e.g., 240)
+  thumb: "attach://thumbnail.jpg", // Optional: Thumbnail (if applicable, use "attach://<file_attach_name>") (e.g., 'attach://thumbnail.jpg')
+  disable_notification: true, // Optional: Send the message silently (no sound notification) (e.g., true)
+  protect_content: false, // Optional: Prevent forwarding and saving the sent message (e.g., false)
+  reply_to_message_id: 1234, // Optional: ID of the original message if it's a reply (e.g., 1234)
+  allow_sending_without_reply: true, // Optional: Send the message even if the replied-to message is not found (e.g., true)
+});
 ```
 
 [sendMediaGroup](https://core.telegram.org/bots/api#sendmediagroup)
 
 ```js
-
-   /**
-   * Use this method to send a group of photos, videos, documents or audios as an album. Documents and audio files can be only grouped in an album with messages of the same type
-   *
-   * @param {object} Param - Object Parameter to send media group
-   * @param {string} Param.chat_id - Unique identifier for the target chat or username of the target channel
-   * @param {object} Param.media - array describing messages to be sent, must include 2-10 items
-   * @param {number} [Param.message_thread_id] - Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
-   * @param {boolean} [Param.disable_notification] - Sends messages silently. Users will receive a notification with no sound
-   * @param {boolean} [Param.protect_content] - Protects the contents of the sent messages from forwarding and saving
-   * @param {number} [Param.reply_to_message_id] - If the messages are a reply, ID of the original message
-   * @param {boolean} [Param.allow_sending_without_reply] - Pass True if the message should be sent even if the specified replied-to message is not found
-   * @returns an array of Messages that were sent
-   */
-  ctx.sendMediaGroup({chat_id:?, media:?,...})
+/**
+ * Send a media group (album).
+ */
+ctx.sendMediaGroup({
+  chat_id: "TargetChat", // Unique identifier for the target chat or username (e.g., 'TargetChat')
+  media: [
+    {
+      type: "photo", // Type of media ('photo', 'video', 'audio', or 'document')
+      media: "photoFileID1", // Media file to send (file_id) (e.g., 'photoFileID1')
+    },
+    {
+      type: "photo",
+      media: "photoFileID2",
+    },
+    {
+      type: "video",
+      media: "videoFileID1",
+    },
+  ],
+  message_thread_id: 9876, // Optional: Unique identifier for forum topics (for supergroups) (e.g., 9876)
+  disable_notification: true, // Optional: Send messages silently (no sound notification) (e.g., true)
+  protect_content: false, // Optional: Prevent forwarding and saving the sent messages (e.g., false)
+  reply_to_message_id: 1234, // Optional: ID of the original message if it's a reply (e.g., 1234)
+  allow_sending_without_reply: true, // Optional: Send the messages even if the replied-to message is not found (e.g., true)
+});
 ```
 
 [sendLocation](https://core.telegram.org/bots/api#sendlocation)
 
 ```js
-  /**
-   * Use this method to send point on the map
-   *
-   * @param {object} Param - Object Parameter to send location
-   * @param {string} Param.chat_id - Unique identifier for the target chat or username of the target channel
-   * @param {number} Param.latitude - Latitude of the location
-   * @param {number} Param.longitude - Longitude of the location
-   * @param {number} [Param.message_thread_id] - Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
-   * @param {object} [Param.reply_markup] - object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user
-   * @param {number} [Param.horizontal_accuracy] - The radius of uncertainty for the location, measured in meters; 0-1500
-   * @param {number} [Param.live_period] - Period in seconds for which the location will be updated (see Live Locations, should be between 60 and 86400
-   * @param {number} [Param.heading] - For live locations, a direction in which the user is moving, in degrees. Must be between 1 and 360 if specified
-   * @param {number} [Param.proximity_alert_radius] - For live locations, a maximum distance for proximity alerts about approaching another chat member, in meters. Must be between 1 and 100000 if specified
-   * @param {boolean} [Param.disable_notification] - Sends the message silently. Users will receive a notification with no sound
-   * @param {boolean} [Param.protect_content] - Protects the contents of the sent message from forwarding and saving
-   * @param {number} [Param.reply_to_message_id] - If the message is a reply, ID of the original message
-   * @param {boolean} [Param.allow_sending_without_reply] - Pass True if the message should be sent even if the specified replied-to message is not found
-   * @returns the sent Message
-   */
-  ctx.sendLocation({chat_id:?, latitude:?, longitude:?, ...})
+/**
+ * Send a location on the map.
+ */
+ctx.sendLocation({
+  chat_id: "TargetChat", // Unique identifier for the target chat or username (e.g., 'TargetChat')
+  latitude: 40.7128, // Latitude of the location (e.g., 40.7128)
+  longitude: -74.006, // Longitude of the location (e.g., -74.0060)
+  message_thread_id: 9876, // Optional: Unique identifier for forum topics (for supergroups) (e.g., 9876)
+  reply_markup: {
+    // Optional: Custom keyboard or user instructions (e.g., { "keyboard": [["Option 1", "Option 2"]] })
+    keyboard: [["Option 1", "Option 2"]],
+  },
+  horizontal_accuracy: 100, // Optional: Radius of uncertainty for the location in meters (e.g., 100)
+  live_period: 3600, // Optional: Period in seconds for updating the location (e.g., 3600)
+  heading: 45, // Optional: Direction in degrees for live locations (e.g., 45)
+  proximity_alert_radius: 500, // Optional: Maximum distance for proximity alerts in meters (e.g., 500)
+  disable_notification: false, // Optional: Send the message silently (no sound notification) (e.g., false)
+  protect_content: false, // Optional: Prevent forwarding and saving the sent message (e.g., false)
+  reply_to_message_id: 1234, // Optional: ID of the original message if it's a reply (e.g., 1234)
+  allow_sending_without_reply: true, // Optional: Send the message even if the replied-to message is not found (e.g., true)
+});
 ```
 
 [editMessageLiveLocation](https://core.telegram.org/bots/api#editmessagelivelocation)
 
 ```js
-  /**
-   * Use this method to edit live location messages. A location can be edited until its live_period expires or editing is explicitly disabled by a call to stopMessageLiveLocation. On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned
-   *
-   * @param {object} Param - Object Parameter to edit message live location
-   * @param {string} [Param.chat_id] - Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target channel
-   * @param {number} [Param.message_id] - Required if inline_message_id is not specified. Identifier of the message to edit
-   * @param {string} [Param.inline_message_id] - Required if chat_id and message_id are not specified. Identifier of the inline message
-   * @param {number} Param.latitude - Latitude of new location
-   * @param {number} Param.longitude - Longitude of new location
-   * @param {object} [Param.reply_markup] - object for a new inline keyboard
-   * @param {number} [Param.horizontal_accuracy] - The radius of uncertainty for the location, measured in meters; 0-1500
-   * @param {number} [Param.heading] - Direction in which the user is moving, in degrees. Must be between 1 and 360 if specified
-   * @param {number} [Param.proximity_alert_radius] - The maximum distance for proximity alerts about approaching another chat member, in meters. Must be between 1 and 100000 if specified
-   */
-  ctx.editMessageLiveLocation({...})
+/**
+ * Edit a live location message.
+ */
+ctx.editMessageLiveLocation({
+  chat_id: "TargetChat", // Required: Unique identifier for the target chat or username (e.g., 'TargetChat')
+  message_id: 1234, // Required: Identifier of the message to edit (e.g., 1234)
+  inline_message_id: "InlineMsgID", // Required if chat_id and message_id are not specified: Identifier of the inline message (e.g., 'InlineMsgID')
+  latitude: 40.7128, // Latitude of the new location (e.g., 40.7128)
+  longitude: -74.006, // Longitude of the new location (e.g., -74.0060)
+  reply_markup: {
+    // Optional: New inline keyboard (e.g., { "keyboard": [["Option 1", "Option 2"]] })
+    keyboard: [["Option 1", "Option 2"]],
+  },
+  horizontal_accuracy: 100, // Optional: Radius of uncertainty for the location in meters (e.g., 100)
+  heading: 45, // Optional: Direction in degrees for user movement (e.g., 45)
+  proximity_alert_radius: 500, // Optional: Maximum distance for proximity alerts in meters (e.g., 500)
+});
 ```
 
 [sendGame](https://core.telegram.org/bots/api#sendgame)
 
 ```js
-  /**
-   * Use this method to send a game
-   *
-   * @param {object} Param - Object Parameter to send game
-   * @param {number} Param.chat_id - Unique identifier for the target chat
-   * @param {string} Param.game_short_name - Short name of the game, serves as the unique identifier for the game. Set up your games via @BotFather
-   * @param {number} [Param.message_thread_id] - Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
-   * @param {boolean} [Param.disable_notification] - Sends the message silently. Users will receive a notification with no sound
-   * @param {boolean} [Param.protect_content] - Protects the contents of the sent message from forwarding and saving
-   * @param {number} [Param.reply_to_message_id] - If the message is a reply, ID of the original message
-   * @param {boolean} [Param.allow_sending_without_reply] - Pass True if the message should be sent even if the specified replied-to message is not found
-   * @param {object} [Param.reply_markup] - object for an inline keyboard. If empty, one 'Play game_title' button will be shown. If not empty, the first button must launch the game
-   * @returns the sent Message
-   */
-  ctx.sendGame({chat_id:?, game_short_name:?,...})
+/**
+ * Send a game to a chat.
+ */
+ctx.sendGame({
+  chat_id: 123456789, // Unique identifier for the target chat (e.g., 123456789)
+  game_short_name: "your_game", // Short name of the game (e.g., 'your_game')
+  message_thread_id: 987654321, // Optional: Unique identifier for the target message thread (e.g., 987654321)
+  disable_notification: true, // Optional: Send the message silently (e.g., true)
+  protect_content: true, // Optional: Protect the contents of the sent message (e.g., true)
+  reply_to_message_id: 5678, // Optional: If the message is a reply, ID of the original message (e.g., 5678)
+  reply_markup: {
+    // Optional: Inline keyboard (e.g., { "keyboard": [["Play game_title"]] })
+    keyboard: [["Play game_title"]],
+  },
+});
 ```
 
 [setGameScore](https://core.telegram.org/bots/api#setgamescore)
 
 ```js
-  /**
-   * Use this method to set the score of the specified user in a game message
-   *
-   *
-   * @param {object} Param - Object Parameter to send game score
-   * @param {number} Param.user_id - User identifier
-   * @param {number} Param.score - New score, must be non-negative
-   * @param {boolean} [Param.force] - Pass True if the high score is allowed to decrease. This can be useful when fixing mistakes or banning cheaters
-   * @param {boolean} [Param.disable_edit_message] - Pass True if the game message should not be automatically edited to include the current scoreboard
-   * @param {number} [Param.chat_id] - Required if inline_message_id is not specified. Unique identifier for the target chat
-   * @param {number} [Param.message_id] - Required if inline_message_id is not specified. Identifier of the sent message
-   * @param {string} [Param.inline_message_id] - Required if chat_id and message_id are not specified. Identifier of the inline message
-   * @returns On success, if the message is not an inline message, the Message is returned, otherwise True is returned. Returns an error, if the new score is not greater than the user's current score in the chat and force is False
-   */
-  ctx.setGameScore({user_id:?, score:?,...})
+/**
+ * Set the score of a user in a game message.
+ */
+ctx.setGameScore({
+  user_id: 123456789, // User identifier (e.g., 123456789)
+  score: 500, // New score, must be non-negative (e.g., 500)
+  force: true, // Optional: Pass true if the high score can decrease (e.g., true)
+  disable_edit_message: true, // Optional: Pass true if the game message should not be automatically edited (e.g., true)
+  chat_id: 987654321, // Required if inline_message_id is not specified (e.g., 987654321)
+  message_id: 5678, // Required if inline_message_id is not specified (e.g., 5678)
+  inline_message_id: "abcd", // Required if chat_id and message_id are not specified (e.g., 'abcd')
+});
 ```
 
 [getGameHighScores](https://core.telegram.org/bots/api#getgamehighscores)
 
 ```js
-   /**
-   * Use this method to get data for high score tables. Will return the score of the specified user and several of their neighbors in a game
-   *
-   * @param {object} Param - Object Parameter to get game high score
-   * @param {number} Param.user_id - Target user id
-   * @param {number} [Param.chat_id] - Required if inline_message_id is not specified. Unique identifier for the target chat
-   * @param {number} [Param.message_id] - Required if inline_message_id is not specified. Identifier of the sent message
-   * @param {string} [Param.inline_message_id] - Required if chat_id and message_id are not specified. Identifier of the inline message
-   * @returns Array of GameHighScore objects
-   */
-  ctx.getGameHighScores({user_id:?,...})
+/**
+ * Get data for high score tables.
+ */
+ctx.getGameHighScores({
+  user_id: 123456789, // Target user id (e.g., 123456789)
+  chat_id: 987654321, // Required if inline_message_id is not specified (e.g., 987654321)
+  message_id: 5678, // Required if inline_message_id is not specified (e.g., 5678)
+  inline_message_id: "abcd", // Required if chat_id and message_id are not specified (e.g., 'abcd')
+});
 ```
 
 [answerInlineQuery](https://core.telegram.org/bots/api#answerinlinequery)
 
 ```js
-    /**
- * Use this method to send answers to an inline query.
-No more than 50 results per query are allowed
- * @param {object} Param - Object Parameter to answer inline query
- * @param {string} Param.inline_query_id - Unique identifier for the answered query
- * @param {object} Param.results - array of results for the inline query
- * @param {number} [Param.cache_time] - The maximum amount of time in seconds that the result of the inline query may be cached on the server. Defaults to 300
- * @param {boolean} [Param.is_personal] - Pass True if results may be cached on the server side only for the user that sent the query. By default, results may be returned to any user who sends the same query
- * @param {string} [Param.next_offset] - Pass the offset that a client should send in the next query with the same text to receive more results. Pass an empty string if there are no more results or if you don't support pagination. Offset length can't exceed 64 bytes
- * @param {string} [Param.switch_pm_text] - If passed, clients will display a button with specified text that switches the user to a private chat with the bot and sends the bot a start message with the parameter switch_pm_parameter
- * @param {string} [Param.switch_pm_parameter] - Deep-linking parameter for the /start message sent to the bot when user presses the switch button. 1-64 characters, only A-Z, a-z, 0-9, _ and - are allowed
- * @returns True On success
+/**
+ * Send answers to an inline query.
  */
-  ctx.answerInlineQuery({inline_query_id:?, results:?,...})
+ctx.answerInlineQuery({
+  inline_query_id: "unique_query_id", // Unique identifier for the answered query
+  results: [], // An array of results for the inline query (up to 50 results)
+  cache_time: 300, // Maximum cache time in seconds (optional, defaults to 300)
+  is_personal: true, // Results are cached for the user who sent the query (optional)
+  next_offset: "next_page_offset", // Offset for pagination (optional)
+  switch_pm_text: "Start a private chat", // Text for the switch button (optional)
+  switch_pm_parameter: "start_bot_chat", // Parameter for the /start message (optional)
+});
 ```
 
 [answerWebAppQuery](https://core.telegram.org/bots/api#answerwebappquery)
 
 ```js
-   /**
-   * Use this method to set the result of an interaction with a Web App and send a corresponding message on behalf of the user to the chat from which the query originated
-   *
-   * @param {object} Param - Object Parameter to answer web app query
-   * @param {string} Param.web_app_query_id - Unique identifier for the query to be answered
-   * @param {object} Param.result - object describing the message to be sent
-   * @returns SentWebAppMessage object
-   */
-  ctx.answerWebAppQuery({web_app_query_id:?, result:?})
+/**
+ * Answer a web app query and send a corresponding message.
+ */
+ctx.answerWebAppQuery({
+  web_app_query_id: "unique_query_id", // Unique identifier for the query to be answered
+  result: {
+    // Object describing the message to be sent
+    chat_id: "target_chat_id", // Unique identifier for the target chat
+    message_id: "message_id", // Identifier of the message to be sent
+    text: "Your message text", // Text of the message
+  },
+});
 ```
 
 [setMyCommands](https://core.telegram.org/bots/api#setmycommands)
 
 ```js
-   /**
-   * Use this method to change the list of the bot's commands. See https://core.telegram.org/bots#commands for more details about bot commands.
-   *
-   *
-   * @param {object} Param.commands -  list of bot commands to be set as the list of the bot's commands. At most 100 commands can be specified
-   * @param {object} [Param.scope] -  object describing scope of users for which the commands are relevant. Defaults to BotCommandScopeDefaul
-   * @param {object} [Param.language_code] -  A two-letter ISO 639-1 language code. If empty, commands will be applied to all users from the given scope, for whose language there are no dedicated commands
-   * @Returns True on success
-   */
-  ctx.setMyCommands({commands:?,...})
+/**
+ * Set the bot's commands.
+ */
+ctx.setMyCommands({
+  commands: [
+    {
+      command: "start",
+      description: "Start using the bot",
+    },
+    {
+      command: "help",
+      description: "Get help and instructions",
+    },
+    // Add more commands as needed
+  ],
+  scope: {
+    type: "BotCommandScopeDefault", // Scope of users for which the commands are relevant
+  },
+  language_code: "en", // Language code (optional)
+});
 ```
 
 [stopMessageLiveLocation](https://core.telegram.org/bots/api#stopmessagelivelocation)
 
 ```js
-   /**
-   * Use this method to stop updating a live location message before live_period expires.
-   *
-   *
-   * @param {string} [Param.chat_id] - Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target channel
-   * @param {number} [Param.message_id] - Required if inline_message_id is not specified. Identifier of the message with live location to stop
-   * @param {string} [Param.inline_message_id] - Required if chat_id and message_id are not specified. Identifier of the inline message
-   * @param {object} [Param.reply_markup] - object for a new inline keyboard
-   * @returns if the message is not an inline message, the edited Message is returned, otherwise True is returned
-   */
-  ctx.stopMessageLiveLocation({...})
+/**
+ * Stop updating a live location message.
+ */
+ctx.stopMessageLiveLocation({
+  chat_id: 987654321, // Required if inline_message_id is not specified (e.g., 987654321)
+  message_id: 5678, // Required if inline_message_id is not specified (e.g., 5678)
+  inline_message_id: "abcd", // Required if chat_id and message_id are not specified (e.g., 'abcd')
+  reply_markup: {}, // Optional: Object for a new inline keyboard (e.g., {})
+});
 ```
 
 [sendVenue](https://core.telegram.org/bots/api#sendvenue)
 
 ```js
-   /**
-   *Use this method to send information about a venue. On success
-   *
-   *
-   * @param {string} Param.chat_id - Unique identifier for the target chat or username of the target channel (in the format
-   * @param {number} Param.latitude - Latitude of the venue
-   * @param {number} Param.longitude - Longitude of the venue
-   * @param {string} Param.title - Name of the venue
-   * @param {string} Param.address - Address of the venue
-   * @param {object} [Param.reply_markup] - object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user
-   * @param {string} [Param.foursquare_id] - Foursquare identifier of the venue
-   * @param {string} [Param.foursquare_type] - Foursquare type of the venue, if known. (For example, “arts_entertainment/default”, “arts_entertainment/aquarium” or “food/icecream”.)
-   * @param {string} [Param.google_place_id] - Google Places identifier of the venue
-   * @param {string} [Param.google_place_type] - Google Places type of the venue
-   * @param {boolean} [Param.disable_notification] - Sends the message silently. Users will receive a notification with no sound
-   * @param {boolean} [Param.protect_content] - Protects the contents of the sent message from forwarding and saving
-   * @param {number} [Param.reply_to_message_id] - If the message is a reply, ID of the original message
-   * @param {boolean} [Param.allow_sending_without_reply] - Pass True if the message should be sent even if the specified replied-to message is not found
-   * @returns the sent Message
-   */
-  ctx.sendVenue({chat_id:?,latitude:?,longitude:?, title: ?, address:?,... })
+/**
+ * Send information about a venue.
+ */
+ctx.sendVenue({
+  chat_id: 987654321, // Unique identifier for the target chat or username of the target channel (e.g., 987654321)
+  latitude: 12.3456, // Latitude of the venue (e.g., 12.3456)
+  longitude: 78.9012, // Longitude of the venue (e.g., 78.9012)
+  title: "Sample Venue", // Name of the venue (e.g., 'Sample Venue')
+  address: "123 Main St", // Address of the venue (e.g., '123 Main St')
+  reply_markup: {}, // Optional: Object for an inline keyboard (e.g., {})
+  foursquare_id: "abcd1234", // Optional: Foursquare identifier of the venue (e.g., 'abcd1234')
+  foursquare_type: "arts_entertainment/default", // Optional: Foursquare type (e.g., 'arts_entertainment/default')
+  google_place_id: "xyz5678", // Optional: Google Places identifier (e.g., 'xyz5678')
+  google_place_type: "restaurant", // Optional: Google Places type (e.g., 'restaurant')
+  disable_notification: false, // Optional: Send the message silently (e.g., false)
+  protect_content: false, // Optional: Protect message contents (e.g., false)
+  reply_to_message_id: 1234, // Optional: If it's a reply, ID of the original message (e.g., 1234)
+  allow_sending_without_reply: false, // Optional: Send the message without a reply (e.g., false)
+});
 ```
 
 [sendContact](https://core.telegram.org/bots/api#sendcontact)
 
 ```js
- /**
- * Use this method to send phone contacts
- *
- *
- * @param {string} Param.chat_id - Unique identifier for the target chat or username of the target channel
- * @param {string} Param.phone_number - Contact's phone number
- * @param {string} Param.first_name - Contact's first name
- * @param {string} [Param.last_name] - Contact's last name
- * @param {object} [Param.reply_markup] - object for an inline keyboard, custom reply keyboard, instructions to remove keyboard or to force a reply from the user
- * @param {string} [Param.vcard] - Additional data about the contact in the form of a vCard, 0-2048 bytes
- * @param {Boolean} [Param.disable_notification] - Sends the message silently. Users will receive a notification with no sound
- * @param {Boolean} [Param.protect_content] - Protects the contents of the sent message from forwarding and saving
- * @param {number} [Param.reply_to_message_id] - If the message is a reply, ID of the original message
- * @param {Boolean} [Param.allow_sending_without_reply] - Pass True if the message should be sent even if the specified replied-to message is not found
- * @returns the sent Message
+/**
+ * Send a phone contact.
  */
-ctx.sendContact({chat_id:?, phone_number:?, first_name:? ...})
+ctx.sendContact({
+  chat_id: 987654321, // Unique identifier for the target chat or username of the target channel (e.g., 987654321)
+  phone_number: "+1234567890", // Contact's phone number (e.g., '+1234567890')
+  first_name: "John", // Contact's first name (e.g., 'John')
+  last_name: "Doe", // Optional: Contact's last name (e.g., 'Doe')
+  reply_markup: {}, // Optional: Object for an inline keyboard (e.g., {})
+  vcard: "BEGIN:VCARD...", // Optional: Additional data in vCard format (e.g., 'BEGIN:VCARD...')
+  disable_notification: false, // Optional: Send the message silently (e.g., false)
+  protect_content: false, // Optional: Protect message contents (e.g., false)
+  reply_to_message_id: 1234, // Optional: If it's a reply, ID of the original message (e.g., 1234)
+  allow_sending_without_reply: false, // Optional: Send the message without a reply (e.g., false)
+});
 ```
 
 [sendPoll](https://core.telegram.org/bots/api#sendpoll)
 
 ```js
-    /**
-   * Use this method to send a native poll. On success
-   *
-   *
-   * @param {string} Param.chat_id - Unique identifier for the target chat or username of the target channel
-   * @param {string} Param.question - Poll question, 1-300 characters
-   * @param {object} Param.options - list of answer options, 2-10 strings 1-100 characters each
-   * @param {object} [Param.reply_markup] - object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user
-   * @param {boolean} [Param.is_anonymous] - True, if the poll needs to be anonymous, defaults to True
-   * @param {string} [Param.type] - Poll type, “quiz” or “regular”, defaults to “regular”
-   * @param {boolean} [Param.allows_multiple_answers] - True, if the poll allows multiple answers, ignored for polls in quiz mode, defaults to False
-   * @param {number} [Param.correct_option_id] - 0-based identifier of the correct answer option, required for polls in quiz mode
-   * @param {string} [Param.explanation] - Text that is shown when a user chooses an incorrect answer or taps on the lamp icon in a quiz-style poll, 0-200 characters with at most 2 line feeds after entities parsing
-   * @param {string} [Param.explanation_parse_mode] - Mode for parsing entities in the explanation
-   * @param {object} [Param.explanation_entities] - list of special entities that appear in the poll explanation, which can be specified instead of parse_mode
-   * @param {number} [Param.open_period] - Amount of time in seconds the poll will be active after creation, 5-600. Can't be used together with close_date
-   * @param {number} [Param.close_date] - Point in time (Unix timestamp) when the poll will be automatically closed. Must be at least 5 and no more than 600 seconds in the future. Can't be used together with open_period
-   * @param {number} [Param.is_closed] - Pass True if the poll needs to be immediately closed. This can be useful for poll preview
-   * @param {boolean} [Param.disable_notification] - Sends the message silently. Users will receive a notification with no sound
-   * @param {boolean} [Param.protect_content] - Protects the contents of the sent message from forwarding and saving
-   * @param {number} [Param.reply_to_message_id] - If the message is a reply, ID of the original message
-   * @param {boolean} [Param.allow_sending_without_reply] - Pass True if the message should be sent even if the specified replied-to message is not found
-   * @returns the sent Message
-   */
-  ctx.sendPoll({chat_id:?, question:?, options:?,...})
+/**
+ * Send a native poll.
+ */
+ctx.sendPoll({
+  chat_id: 987654321, // Unique identifier for the target chat or username of the target channel (e.g., 987654321)
+  question: "Which color do you prefer?", // Poll question (e.g., 'Which color do you prefer?')
+  options: ["Red", "Blue", "Green"], // List of answer options (e.g., ['Red', 'Blue', 'Green'])
+  reply_markup: {}, // Optional: Object for an inline keyboard (e.g., {})
+  is_anonymous: true, // Optional: Poll needs to be anonymous (e.g., true)
+  type: "regular", // Optional: Poll type ('quiz' or 'regular', e.g., 'regular')
+  allows_multiple_answers: false, // Optional: Poll allows multiple answers (e.g., false)
+  correct_option_id: 0, // Optional: Correct answer option (e.g., 0)
+  explanation: "The correct answer is Red.", // Optional: Explanation for quiz mode (e.g., 'The correct answer is Red.')
+  explanation_parse_mode: "HTML", // Optional: Mode for parsing entities in explanation (e.g., 'HTML')
+  open_period: 300, // Optional: Time the poll will be active (e.g., 300 seconds)
+  close_date: 0, // Optional: Unix timestamp to close the poll (e.g., 0)
+  is_closed: false, // Optional: Close the poll immediately (e.g., false)
+  disable_notification: false, // Optional: Send the message silently (e.g., false)
+  protect_content: false, // Optional: Protect message contents (e.g., false)
+  reply_to_message_id: 1234, // Optional: If it's a reply, ID of the original message (e.g., 1234)
+  allow_sending_without_reply: false, // Optional: Send the message without a reply (e.g., false)
+});
 ```
 
 [sendDice](https://core.telegram.org/bots/api#senddice)
 
 ```js
-    /**
-   * Use this method to send an animated emoji that will display a random value.
-   *
-   *
-   * @param {string} Param.chat_id - Unique identifier for the target chat or username of the target channel
-   * @param {string} [Param.emoji] - Emoji on which the dice throw animation is based. Currently, must be one of “🎲”, “🎯”, “🏀”, “⚽”, “🎳”, or “🎰”. Dice can have values 1-6 for “🎲”, “🎯” and “🎳”, values 1-5 for “🏀” and “⚽”, and values 1-64 for “🎰”. Defaults to “🎲”
-   * @param {object} [Param.reply_markup] - object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user
-   * @param {boolean} [Param.disable_notification] - Sends the message silently. Users will receive a notification with no sound
-   * @param {boolean} [Param.protect_content] - Protects the contents of the sent message from forwarding
-   * @param {number} [Param.reply_to_message_id] - If the message is a reply, ID of the original message
-   * @param {boolean} [Param.allow_sending_without_reply] - Pass True if the message should be sent even if the specified replied-to message is not found
-   * @returns the sent Message
-   */
-  ctx.sendDice({chat_id:?,...})
+/**
+ * Send an animated dice emoji.
+ */
+ctx.sendDice({
+  chat_id: 987654321, // Unique identifier for the target chat or username of the target channel (e.g., 987654321)
+  emoji: "🎲", // Optional: Emoji for the dice animation (e.g., '🎲')
+  reply_markup: {}, // Optional: Object for an inline keyboard (e.g., {})
+  disable_notification: false, // Optional: Send the message silently (e.g., false)
+  protect_content: false, // Optional: Protect the message contents (e.g., false)
+  reply_to_message_id: 1234, // Optional: If it's a reply, ID of the original message (e.g., 1234)
+  allow_sending_without_reply: false, // Optional: Send the message without a reply (e.g., false)
+});
 ```
 
 [sendChatAction](https://core.telegram.org/bots/api#sendchataction)
 
 ```js
-  /**
-   * Use this method when you need to tell the user that something is happening on the bot's side. The status is set for 5 seconds or less
-   *
-   * @param {object} Param - Object Parameter to send chat action
-   * @param {string} Param.chat_id - Unique identifier for the target chat or username of the target channel
-   * @param {string} Param.action - Type of action to broadcast. Choose one, depending on what the user is about to receive: typing for text messages, upload_photo for photos, record_video or upload_video for videos, record_voice or upload_voice for voice notes, upload_document for general files, choose_sticker for stickers, find_location for location data, record_video_note or upload_video_note for video notes
-   * @returns True on success
-   */
-  ctx.sendChatAction({chat_id:?, action:?})
+/**
+ * Send a chat action to indicate that something is happening on the bot's side.
+ */
+ctx.sendChatAction({
+  chat_id: 987654321, // Unique identifier for the target chat or username of the target channel (e.g., 987654321)
+  action: "typing", // Type of action to broadcast (e.g., 'typing' for text messages)
+});
 ```
 
 [getUserProfilePhotos](https://core.telegram.org/bots/api#getuserprofilephotos)
 
 ```js
-    /**
-   * Use this method to get a list of profile pictures for a user
-   *
-   * @param {object} Param - Object Parameter to get user profile photos
-   * @param {number} Param.user_id - Unique identifier of the target user
-   * @param {number} [Param.offset] - Sequential number of the first photo to be returned. By default, all photos are returned
-   * @param {number} [Param.limit] - Limits the number of photos to be retrieved. Values between 1-100 are accepted. Defaults to 100
-   * @returns UserProfilePhotos object
-   */
-  ctx.getUserProfilePhotos({user_id:?,...})
+/**
+ * Get a list of profile pictures for a user.
+ */
+ctx.getUserProfilePhotos({
+  user_id: 123456789, // Unique identifier of the target user (e.g., 123456789)
+  offset: 0, // Optional: Sequential number of the first photo to be returned (e.g., 0)
+  limit: 10, // Optional: Limits the number of photos to be retrieved (e.g., 10)
+});
 ```
 
 [getFile](https://core.telegram.org/bots/api#getfile)
 
 ```js
-    /**
-   * Use this method to get basic information about a file and prepare it for downloading. For the moment, bots can download files of up to 20MB in size. On success, a File object is returned. The file can then be downloaded via the link https://api.telegram.org/file/bot<token>/<file_path>, where <file_path> is taken from the response. It is guaranteed that the link will be valid for at least 1 hour. When the link expires, a new one can be requested by calling getFile again
-   *
-   * Note: This function may not preserve the original file name and MIME type. You should save the file's MIME type and name (if available) when the File object is received
-   *
-   * @param {object} Param - Object Parameter to get file
-   * @param {string} Param.file_id - File identifier to get information about
-   * @returns File object
-   */
-  ctx.getFile({file_id:?})
+/**
+ * Get basic information about a file.
+ */
+ctx.getFile({
+  file_id: "file_id_here", // File identifier to get information about (e.g., 'BQADAgADWwADGIsYBkFglRNMUt98Ag')
+});
 ```
 
 [banChatMember](https://core.telegram.org/bots/api#banchatmember)
 
 ```js
-   /**
-   * Use this method to ban a user in a group, a supergroup or a channel. In the case of supergroups and channels, the user will not be able to return to the chat on their own using invite links, etc., unless unbanned first. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights
-   *
-   * @param {object} Param - Object Parameter to ban chat member
-   * @param {string} Param.chat_id - Unique identifier for the target group or username of the target supergroup or channel
-   * @param {number} Param.user_id - Unique identifier of the target user
-   * @param {number} [Param.until_date] - Date when the user will be unbanned, unix time. If user is banned for more than 366 days or less than 30 seconds from the current time they are considered to be banned forever. Applied for supergroups and channels only
-   * @param {boolean} [Param.revoke_messages] - Pass True to delete all messages from the chat for the user that is being removed. If False, the user will be able to see messages in the group that were sent before the user was removed. Always True for supergroups and channels
-   * @returns True on success
-   */
-  ctx.banChatMember({chat_id:?, user_id:?,...})
+/**
+ * Ban a user in a group, supergroup, or channel.
+ */
+ctx.banChatMember({
+  chat_id: "chat_id_here", // Unique identifier for the target group, supergroup, or channel (e.g., -100123456789)
+  user_id: "user_id_here", // Unique identifier of the target user (e.g., 123456789)
+  until_date: "unix_timestamp", // Date when the user will be unbanned, Unix time (optional)
+  revoke_messages: true, // Pass True to delete all messages from the chat for the user that is being removed (optional)
+});
 ```
 
 [unbanChatMember](https://core.telegram.org/bots/api#unbanchatmember)
 
 ```js
-    /**
-   * Use this method to unban a previously banned user in a supergroup or channel. The user will not return to the group or channel automatically, but will be able to join via link, etc. The bot must be an administrator for this to work. By default, this method guarantees that after the call the user is not a member of the chat, but will be able to join it. So if the user is a member of the chat they will also be removed from the chat. If you don't want this, use the parameter only_if_banned
-   *
-   * @param {object} Param - Object Parameter to unban chat member
-   * @param {string} Param.chat_id - Unique identifier for the target group or username of the target supergroup or channel
-   * @param {number} [Param.user_id] - Unique identifier of the target user
-   * @param {boolean} [Param.only_if_banned] - Do nothing if the user is not banned
-   * @returns True on success
-   */
-  ctx.unbanChatMember({chat_id:?,...})
+/**
+ * Unban a previously banned user in a supergroup or channel.
+ */
+ctx.unbanChatMember({
+  chat_id: "chat_id_here", // Unique identifier for the target supergroup or channel (e.g., -100123456789)
+  user_id: "user_id_here", // Unique identifier of the target user (optional)
+  only_if_banned: true, // Do nothing if the user is not banned (optional)
+});
 ```
 
 [restrictChatMember](https://core.telegram.org/bots/api#restrictchatmember)
 
 ```js
-  /**
-   *Use this method to restrict a user in a supergroup. The bot must be an administrator in the supergroup for this to work and must have the appropriate administrator rights. Pass True for all permissions to lift restrictions from a user
-   *
-   * @param {object} Param - Object Parameter to restrict chat member
-   * @param {string} Param.chat_id - Unique identifier for the target chat or username of the target supergroup
-   * @param {number} Param.user_id - Unique identifier of the target user
-   * @param {object} Param.permissions - object for new user permissions
-   * @param {number} [Param.until_date] - Date when restrictions will be lifted for the user, unix time. If user is restricted for more than 366 days or less than 30 seconds from the current time, they are considered to be restricted forever
-   * @returns True on success
-   */
-  ctx.restrictChatMember({chat_id:?, user_id:?, permissions:?,...})
+/**
+ * Restrict a user in a supergroup.
+ */
+ctx.restrictChatMember({
+  chat_id: "chat_id_here", // Unique identifier for the target supergroup (e.g., -100123456789)
+  user_id: "user_id_here", // Unique identifier of the target user
+  permissions: {
+    can_send_messages: false, // Allow sending messages
+    can_send_media_messages: false, // Allow sending media messages
+    can_send_polls: false, // Allow sending polls
+    can_send_other_messages: false, // Allow sending other messages
+    can_add_web_page_previews: false, // Allow adding web page previews
+    can_change_info: false, // Allow changing group info
+    can_invite_users: false, // Allow inviting new users
+    can_pin_messages: false, // Allow pinning messages
+  },
+  until_date: 0, // Date when restrictions will be lifted for the user (optional)
+});
 ```
 
 [promoteChatMember](https://core.telegram.org/bots/api#promotechatmember)
 
 ```js
-    /**
-   * Use this method to promote or demote a user in a supergroup or a channel. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Pass False for all boolean parameters to demote a user
-   *
-   * @param {object} Param - Object Parameter to promote chat member
-   * @param {string} Param.chat_id - Unique identifier for the target chat or username of the target channel
-   * @param {number} Param.user_id - Unique identifier of the target user
-   * @param {boolean} [Param.is_anonymous] - Pass True if the administrator's presence in the chat is hidden
-   * @param {boolean} [Param.can_manage_chat] - Pass True if the administrator can access the chat event log, chat statistics, message statistics in channels, see channel members, see anonymous administrators in supergroups and ignore slow mode. Implied by any other administrator privilege
-   * @param {boolean} [Param.can_post_messages] - Pass True if the administrator can create channel posts, channels only
-   * @param {boolean} [Param.can_edit_messages] - Pass True if the administrator can edit messages of other users and can pin messages, channels only
-   * @param {boolean} [Param.can_delete_messages] - Pass True if the administrator can delete messages of other users
-   * @param {boolean} [Param.can_manage_video_chats] - Pass True if the administrator can manage video chats
-   * @param {boolean} [Param.can_restrict_members] - Pass True if the administrator can restrict, ban or unban chat members
-   * @param {boolean} [Param.can_promote_members] - Pass True if the administrator can add new administrators with a subset of their own privileges or demote administrators that he has promoted, directly or indirectly (promoted by administrators that were appointed by him)
-   * @param {boolean} [Param.can_change_info] - Pass True if the administrator can change chat title, photo and other settings
-   * @param {boolean} [Param.can_invite_users] - Pass True if the administrator can invite new users to the chat
-   * @param {boolean} [Param.can_pin_messages] - Pass True if the administrator can pin messages, supergroups only
-   * @param {boolean} [Param.can_manage_topics] - Pass True if the user is allowed to create, rename, close, and reopen forum topics, supergroups only
-   * @returns True on success
-   */
-  ctx.promoteChatMember({chat_id:?, user_id:?})
+/**
+ * Promote or demote a user in a supergroup or channel.
+ */
+ctx.promoteChatMember({
+  chat_id: "chat_id_here", // Unique identifier for the target supergroup or channel (e.g., -100123456789)
+  user_id: "user_id_here", // Unique identifier of the target user
+  is_anonymous: false, // Set to true if the administrator's presence in the chat is hidden
+  can_manage_chat: true, // Set to true to allow access to various administrator privileges
+  can_post_messages: true, // Set to true to allow creating channel posts (channels only)
+  can_edit_messages: true, // Set to true to allow editing messages of other users and pinning messages (channels only)
+  can_delete_messages: true, // Set to true to allow deleting messages of other users
+  can_manage_video_chats: true, // Set to true to allow managing video chats
+  can_restrict_members: true, // Set to true to allow restricting, banning, or unbanning chat members
+  can_promote_members: true, // Set to true to allow adding or demoting administrators
+  can_change_info: true, // Set to true to allow changing chat settings
+  can_invite_users: true, // Set to true to allow inviting new users to the chat
+  can_pin_messages: true, // Set to true to allow pinning messages (supergroups only)
+  can_manage_topics: true, // Set to true to allow creating, renaming, closing, and reopening forum topics (supergroups only)
+});
 ```
 
 [setChatAdministratorCustomTitle](https://core.telegram.org/bots/api#setchatadministratorcustomtitle)
 
 ```js
-    /**
-   * Use this method to set a custom title for an administrator in a supergroup promoted by the bot
-   *
-   *
-   * @param {object} Param - Object Parameter to set chat administrator custom title
-   * @param {string} Param.chat_id - Unique identifier for the target chat or username of the target supergroup
-   * @param {number} Param.user_id - Unique identifier of the target user
-   * @param {string} Param.custom_title - New custom title for the administrator; 0-16 characters, emoji are not allowed
-   * @returns True on success
-   */
-  ctx.setChatAdministratorCustomTitle({chat_id:?, user_id:?, custom_title:?})
+/**
+ * Set a custom title for an administrator in a supergroup promoted by the bot.
+ */
+ctx.setChatAdministratorCustomTitle({
+  chat_id: "chat_id_here", // Unique identifier for the target supergroup (e.g., -100123456789)
+  user_id: "user_id_here", // Unique identifier of the target user
+  custom_title: "New Custom Title", // New custom title for the administrator (0-16 characters, no emojis)
+});
 ```
 
 [banChatSenderChat](https://core.telegram.org/bots/api#banchatsenderchat)
 
 ```js
-    /**
-   * Use this method to ban a channel chat in a supergroup or a channel. Until the chat is unbanned, the owner of the banned chat won't be able to send messages on behalf of any of their channels. The bot must be an administrator in the supergroup or channel for this to work and must have the appropriate administrator rights
-   *
-   * @param {object} Param - Object Parameter to ban chat sender chat
-   * @param {string} Param.chat_id - Unique identifier for the target chat or username of the target channel
-   * @param {number} Param.sender_chat_id - Unique identifier of the target sender chat
-   * @returns True on success
-   */
-  ctx.banChatSenderChat({chat_id:?, sender_chat_id:?})
+/**
+ * Ban a channel chat sender chat in a supergroup or channel.
+ */
+ctx.banChatSenderChat({
+  chat_id: "chat_id_here", // Unique identifier for the target supergroup or channel (e.g., -100123456789)
+  sender_chat_id: "sender_chat_id_here", // Unique identifier of the target sender chat
+});
 ```
 
 [unbanChatSenderChat](https://core.telegram.org/bots/api#unbanchatsenderchat)
 
 ```js
-    /**
-   * Use this method to unban a previously banned channel chat in a supergroup or channel. The bot must be an administrator for this to work and must have the appropriate administrator rights
-   *
-   * @param {object} Param - Object Parameter to unban chat sender chat
-   * @param {string} Param.chat_id - Unique identifier for the target chat or username of the target channel
-   * @param {number} Param.sender_chat_id - Unique identifier of the target sender chat
-   * @returns True on success
-   */
-  ctx.unbanChatSenderChat({chat_id:?, sender_chat_id:?})
+/**
+ * Unban a previously banned channel chat sender chat in a supergroup or channel.
+ */
+ctx.unbanChatSenderChat({
+  chat_id: "chat_id_here", // Unique identifier for the target supergroup or channel (e.g., -100123456789)
+  sender_chat_id: "sender_chat_id_here", // Unique identifier of the target sender chat
+});
 ```
 
 [setChatPermissions](https://core.telegram.org/bots/api#setchatpermissions)
 
 ```js
-    /**
-   * Use this method to set default chat permissions for all members. The bot must be an administrator in the group or a supergroup for this to work and must have the can_restrict_members administrator rights
-   *
-   * @param {object} Param - Object Parameter to set chat permissions
-   * @param {string} Param.chat_id - Unique identifier for the target chat or username of the target supergroup
-   * @param {object} Param.permissions - object for new default chat permissions
-   * @returns True on success
-   */
-  ctx.setChatPermissions({chat_id:?, permissions:?})
+/**
+ * Set default chat permissions for all members.
+ */
+ctx.setChatPermissions({
+  chat_id: "chat_id_here", // Unique identifier for the target group or supergroup (e.g., -100123456789)
+  permissions: {
+    can_send_messages: true, // Allow sending messages
+    can_send_media_messages: true, // Allow sending media messages (photos, videos)
+    can_send_polls: true, // Allow sending polls
+    can_send_other_messages: true, // Allow sending other messages (voice, documents, etc.)
+    can_add_web_page_previews: true, // Allow adding web page previews to messages
+    can_change_info: true, // Allow changing group information
+    can_invite_users: true, // Allow inviting new users
+    can_pin_messages: true, // Allow pinning messages
+  },
+});
 ```
 
 [exportChatInviteLink](https://core.telegram.org/bots/api#exportchatinvitelink)
 
 ```js
-    /**
-   * Use this method to generate a new primary invite link for a chat; any previously generated primary link is revoked. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights
-   *
-   * @param {object} Param - Object Parameter to export chat invite link
-   * @param {string} Param.chat_id - Unique identifier for the target chat or username of the target channel
-   * @returns the new invite link as String on success
-   */
-  ctx.exportChatInviteLink({chat_id:?})
+/**
+ * Generate a new primary invite link for a chat.
+ */
+ctx.exportChatInviteLink({
+  chat_id: "your_chat_id", // Unique identifier for the target chat or username of the target channel
+});
 ```
 
 [createChatInviteLink](https://core.telegram.org/bots/api#createchatinvitelink)
 
 ```js
-    /**
-   * Use this method to create an additional invite link for a chat. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. The link can be revoked using the method revokeChatInviteLink
-   *
-   * @param {object} Param - Object Parameter to create chat invite link
-   * @param {string} Param.chat_id - Unique identifier for the target chat or username of the target channel
-   * @param {string} [Param.name] - Invite link name; 0-32 characters
-   * @param {number} [Param.expire_date] - Point in time (Unix timestamp) when the link will expire
-   * @param {number} [Param.member_limit] - The maximum number of users that can be members of the chat simultaneously after joining the chat via this invite link; 1-99999
-   * @param {boolean} [Param.creates_join_request] - True, if users joining the chat via the link need to be approved by chat administrators. If True, member_limit can't be specified
-   * @returns the new invite link as ChatInviteLink object
-   */
-  ctx.createChatInviteLink({chat_id:?,...})
+/**
+ * Create an additional invite link for a chat.
+ */
+ctx.createChatInviteLink({
+  chat_id: "your_chat_id", // Unique identifier for the target chat or username of the target channel
+  name: "custom_link_name", // Optional: Invite link name (0-32 characters)
+  expire_date: 1679325600, // Optional: Unix timestamp for link expiration
+  member_limit: 100, // Optional: Maximum number of members via this link (1-99999)
+  creates_join_request: false, // Optional: True if users need approval to join via the link
+});
 ```
 
 [editChatInviteLink](https://core.telegram.org/bots/api#editchatinvitelink)
 
 ```js
-   /**
-   * Use this method to edit a non-primary invite link created by the bot. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights
-   *
-   * @param {object} Param - Object Parameter to edit chat invite link
-   * @param {string} Param.chat_id - Unique identifier for the target chat or username of the target channel
-   * @param {string} Param.invite_link - The invite link to edit
-   * @param {string} [Param.name] - Invite link name; 0-32 characters
-   * @param {number} [Param.expire_date] - Point in time (Unix timestamp) when the link will expire
-   * @param {number} [Param.member_limit] - The maximum number of users that can be members of the chat simultaneously after joining the chat via this invite link; 1-99999
-   * @param {boolean} [Param.creates_join_request] - True, if users joining the chat via the link need to be approved by chat administrators. If True, member_limit can't be specified
-   * @returns the edited invite link as a ChatInviteLink object
-   */
-  ctx.editChatInviteLink({chat_id:?, invite_link:? ...})
+/**
+ * Edit a chat invite link.
+ */
+ctx.editChatInviteLink({
+  chat_id: "TargetChat", // Unique identifier for the target chat or username (e.g., 'TargetChat')
+  invite_link: "InviteLinkToEdit", // The invite link to edit (e.g., 'InviteLinkToEdit')
+  name: "NewLinkName", // Optional: Invite link name (0-32 characters) (e.g., 'NewLinkName')
+  expire_date: 1679788800, // Optional: Unix timestamp for link expiration (e.g., 1679788800)
+  member_limit: 100, // Optional: Maximum number of simultaneous members (1-99999) (e.g., 100)
+  creates_join_request: true, // Optional: Users joining need admin approval (True/False) (e.g., true)
+});
 ```
 
 [revokeChatInviteLink](https://core.telegram.org/bots/api#revokechatinvitelink)
 
 ```js
-   /**
-   * Use this method to revoke an invite link created by the bot. If the primary link is revoked, a new link is automatically generated. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights
-   *
-   * @param {object} Param - Object Parameter to revoke chat invite link
-   * @param {string} Param.chat_id - Unique identifier of the target chat or username of the target channel
-   * @param {string} Param.invite_link - The invite link to revoke
-   * @returns the revoked invite link as ChatInviteLink object
-   */
-  ctx.revokeChatInviteLink({chat_id:?, invite_link:?})
+/**
+ * Revoke a chat invite link.
+ */
+ctx.revokeChatInviteLink({
+  chat_id: "TargetChat", // Unique identifier for the target chat or username (e.g., 'TargetChat')
+  invite_link: "InviteLinkToRevoke", // The invite link to revoke (e.g., 'InviteLinkToRevoke')
+});
 ```
 
 [approveChatJoinRequest](https://core.telegram.org/bots/api#approvechatjoinrequest)
 
 ```js
-    /**
-   * Use this method to approve a chat join request. The bot must be an administrator in the chat for this to work and must have the can_invite_users administrator right
-   *
-   * @param {object} Param - Object Parameter to Approve chat join request
-   * @param {string} Param.chat_id - Unique identifier for the target chat or username of the target channel
-   * @param {number} Param.user_id - Unique identifier of the target user
-   * @returns True on success
-   */
-  ctx.approveChatJoinRequest({chat_id:?, user_id:?})
+/**
+ * Approve a chat join request.
+ */
+ctx.approveChatJoinRequest({
+  chat_id: "TargetChat", // Unique identifier for the target chat or username (e.g., 'TargetChat')
+  user_id: 12345, // Unique identifier of the target user (e.g., 12345)
+});
 ```
 
 [declineChatJoinRequest](https://core.telegram.org/bots/api#declinechatjoinrequest)
 
 ```js
-    /**
-   * Use this method to decline a chat join request. The bot must be an administrator in the chat for this to work and must have the can_invite_users administrator right
-   *
-   * @param {object} Param - Object Parameter to decline chat join request
-   * @param {string} Param.chat_id - Unique identifier for the target chat or username of the target channel
-   * @param {number} Param.user_id - Unique identifier of the target user
-   * @returns True on success
-   */
-  ctx.declineChatJoinRequest({chat_id:?, user_id:?})
+/**
+ * Decline a chat join request.
+ */
+ctx.declineChatJoinRequest({
+  chat_id: "TargetChat", // Unique identifier for the target chat or username (e.g., 'TargetChat')
+  user_id: 12345, // Unique identifier of the target user (e.g., 12345)
+});
 ```
 
 [setChatPhoto](https://core.telegram.org/bots/api#setchatphoto)
 
 ```js
-    /**
-   * Use this method to set a new profile photo for the chat. Photos can't be changed for private chats. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights
-   *
-   * @param {object} Param - Object Parameter to set chat photo
-   * @param {string} Param.chat_id - Unique identifier for the target chat or username of the target channel
-   * @param {string} Param.photo - New chat photo, uploaded using multipart/form-data
-   * @returns True on success
-   */
-  ctx.setChatPhoto({chat_id:?, photo:?})
+/**
+ * Set a new chat profile photo.
+ */
+ctx.setChatPhoto({
+  chat_id: "TargetChat", // Unique identifier for the target chat or username (e.g., 'TargetChat')
+  photo: "PhotoMultipartFormData", // New chat photo, uploaded using multipart/form-data (e.g., 'PhotoMultipartFormData')
+});
 ```
 
 [deleteChatPhoto](https://core.telegram.org/bots/api#deletechatphoto)
 
 ```js
-    /**
-   * Use this method to delete a chat photo. Photos can't be changed for private chats. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights
-   *
-   * @param {object} Param - Object Parameter to delete chat photo
-   * @param {string} Param.chat_id - Unique identifier for the target chat or username of the target channel
-   * @returns True on success
-   */
-  ctx.deleteChatPhoto({chat_id:?})
+/**
+ * Delete the chat photo.
+ */
+ctx.deleteChatPhoto({
+  chat_id: "TargetChat", // Unique identifier for the target chat or username (e.g., 'TargetChat')
+});
 ```
 
-[](https://core.telegram.org/bots/api#setchattitle)
+[setChatTitle](https://core.telegram.org/bots/api#setchattitle)
 
 ```js
-    /**
-   * Use this method to change the title of a chat. Titles can't be changed for private chats. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights
-   *
-   * @param {object} Param - Object Parameter to set chat title
-   * @param {string} Param.chat_id - Unique identifier for the target chat or username of the target channel
-   * @param {string} Param.title - New chat title, 1-255 characters
-   * @returns True on success
-   */
-  ctx.setChatTitle({chat_id:?, title:?})
+/**
+ * Change the chat title.
+ */
+ctx.setChatTitle({
+  chat_id: "TargetChat", // Unique identifier for the target chat or username (e.g., 'TargetChat')
+  title: "NewChatTitle", // New chat title, 1-255 characters (e.g., 'NewChatTitle')
+});
 ```
 
 [setChatDescription](https://core.telegram.org/bots/api#setchatdescription)
 
 ```js
-    /**
-   * Use this method to change the description of a group, a supergroup or a channel. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights
-   *
-   * @param {object} Param - Object Parameter to set chat description
-   * @param {string} Param.chat_id - 	Unique identifier for the target chat or username of the target channel
-   * @param {string} [Param.description] - New chat description, 0-255 characters
-   * @returns True on success
-   */
-  ctx.setChatDescription({chat_id:?,...})
+/**
+ * Change the chat description.
+ */
+ctx.setChatDescription({
+  chat_id: "TargetChat", // Unique identifier for the target chat or username (e.g., 'TargetChat')
+  description: "NewDescription", // New chat description, 0-255 characters (e.g., 'NewDescription')
+});
 ```
 
 [pinChatMessage](https://core.telegram.org/bots/api#pinchatmessage)
 
 ```js
-    /**
-   * Use this method to add a message to the list of pinned messages in a chat. If the chat is not a private chat, the bot must be an administrator in the chat for this to work and must have the 'can_pin_messages' administrator right in a supergroup or 'can_edit_messages' administrator right in a channel
-   *
-   * @param {object} Param - Object Parameter to pin chat message
-   * @param {string} Param.chat_id - Unique identifier for the target chat or username of the target channel
-   * @param {number} Param.message_id - Identifier of a message to pin
-   * @param {boolean} [Param.disable_notification ]- Pass True if it is not necessary to send a notification to all chat members about the new pinned message. Notifications are always disabled in channels and private chats
-   * @returns True on success
-   */
-  ctx.pinChatMessage({chat_id:?, message_id:?,...})
+/**
+ * Pin a chat message.
+ */
+ctx.pinChatMessage({
+  chat_id: "TargetChat", // Unique identifier for the target chat or username (e.g., 'TargetChat')
+  message_id: 123, // Identifier of a message to pin (e.g., 123)
+  disable_notification: true, // Pass True to not send a notification (e.g., true)
+});
 ```
 
 [unpinChatMessage](https://core.telegram.org/bots/api#unpinchatmessage)
 
 ```js
-    /**
-   * Use this method to remove a message from the list of pinned messages in a chat. If the chat is not a private chat, the bot must be an administrator in the chat for this to work and must have the 'can_pin_messages' administrator right in a supergroup or 'can_edit_messages' administrator right in a channel
-   *
-   * @param {object} Param - Object Parameter to unpin chat message
-   * @param {string} Param.chat_id - Unique identifier for the target chat or username of the target channel
-   * @param {number} [Param.message_id] - Identifier of a message to unpin. If not specified, the most recent pinned message
-   * @returns True on success
-   */
-  ctx.unpinChatMessage({chat_id:?, ...})
+/**
+ * Unpin a chat message.
+ */
+ctx.unpinChatMessage({
+  chat_id: "TargetChat", // Unique identifier for the target chat or username (e.g., 'TargetChat')
+  message_id: 123, // Identifier of a message to unpin (e.g., 123)
+});
 ```
 
 [unpinAllChatMessages](https://core.telegram.org/bots/api#unpinallchatmessages)
 
 ```js
-   /**
-   * Use this method to clear the list of pinned messages in a chat. If the chat is not a private chat, the bot must be an administrator in the chat for this to work and must have the 'can_pin_messages' administrator right in a supergroup or 'can_edit_messages' administrator right in a channel
-   *
-   * @param {object} Param - Object Parameter to unpin all chat message
-   * @param {string} Param.chat_id - Unique identifier for the target chat or username of the target channel
-   * @returns True on success
-   */
-  ctx.unpinAllChatMessages({chat_id:?})
+/**
+ * Clear the list of pinned messages in a chat.
+ */
+ctx.unpinAllChatMessages({
+  chat_id: "TargetChat", // Unique identifier for the target chat or username (e.g., 'TargetChat')
+});
 ```
 
 [leaveChat](https://core.telegram.org/bots/api#unpinallchatmessages)
 
 ```js
-   /**
-   * Use this method for your bot to leave a group, supergroup or channel
-   *
-   * @param {object} Param - Object Parameter to leave Chat
-   * @param {string} Param.chat_id - Unique identifier for the target chat or username of the target channel
-   * @returns True on success
-   */
-  ctx.leaveChat({chat_id:?})
+/**
+ * Make your bot leave a group, supergroup, or channel.
+ */
+ctx.leaveChat({
+  chat_id: "TargetChat", // Unique identifier for the target chat or username (e.g., 'TargetChat')
+});
 ```
 
 [getChat](https://core.telegram.org/bots/api#getchat)
 
 ```js
-    /**
-   * Use this method to get up to date information about the chat (current name of the user for one-on-one conversations, current username of a user, group or channel, etc.)
-   *
-   * @param {object} Param - Object Parameter to get Chat
-   * @param {string} Param.chat_id - Unique identifier for the target chat or username of the target channel
-   * @returns a Chat object on success
-   */
-  ctx.getChat({chat_id:?})
+/**
+ * Get up-to-date information about a chat.
+ */
+ctx.getChat({
+  chat_id: "TargetChat", // Unique identifier for the target chat or username (e.g., 'TargetChat')
+});
 ```
 
 [getChatAdministrators](https://core.telegram.org/bots/api#getchatadministrators)
 
 ```js
-    /**
-   * Use this method to get a list of administrators in a chat, which aren't bots
-   *
-   * @param {object} Param - Object Parameter to get Chat administrators
-   * @param {string} Param.chat_id - Unique identifier for the target chat or username of the target channel
-   * @returns an Array of ChatMember objects
-   */
-  ctx.getChatAdministrators({chat_id:?})
+/**
+ * Get a list of administrators in a chat (excluding bots).
+ */
+ctx.getChatAdministrators({
+  chat_id: "TargetChat", // Unique identifier for the target chat or username (e.g., 'TargetChat')
+});
 ```
 
 [getChatMemberCount](https://core.telegram.org/bots/api#getchatmembercount)
 
 ```js
-    /**
-   * Use this method to get the number of members in a chat
-   *
-   * @param {object} Param - Object Parameter to get member count
-   * @param {string} chat_id - Unique identifier for the target chat or username of the target channel
-   * @returns number on success
-   */
-  ctx.getChatMemberCount({chat_id:?})
+/**
+ * Get the number of members in a chat.
+ */
+ctx.getChatMemberCount({
+  chat_id: "TargetChat", // Unique identifier for the target chat or username (e.g., 'TargetChat')
+});
 ```
 
 [getChatMember](https://core.telegram.org/bots/api#getchatmember)
 
 ```js
-  /**
-   * Use this method to get information about a member of a chat
-   *
-   * @param {object} Param - Object Parameter to get chat member
-   * @param {string} Param.chat_id - Unique identifier for the target chat or username of the target channel
-   * @param {number} Param.user_id - Unique identifier of the target user
-   * @returns a ChatMember object on success
-   */
-  ctx.getChatMember({chat_id:?, user_id:?})
+/**
+ * Get information about a member of a chat.
+ */
+ctx.getChatMember({
+  chat_id: "TargetChat", // Unique identifier for the target chat or username (e.g., 'TargetChat')
+  user_id: 123456789, // Unique identifier of the target user
+});
 ```
 
 [setChatStickerSet](https://core.telegram.org/bots/api#setchatstickerset)
 
 ```js
-   /**
-   * Use this method to set a new group sticker set for a supergroup. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Use the field can_set_sticker_set optionally returned in getChat requests to check if the bot can use this method
-   *
-   * @param {object} Param - Object Parameter to set chat sticker set
-   * @param {string} Param.chat_id - Unique identifier for the target chat or username of the target supergroup
-   * @param {string} Param.sticker_set_name - Name of the sticker set to be set as the group sticker set
-   * @returns True on success
-   */
-  ctx.setChatStickerSet({chat_id:?, sticker_set_name:?})
+/**
+ * Set a new group sticker set for a supergroup.
+ */
+ctx.setChatStickerSet({
+  chat_id: "TargetSupergroup", // Unique identifier for the target supergroup or username (e.g., 'TargetSupergroup')
+  sticker_set_name: "YourStickerSetName", // Name of the sticker set to be set as the group sticker set
+});
 ```
 
 [deleteChatStickerSet](https://core.telegram.org/bots/api#deletechatstickerset)
 
 ```js
-   /**
-   * Use this method to delete a group sticker set from a supergroup. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Use the field can_set_sticker_set optionally returned in getChat requests to check if the bot can use this method
-   *
-   * @param {object} Param - Object Parameter to delete chat sticker set
-   * @param {string} Param.chat_id - Unique identifier for the target chat or username of the target channel
-   * @returns True on success
-   */
-  ctx.deleteChatStickerSet({chat_id:?})
+/**
+ * Delete a group sticker set from a supergroup.
+ */
+ctx.deleteChatStickerSet({
+  chat_id: "TargetSupergroup", // Unique identifier for the target supergroup or username (e.g., 'TargetSupergroup')
+});
 ```
 
 [answerCallbackQuery](https://core.telegram.org/bots/api#answercallbackquery)
 
 ```js
-    /**
-   * Use this method to send answers to callback queries sent from inline keyboards. The answer will be displayed to the user as a notification at the top of the chat screen or as an alert. On success, True is returned
-   *
-   * @param {object} Param - Object Parameter to answer callback query
-   * @param {string} Param.callback_query_id - Unique identifier for the query to be answered
-   * @param {string} [Param.text] - Text of the notification. If not specified, nothing will be shown to the user, 0-200 characters
-   * @param {boolean} [Param.show_alert] - If True, an alert will be shown by the client instead of a notification at the top of the chat screen. Defaults to false
-   * @param {string} [Param.urls] - URL that will be opened by the user's client. If you have created a Game and accepted the conditions via @BotFather, specify the URL that opens your game - note that this will only work if the query comes from a callback_game button
-   * Otherwise, you may use links like t.me/your_bot?start=XXXX that open your bot with a parameter
-   * @param {number} [Param.cache_time] - The maximum amount of time in seconds that the result of the callback query may be cached client-side. Telegram apps will support caching starting in version 3.14. Defaults to 0
-   * @returns True on success
-   */
-  ctx.answerCallbackQuery({callback_query_id:?,...})
+/**
+ * Send answers to callback queries.
+ */
+ctx.answerCallbackQuery({
+  callback_query_id: "YourCallbackQueryID", // Unique identifier for the query to be answered
+  text: "Your response text", // Text of the notification (optional)
+  show_alert: false, // If True, an alert will be shown instead of a notification (optional)
+  url: "https://example.com", // URL to open by the user's client (optional)
+  cache_time: 0, // Maximum time for client-side caching (optional)
+});
 ```
 
 [deleteMyCommands](https://core.telegram.org/bots/api#deletemycommands)
 
 ```js
-   /**
-   * Use this method to delete the list of the bot's commands for the given scope and user language. After deletion, higher level commands will be shown to affected users
-   *
-   * @param {object} Param - Object Parameter to delete commands
-   * @param {object} [Param.scope] - describing scope of users for which the commands are relevant. Defaults to BotCommandScopeDefault
-   * @param {string} [Param.language_code] - A two-letter ISO 639-1 language code. If empty, commands will be applied to all users from the given scope, for whose language there are no dedicated commands
-   * @returns True on success
-   */
-  ctx.deleteMyCommands({...})
+/**
+ * Delete the bot's commands for the given scope and user language.
+ */
+ctx.deleteMyCommands({
+  scope: {
+    type: "scope_type", // Replace with the desired scope type, e.g., 'chat' or 'user'
+    chat_id: "your_chat_id", // Replace with the chat ID
+    user_id: "your_user_id", // Replace with the user ID
+  },
+  language_code: "your_language_code", // Replace with the two-letter ISO 639-1 language code (optional)
+});
 ```
 
 [getMyCommands](https://core.telegram.org/bots/api#getmycommands)
 
 ```js
-
-  /**
-   * Use this method to get the current list of the bot's commands for the given scope and user language
-   *
-   *
-   * @param {object} [Param.scope] - describing scope of users. Defaults to BotCommandScopeDefault
-   * @param {string} [Param.language_code] - A two-letter ISO 639-1 language code or an empty string
-   * @returns an Array of BotCommand objects. If commands aren't set, an empty list is returned
-   */
-  ctx.getMyCommands({...})
+/**
+ * Get the current list of bot commands.
+ */
+ctx.getMyCommands({
+  scope: "BotCommandScopeDefault", // Optional: Scope of users (e.g., 'BotCommandScopeDefault')
+  language_code: "en", // Optional: Language code (e.g., 'en')
+});
 ```
 
 [setChatMenuButton](https://core.telegram.org/bots/api#setchatmenubutton)
 
 ```js
-  /**
-   * Use this method to change the bot's menu button in a private chat, or the default menu button
-   *
-   * @param {object} Param - Object Parameter to set chat menu button
-   * @param {number} [Param.chat_id] - Unique identifier for the target private chat. If not specified, default bot's menu button will be changed
-   * @param {object} [Param.menu_button] - object for the bot's new menu button. Defaults to MenuButtonDefault
-   * @returns True on success
-   */
-  ctx.setChatMenuButton({...})
+/**
+ * Change the bot's menu button in a private chat or the default menu button.
+ */
+ctx.setChatMenuButton({
+  chat_id: 12345, // Optional: Unique identifier for the target private chat (e.g., 12345)
+  menu_button: "MenuButtonDefault", // Optional: Object for the bot's new menu button (e.g., 'MenuButtonDefault')
+});
 ```
 
 [getChatMenuButton](https://core.telegram.org/bots/api#getchatmenubutton)
 
 ```js
-   /**
-   * Use this method to get the current value of the bot's menu button in a private chat, or the default menu button
-   *
-   * @param {object} Param - Object Parameter to get chat menu button
-   * @param {number} [Param.chat_id] - Unique identifier for the target private chat. If not specified, default bot's menu button will be returned
-   * @returns MenuButton on success
-   */
-  ctx.getChatMenuButton({...})
+/**
+ * Get the current value of the bot's menu button in a private chat or the default menu button.
+ */
+ctx.getChatMenuButton({
+  chat_id: 12345, // Optional: Unique identifier for the target private chat (e.g., 12345)
+});
 ```
 
 [setMyDefaultAdministratorRights](https://core.telegram.org/bots/api#setmydefaultadministratorrights)
 
 ```js
-   /**
-   * Use this method to change the default administrator rights requested by the bot when it's added as an administrator to groups or channels. These rights will be suggested to users, but they are are free to modify the list before adding the bot
-   *
-   * @param {object} Param - Object Parameter to set default administrator rights
-   * @param {object} [Param.rights] - object describing new default administrator rights. If not specified, the default administrator rights will be cleared
-   * @param {boolean} [Param.for_channels] - Pass True to change the default administrator rights of the bot in channels. Otherwise, the default administrator rights of the bot for groups and supergroups will be changed
-   * @returns True on success
-   */
-  ctx.setMyDefaultAdministratorRights({...})
+/**
+ * Change the default administrator rights requested by the bot.
+ */
+ctx.setMyDefaultAdministratorRights({
+  rights: {
+    can_manage_messages: true, // Example: Set permission to manage messages
+    can_manage_chat: false, // Example: Remove permission to manage the chat
+  },
+  for_channels: true, // Optional: Change the rights for channels (e.g., true)
+});
 ```
 
 [getMyDefaultAdministratorRights](https://core.telegram.org/bots/api#getmydefaultadministratorrights)
 
 ```js
-    /**
-   * Use this method to get the current default administrator rights of the bot
-   *
-   * @param {object} Param - Object Parameter to get default administrator rights
-   * @param {boolean} [Param.for_channels] - Pass True to get default administrator rights of the bot in channels. Otherwise, default administrator rights of the bot for groups and supergroups will be returned
-   * @returns ChatAdministratorRights on success
-   */
+  /**
+ * Get the current default administrator rights of the bot.
+ */
+ctx.getMyDefaultAdministratorRights({
+  for_channels: true             // Optional: Get default administrator rights for channels (e.g., true)
+});
+
   ctx.getMyDefaultAdministratorRights({...})
 ```
 
 [sendInvoice](https://core.telegram.org/bots/api#sendinvoice)
 
 ```js
-   /**
-   * Use this method to send invoices
-   *
-   * @param {object} Param - Object Parameter to send invoice
-   * @param {string} Param.chat_id - Unique identifier for the target chat or username of the target channel
-   * @param {string} Param.title - Product name, 1-32 characters
-   * @param {string} Param.description - Product description, 1-255 characters
-   * @param {string} Param.payload - Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user, use for your internal processes
-   * @param {string} Param.provider_token - Payment provider token, obtained via @BotFather
-   * @param {string} Param.currency - Three-letter ISO 4217 currency code
-   * @param {object} [Param.prices] - list of components (e.g. product price, tax, discount, delivery cost, delivery tax, bonus, etc.)
-   * @param {object} [Param.reply_markup] - object for an inline keyboard. If empty, one 'Pay total price' button will be shown. If not empty, the first button must be a Pay button
-   * @param {number} [Param.max_tip_amount] - The maximum accepted amount for tips in the smallest units of the currency (integer, not float/double). For example, for a maximum tip of US$ 1.45 pass max_tip_amount = 145. See the exp parameter in currencies.json, it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0
-   * @param {object} [Param.suggested_tip_amounts] - array of suggested amounts of tips in the smallest units of the currency (integer, not float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increased order and must not exceed max_tip_amount
-   * @param {string} [Param.start_parameter] - Unique deep-linking parameter. If left empty, forwarded copies of the sent message will have a Pay button, allowing multiple users to pay directly from the forwarded message, using the same invoice. If non-empty, forwarded copies of the sent message will have a URL button with a deep link to the bot (instead of a Pay button), with the value used as the start parameter
-   * @param {string} [Param.provider_data] - data about the invoice, which will be shared with the payment provider. A detailed description of required fields should be provided by the payment provider
-   * @param {string} [Param.photo_url] - URL of the product photo for the invoice. Can be a photo of the goods or a marketing image for a service. People like it better when they see what they are paying for
-   * @param {number} [Param.photo_size] - Photo size in bytes
-   * @param {number} [Param.photo_width] - Photo width
-   * @param {number} [Param.photo_height] - Photo height
-   * @param {boolean} [Param.need_name] - Pass True if you require the user's full name to complete the order
-   * @param {boolean} [Param.need_phone_number] - Pass True if you require the user's phone number to complete the order
-   * @param {boolean} [Param.need_email] - Pass True if you require the user's email address to complete the order
-   * @param {boolean} [Param.need_shipping_address] - Pass True if you require the user's shipping address to complete the order
-   * @param {boolean} [Param.send_phone_number_to_provider] - Pass True if the user's phone number should be sent to provider
-   * @param {boolean} [Param.send_email_to_provider] - Pass True if the user's email address should be sent to provider
-   * @param {boolean} [Param.is_flexible] - Pass True if the final price depends on the shipping method
-   * @param {boolean} [Param.disable_notification] - Sends the message silently. Users will receive a notification with no sound
-   * @param {boolean} [Param.protect_content] - Protects the contents of the sent message from forwarding and saving
-   * @param {number} [Param.reply_to_message_id] - If the message is a reply, ID of the original message
-   * @param {boolean} [Param.allow_sending_without_reply] - Pass True if the message should be sent even if the specified replied-to message is not found
-   * @returns the sent Message
-   */
-  ctx.sendInvoice({chat_id:?, title:?, description:?, payload:?, provider_token:?, currency:?, ...})
+/**
+ * Send an invoice.
+ */
+ctx.sendInvoice({
+  chat_id: 123456789, // Unique identifier for the target chat or username of the target channel
+  title: "Product Name", // Product name (1-32 characters)
+  description: "Product Description", // Product description (1-255 characters)
+  payload: "invoice_payload", // Bot-defined invoice payload (1-128 bytes)
+  provider_token: "provider_token", // Payment provider token obtained via @BotFather
+  currency: "USD", // Three-letter ISO 4217 currency code
+  // Optional fields:
+  prices: [
+    {
+      // List of components (e.g., product price, tax, discount, etc.)
+      label: "Product", // Label for the price component
+      amount: 10000, // Price amount in the smallest unit of the currency
+    },
+  ],
+  reply_markup: {
+    // Inline keyboard for the invoice
+    inline_keyboard: [
+      [
+        { text: "Pay", pay: true }, // A Pay button in the keyboard
+      ],
+    ],
+  },
+  max_tip_amount: 500, // The maximum accepted amount for tips (in the smallest units of the currency)
+  suggested_tip_amounts: [100, 200], // Array of suggested tip amounts
+  start_parameter: "invoice_start", // Unique deep-linking parameter
+  provider_data: "provider_data", // Data about the invoice shared with the payment provider
+  photo_url: "https://example.com/product.jpg", // URL of the product photo
+  photo_size: 12345, // Photo size in bytes
+  photo_width: 640, // Photo width
+  photo_height: 480, // Photo height
+  need_name: true, // Require the user's full name
+  need_phone_number: true, // Require the user's phone number
+  need_email: true, // Require the user's email address
+  need_shipping_address: true, // Require the user's shipping address
+  send_phone_number_to_provider: true, // Send the user's phone number to the provider
+  send_email_to_provider: true, // Send the user's email address to the provider
+  is_flexible: true, // The final price depends on the shipping method
+  disable_notification: false, // Send the message with notification
+  protect_content: false, // Protect the contents of the sent message
+  reply_to_message_id: 987654321, // If the message is a reply, ID of the original message
+  allow_sending_without_reply: true, // Send the message even if the specified replied-to message is not found
+});
 ```
 
 [createInvoiceLink](https://core.telegram.org/bots/api#function)
 
 ```js
-   /**
-   * Use this method to create a link for an invoice
-   *
-   * @param {object} Param - Object Parameter to create invoice link
-   * @param {string} Param.title - Product name, 1-32 characters
-   * @param {string} Param.description - Product description, 1-255 characters
-   * @param {string} Param.payload - Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user, use for your internal processes
-   * @param {string} Param.provider_token - Payment provider token, obtained via @BotFather
-   * @param {string} Param.currency - Three-letter ISO 4217 currency code
-   * @param {object} Param.prices - list of components (e.g. product price, tax, discount, delivery cost, delivery tax, bonus, etc.)
-   * @param {number} [Param.max_tip_amount] - The maximum accepted amount for tips in the smallest units of the currency (integer, not float/double). For example, for a maximum tip of US$ 1.45 pass max_tip_amount = 145. See the exp parameter in currencies.json, it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0
-   * @param {object} [Param.suggested_tip_amounts] - array of suggested amounts of tips in the smallest units of the currency (integer, not float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increased order and must not exceed max_tip_amount
-   * @param {string} [Param.provider_data] - data about the invoice, which will be shared with the payment provider. A detailed description of required fields should be provided by the payment provider
-   * @param {string} [Param.photo_url] - URL of the product photo for the invoice. Can be a photo of the goods or a marketing image for a service. People like it better when they see what they are paying for
-   * @param {number} [Param.photo_size] - Photo size in bytes
-   * @param {number} [Param.photo_width] - Photo width
-   * @param {number} [Param.photo_height] - Photo height
-   * @param {boolean} [Param.need_name] - Pass True if you require the user's full name to complete the order
-   * @param {boolean} [Param.need_phone_number] - Pass True if you require the user's phone number to complete the order
-   * @param {boolean} [Param.need_email] - Pass True if you require the user's email address to complete the order
-   * @param {boolean} [Param.need_shipping_address] - Pass True if you require the user's shipping address to complete the order
-   * @param {boolean} [Param.send_phone_number_to_provider] - Pass True if the user's phone number should be sent to provider
-   * @param {boolean} [Param.send_email_to_provider] - Pass True if the user's email address should be sent to provider
-   * @param {boolean} [Param.is_flexible] - Pass True if the final price depends on the shipping method
-   * @returns the created invoice link as String on success
-   */
-  ctx.createInvoiceLink(chat_id:?, title:?, description:?, payload:?, provider_token:?, currency:?,prices:?, ...)
+/**
+ * Create an invoice link.
+ */
+ctx.createInvoiceLink({
+  title: "Product Name", // Product name (1-32 characters)
+  description: "Product Description", // Product description (1-255 characters)
+  payload: "invoice_payload", // Bot-defined invoice payload (1-128 bytes)
+  provider_token: "provider_token", // Payment provider token obtained via @BotFather
+  currency: "USD", // Three-letter ISO 4217 currency code
+  prices: [
+    {
+      // List of components (e.g., product price, tax, discount, etc.)
+      label: "Product", // Label for the price component
+      amount: 10000, // Price amount in the smallest unit of the currency
+    },
+  ],
+  // Optional fields:
+  max_tip_amount: 500, // The maximum accepted amount for tips (in the smallest units of the currency)
+  suggested_tip_amounts: [100, 200], // Array of suggested tip amounts
+  provider_data: "provider_data", // Data about the invoice shared with the payment provider
+  photo_url: "https://example.com/product.jpg", // URL of the product photo
+  photo_size: 12345, // Photo size in bytes
+  photo_width: 640, // Photo width
+  photo_height: 480, // Photo height
+  need_name: true, // Require the user's full name
+  need_phone_number: true, // Require the user's phone number
+  need_email: true, // Require the user's email address
+  need_shipping_address: true, // Require the user's shipping address
+  send_phone_number_to_provider: true, // Send the user's phone number to the provider
+  send_email_to_provider: true, // Send the user's email address to the provider
+  is_flexible: true, // The final price depends on the shipping method
+});
 ```
 
 [answerShippingQuery](https://core.telegram.org/bots/api#answershippingquery)
 
 ```js
-     /**
-   * If you sent an invoice requesting a shipping address and the parameter is_flexible was specified, the Bot API will send an Update with a shipping_query field to the bot. Use this method to reply to shipping queries
-   *
-   * @param {object} Param - Object Parameter to answer shipping query
-   * @param {string} Param.shipping_query_id - Unique identifier for the query to be answered
-   * @param {boolean} Param.ok - Pass True if delivery to the specified address is possible and False if there are any problems (for example, if delivery to the specified address is not possible)
-   * @param {object} [Param.shipping_options] - Required if ok is True. A JSON-serialized array of available shipping options
-   * @param {string} [Param.error_message] - Required if ok is False. Error message in human readable form that explains why it is impossible to complete the order (e.g. "Sorry, delivery to your desired address is unavailable'). Telegram will display this message to the user
-   * @returns True On success
-   */
-  ctx.answerShippingQuery({shipping_query_id:?, ok:?, ...})
+/**
+ * Reply to a shipping query.
+ */
+ctx.answerShippingQuery({
+  shipping_query_id: "unique_query_id", // Unique identifier for the query to be answered
+  ok: true, // Pass True if delivery to the specified address is possible
+  // Optional fields:
+  shipping_options: [
+    {
+      // Required if 'ok' is True. An array of available shipping options
+      id: "option_1", // Unique identifier for the shipping option
+      title: "Option 1", // Title of the shipping option
+      prices: [
+        {
+          // List of components (e.g., product price, tax, discount, etc.)
+          label: "Shipping", // Label for the price component
+          amount: 1000, // Price amount in the smallest unit of the currency
+        },
+      ],
+    },
+  ],
+  error_message: "Sorry, delivery is unavailable", // Required if 'ok' is False. Error message explaining the issue
+});
 ```
 
 [answerPreCheckoutQuery](https://core.telegram.org/bots/api#answerprecheckoutquery)
 
 ```js
-   /**
-   * Once the user has confirmed their payment and shipping details, the Bot API sends the final confirmation in the form of an Update with the field pre_checkout_query. Use this method to respond to such pre-checkout queries
-   *
-   * @param {object} Param - Object Parameter to answer pre checkout query
-   * @param {string} Param.shipping_query_id - Unique identifier for the query to be answered
-   * @param {boolean} Param.ok - Specify True if everything is alright (goods are available, etc.) and the bot is ready to proceed with the order. Use False if there are any problems
-   * @param {string} [Param.error_message] - Required if ok is False. Error message in human readable form that explains why it is impossible to complete the order (e.g. "Sorry, delivery to your desired address is unavailable'). Telegram will display this message to the user
-   * @returns True On success
-   */
-  ctx.answerPreCheckoutQuery({shipping_query_id:?, ok:?, ...})
-```
-
-```js
-   /**
-   * Reply Message anywhere
-   * @param {string|number} Message - message to reply
-   * @param {object} Param - Object Parameter to send message
-   * @param {number} [Param.message_thread_id] - Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
-   * @param {object} [Param.reply_markup] - object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user
-   * @param {string} [Param.parse_mode] - Mode for parsing entities in the message text
-   * @param {object} [Param.entities] - list of special entities that appear in message text, which can be specified instead of parse_mode
-   * @param {boolean} [Param.disable_web_page_preview] - Disables link previews for links in this message
-   * @param {boolean} [Param.disable_notification] - Sends the message silently. Users will receive a notification with no sound
-   * @param {boolean} [Param.protect_content] - Protects the contents of the sent message from forwarding and saving
-   * @param {number} [Param.reply_to_message_id] - If the message is a reply, ID of the original message
-   * @param {boolean} [Param.allow_sending_without_reply] - Pass True, if the message should be sent even if the specified replied-to message is not found
-   * @returns the sent Message
-   */
-  ctx.reply(Message, {...})
-```
-
-```js
-   /**
-   * Use this method to edit text and game messages. On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned
-   * https://core.telegram.org/bots/api#editmessagetext
-   * @param {object} Param - Object Parameter to edit message text
-   * @param {number} [Param.inline_message_id] - Required if chat_id and message_id are not specified. Identifier of the inline message
-   * @param {string} Param.text - New text of the message, 1-4096 characters after entities parsing
-   * @param {string} [Param.parse_mode] - Mode for parsing entities in the message text
-   * @param {object} [Paramreply_markup] - object for an inline keyboard
-   * @param {object} [Param.entities] - list of special entities that appear in message text, which can be specified instead of parse_mode
-   * @param {boolean} [Param.disable_web_page_preview] - Disables link previews for links in this message
-   */
-  ctx.replyWithEditedMessage(Message, {...})
-```
-
-```js
-    /**
-   * Reply Message With HTML anywhere
-   * @param {string|number} Message
-   * @param {object} Param - Object Parameter to send message
-   * @param {number} [Param.message_thread_id] - Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
-   * @param {object} [Param.reply_markup] - object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user
-   * @param {object} [Param.entities] - list of special entities that appear in message text, which can be specified instead of parse_mode
-   * @param {boolean} [Param.disable_web_page_preview] - Disables link previews for links in this message
-   * @param {boolean} [Param.disable_notification] - Sends the message silently. Users will receive a notification with no sound
-   * @param {boolean} [Param.protect_content] - Protects the contents of the sent message from forwarding and saving
-   * @param {number} [Param.reply_to_message_id] - If the message is a reply, ID of the original message
-   * @param {boolean} [Param.allow_sending_without_reply] - Pass True, if the message should be sent even if the specified replied-to message is not found
-   * @returns the sent Message
-   */
-  ctx.replyWithHtml(Message,{...})
-```
-
-```js
-   /**
-   * Reply Message With Markdown anywhere
-   * @param {string|number} Message
-   * @param {object} Param - Object Parameter to send message
-   * @param {number} [Param.message_thread_id] - Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
-   * @param {object} [Param.reply_markup] - object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user
-   * @param {object} [Param.entities] - list of special entities that appear in message text, which can be specified instead of parse_mode
-   * @param {boolean} [Param.disable_web_page_preview] - Disables link previews for links in this message
-   * @param {boolean} [Param.disable_notification] - Sends the message silently. Users will receive a notification with no sound
-   * @param {boolean} [Param.protect_content] - Protects the contents of the sent message from forwarding and saving
-   * @param {number} [Param.reply_to_message_id] - If the message is a reply, ID of the original message
-   * @param {boolean} [Param.allow_sending_without_reply] - Pass True, if the message should be sent even if the specified replied-to message is not found
-   * @returns the sent Message
-   *
-   */
-  ctx.replyWithMarkdown(Message, {...})
-```
-
-```js
-    /**
-   * Reply With Photo
-   * @param {string} photo - Photo to send. Pass a file_id as String to send a photo that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a photo from the Internet, or upload a new photo using multipart/form-data. The photo must be at most 10 MB in size. The photo's width and height must not exceed 10000 in total. Width and height ratio must be at most 20
-   * @param {object} Param - Object Parameter to send photo
-   * @param {number} [Param.message_thread_id] - Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
-   * @param {string} [Param.parse_mode] - Mode for parsing entities in the photo caption
-   * @param {string} [Param.caption] - Photo caption (may also be used when resending photos by file_id), 0-1024 characters after entities parsing
-   * @param {object} [Param.reply_markup] - object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user
-   * @param {object} [Param.caption_entities] - list of special entities that appear in the caption, which can be specified instead of parse_mode
-   * @param {boolean} [Param.disable_notification] - Sends the message silently. Users will receive a notification with no sound
-   * @param {boolean} [Param.protect_content] - Protects the contents of the sent message from forwarding and saving
-   * @param {number} [Param.reply_to_message_id] - If the message is a reply, ID of the original message
-   * @param {boolean} [Param.allow_sending_without_reply] - Pass True if the message should be sent even if the specified replied-to message is not found
-   * @returns the sent Message
-   */
-  ctx.replyWithPhoto(photo, {...})
+/**
+ * Respond to a pre-checkout query.
+ */
+ctx.answerPreCheckoutQuery({
+  pre_checkout_query_id: "unique_query_id", // Unique identifier for the query to be answered
+  ok: true, // Specify True if everything is alright
+  // Optional field:
+  error_message: "Sorry, payment failed", // Required if 'ok' is False. Error message explaining the issue
+});
 ```
 
 ```js
 /**
- * Reply with chat action
- * @param {string} Action
+ * Reply to a message.
  */
-ctx.replyWithChatAction(Action);
+ctx.reply("Hello, World!", {
+  message_thread_id: 987654321, // Optional: Unique identifier for forum topics (for supergroups) (e.g., 987654321)
+  reply_markup: {
+    // Optional: Custom keyboard or user instructions (e.g., { "keyboard": [["Option 1", "Option 2"]] })
+    keyboard: [["Option 1", "Option 2"]],
+  },
+  parse_mode: "HTML", // Optional: Text formatting mode (e.g., "HTML")
+  entities: [
+    // Optional: Special text entities (e.g., [{ "type": "bold", "offset": 0, "length": 5 }])
+    { type: "bold", offset: 0, length: 5 },
+  ],
+  disable_web_page_preview: true, // Optional: Disable link previews (e.g., true)
+  disable_notification: false, // Optional: Send the message silently (no sound notification) (e.g., false)
+  protect_content: true, // Optional: Prevent forwarding and saving the message (e.g., true)
+  reply_to_message_id: 1234, // Optional: ID of the original message if it's a reply (e.g., 1234)
+  allow_sending_without_reply: true, // Optional: Send the message even if the replied-to message is not found (e.g., true)
+});
+```
+
+```js
+/**
+ * Edit a text or game message.
+ * If successful, the edited Message is returned (for non-inline messages), otherwise True is returned.
+ */
+ctx.replyWithEditedMessage("New text message", {
+  inline_message_id: "12345678", // Required if chat_id and message_id are not specified (e.g., "12345678")
+  text: "Updated text", // New text of the message (1-4096 characters) (e.g., "Updated text")
+  parse_mode: "Markdown", // Optional: Text formatting mode (e.g., "Markdown")
+  reply_markup: {
+    // Optional: Custom inline keyboard (e.g., { "inline_keyboard": [["Option 1", "Option 2"]] })
+    inline_keyboard: [["Option 1", "Option 2"]],
+  },
+  entities: [
+    // Optional: Special text entities (e.g., [{ "type": "bold", "offset": 0, "length": 5 }])
+    { type: "bold", offset: 0, length: 5 },
+  ],
+  disable_web_page_preview: true, // Optional: Disable link previews (e.g., true)
+});
+```
+
+```js
+/**
+ * Reply with an HTML-formatted message.
+ */
+ctx.replyWithHtml("Your HTML message goes here", {
+  message_thread_id: 987654321, // Optional: Unique identifier for forum topics (for supergroups) (e.g., 987654321)
+  reply_markup: {
+    // Optional: Custom keyboard or user instructions (e.g., { "keyboard": [["Option 1", "Option 2"]] })
+    keyboard: [["Option 1", "Option 2"]],
+  },
+  entities: [
+    // Optional: Special text entities (e.g., { type: "bold", offset: 0, length: 5 })
+    { type: "bold", offset: 0, length: 5 },
+  ],
+  disable_web_page_preview: true, // Optional: Disable link previews (e.g., true)
+  disable_notification: false, // Optional: Send the message silently (no sound notification) (e.g., false)
+  protect_content: true, // Optional: Prevent forwarding and saving the message (e.g., true)
+  reply_to_message_id: 1234, // Optional: ID of the original message if it's a reply (e.g., 1234)
+  allow_sending_without_reply: true, // Optional: Send the message even if the replied-to message is not found (e.g., true)
+});
+```
+
+```js
+/**
+ * Reply with a Markdown-formatted message.
+ */
+ctx.replyWithMarkdown("Your Markdown message goes here", {
+  message_thread_id: 987654321, // Optional: Unique identifier for forum topics (for supergroups) (e.g., 987654321)
+  reply_markup: {
+    // Optional: Custom keyboard or user instructions (e.g., { "keyboard": [["Option 1", "Option 2"]] })
+    keyboard: [["Option 1", "Option 2"]],
+  },
+  entities: [
+    // Optional: Special text entities (e.g., { type: "bold", offset: 0, length: 5 })
+    { type: "bold", offset: 0, length: 5 },
+  ],
+  disable_web_page_preview: true, // Optional: Disable link previews (e.g., true)
+  disable_notification: false, // Optional: Send the message silently (no sound notification) (e.g., false)
+  protect_content: true, // Optional: Prevent forwarding and saving the message (e.g., true)
+  reply_to_message_id: 1234, // Optional: ID of the original message if it's a reply (e.g., 1234)
+  allow_sending_without_reply: true, // Optional: Send the message even if the replied-to message is not found (e.g., true)
+});
+```
+
+```js
+/**
+ * Reply with a photo.
+ */
+ctx.replyWithPhoto("photo_file_id_or_url", {
+  message_thread_id: 987654321, // Optional: Unique identifier for forum topics (for supergroups) (e.g., 987654321)
+  parse_mode: "Markdown", // Optional: Mode for parsing entities in the photo caption (e.g., "Markdown")
+  caption: "A beautiful photo", // Optional: Photo caption (0-1024 characters) (e.g., "A beautiful photo")
+  reply_markup: {
+    // Optional: Custom keyboard or user instructions (e.g., { "keyboard": [["Option 1", "Option 2"]] })
+    keyboard: [["Option 1", "Option 2"]],
+  },
+  caption_entities: [
+    // Optional: Special text entities for the caption (e.g., { type: "bold", offset: 0, length: 5 })
+    { type: "bold", offset: 0, length: 5 },
+  ],
+  disable_notification: false, // Optional: Send the message silently (no sound notification) (e.g., false)
+  protect_content: true, // Optional: Prevent forwarding and saving the message (e.g., true)
+  reply_to_message_id: 1234, // Optional: ID of the original message if it's a reply (e.g., 1234)
+  allow_sending_without_reply: true, // Optional: Send the message even if the replied-to message is not found (e.g., true)
+});
+```
+
+```js
+/**
+ * Show a chat action.
+ */
+ctx.replyWithChatAction("typing");
 ```
 
 [sendSticker](https://core.telegram.org/bots/api#sendsticker)
 
 ```js
-    /**
-   * Use this method to send static .WEBP, animated .TGS, or video .WEBM stickers
-   *
-   * @param {object} Param - Object Parameter to send sticker
-   * @param {string} Param.chat_id - Unique identifier for the target chat or username of the target channel
-   * @param {string} Param.sticker - Sticker to send. Pass a file_id as String to send a file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a .WEBP file from the Internet, or upload a new one using multipart/form-data
-   * @param {number} [Param.message_thread_id] - Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
-   * @param {object} [Param.reply_markup] - object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user
-   * @param {boolean} [Param.disable_notification] - Sends the message silently. Users will receive a notification with no sound
-   * @param {boolean} [Param.protect_content] - Protects the contents of the sent message from forwarding and saving
-   * @param {number} [Param.reply_to_message_id] - If the message is a reply, ID of the original message
-   * @param {boolean} [Param.allow_sending_without_reply] - Pass True if the message should be sent even if the specified replied-to message is not found
-   * @returns the sent Message
-   */
-  ctx.sendSticker({chat_id:?, sticker:?, ...})
+/**
+ * Send a sticker.
+ */
+ctx.sendSticker({
+  chat_id: 123456789, // Unique identifier for the chat or channel (e.g., 123456789)
+  sticker: "sticker_file_id", // Sticker to send (file_id or URL) (e.g., "sticker_file_id" or "https://example.com/sticker.webp")
+  message_thread_id: 987654321, // Optional: Unique identifier for forum topics (for supergroups) (e.g., 987654321)
+  reply_markup: {
+    // Optional: Custom keyboard or user instructions (e.g., { "keyboard": [["Option 1", "Option 2"]] })
+    keyboard: [["Option 1", "Option 2"]],
+  },
+  disable_notification: false, // Optional: Send the message silently (no sound notification) (e.g., false)
+  protect_content: true, // Optional: Prevent forwarding and saving the message (e.g., true)
+  reply_to_message_id: 1234, // Optional: ID of the original message if it's a reply (e.g., 1234)
+  allow_sending_without_reply: true, // Optional: Send the message even if the replied-to message is not found (e.g., true)
+});
 ```
 
 [getStickerSet](https://core.telegram.org/bots/api#getstickerset)
 
 ```js
-   /**
-   * Use this method to get a sticker set
-   *
-   * @param {object} Param - Object Parameter to get sticker set
-   * @param {string} Param.name - Name of the sticker set
-   * @returns StickerSet object
-   */
-  ctx.getStickerSet({name:?})
+/**
+ * Get a sticker set by name.
+ */
+ctx.getStickerSet({ name: "sticker_set_name" });
 ```
 
 [getCustomEmojiStickers](https://core.telegram.org/bots/api#getcustomemojistickers)
 
 ```js
-    /**
-   * Use this method to get information about custom emoji stickers by their identifiers
-   * @param {object} Param - Object Parameter to get custom emoji stickers
-   * @param {object} Param.custom_emoji_ids - List of custom emoji identifiers. At most 200 custom emoji identifiers can be specified
-   * @returns Array of Sticker objects
-   */
-  ctx.getCustomEmojiStickers({custom_emoji_ids:?})
+/**
+ * Get information about custom emoji stickers by their identifiers.
+ */
+ctx.getCustomEmojiStickers({ custom_emoji_ids: ["emoji_id_1", "emoji_id_2"] });
 ```
 
 [uploadStickerFile](https://core.telegram.org/bots/api#uploadstickerfile)
 
 ```js
-    /**
-   * Use this method to upload a .PNG file with a sticker for later use in createNewStickerSet and addStickerToSet methods (can be used multiple times)
-   *
-   * @param {object} Param - Object Parameter to upload sticker file
-   * @param {number} Param.user_id - User identifier of sticker file owner
-   * @param {string} Param.png_sticker - PNG image with the sticker, must be up to 512 kilobytes in size, dimensions must not exceed 512px, and either width or height must be exactly 512px
-   * @returns the uploaded File on success
-   */
-  ctx.uploadStickerFile({user_id:?, png_sticker:?})
+/**
+ * Upload a .PNG file for sticker creation.
+ */
+ctx.uploadStickerFile({ user_id: 12345, png_sticker: "file_path_or_url.png" });
 ```
 
 [createNewStickerSet](https://core.telegram.org/bots/api#createnewstickerset)
 
 ```js
-   /**
-   * Use this method to create a new sticker set owned by a user. The bot will be able to edit the sticker set thus created. You must use exactly one of the fields png_sticker, tgs_sticker, or webm_sticker
-   *
-   * @param {object} Param - Object Parameter to create new sticker set
-   * @param {number} Param.user_id - User identifier of created sticker set owner
-   * @param {string} Param.name - Short name of sticker set, to be used in t.me/addstickers/ URLs (e.g., animals). Can contain only English letters, digits and underscores. Must begin with a letter, can't contain consecutive underscores and must end in "_by_<bot_username>". <bot_username> is case insensitive. 1-64 characters
-   * @param {string} Param.title - Sticker set title, 1-64 characters
-   * @param {string} Param.emojis - One or more emoji corresponding to the sticker
-   * @param {string} [Param.png_sticker] - PNG image with the sticker, must be up to 512 kilobytes in size, dimensions must not exceed 512px, and either width or height must be exactly 512px. Pass a file_id as a String to send a file that already exists on the Telegram servers, pass an HTTP URL as a String for Telegram to get a file from the Internet, or upload a new one using multipart/form-data
-   * @param {string} [Param.tgs_sticker] - TGS animation with the sticker, uploaded using multipart/form-data
-   * @param {string} [Param.webm_sticker] - WEBM video with the sticker, uploaded using multipart/form-data
-   * @param {string} [Param.sticker_type] - Type of stickers in the set, pass “regular” or “mask”. Custom emoji sticker sets can't be created via the Bot API at the moment. By default, a regular sticker set is created
-   * @param {object} [Param.mask_position] - object for position where the mask should be placed on faces
-   * @returns True on success
-   */
-  ctx.createNewStickerSet({user_id:?, name:?, title:?,emojis:?,...})
+/**
+ * Create a new sticker set owned by a user.
+ */
+ctx.createNewStickerSet({
+  user_id: 12345, // User identifier of the created sticker set owner
+  name: "animals_by_bot", // Short name of the sticker set (e.g., "animals_by_bot")
+  title: "Animal Stickers", // Sticker set title (e.g., "Animal Stickers")
+  emojis: "🐶🐱🐰", // Emojis corresponding to the sticker (e.g., "🐶🐱🐰")
+  png_sticker: "file_path.png", // Optional: PNG sticker image (up to 512 KB) (file_path or URL)
+  tgs_sticker: "tgs_file.tgs", // Optional: TGS animation with the sticker (file_path)
+  webm_sticker: "webm_file.webm", // Optional: WEBM video with the sticker (file_path)
+  sticker_type: "regular", // Optional: Type of stickers ("regular" or "mask")
+  mask_position: {
+    // Optional: Position for masks on faces (e.g., { point: "forehead", x_shift: 0.5, y_shift: 0.25, scale: 0.5 })
+    point: "forehead",
+    x_shift: 0.5,
+    y_shift: 0.25,
+    scale: 0.5,
+  },
+});
 ```
 
 [addStickerToSet](https://core.telegram.org/bots/api#addstickertoset)
 
 ```js
-   /**
-   * Use this method to add a new sticker to a set created by the bot. You must use exactly one of the fields png_sticker, tgs_sticker, or webm_sticker. Animated stickers can be added to animated sticker sets and only to them. Animated sticker sets can have up to 50 stickers. Static sticker sets can have up to 120 stickers
-   *
-   * @param {object} Param - Object Parameter to add sticker to set
-   * @param {number} Param.user_id - User identifier of sticker set owner
-   * @param {string} Param.name - Sticker set name
-   * @param {string} Param.emojis - One or more emoji corresponding to the sticker
-   * @param {string} [Param.png_sticker] - PNG image with the sticker, must be up to 512 kilobytes in size, dimensions must not exceed 512px, and either width or height must be exactly 512px. Pass a file_id as a String to send a file that already exists on the Telegram servers, pass an HTTP URL as a String for Telegram to get a file from the Internet, or upload a new one using multipart/form-data
-   * @param {string} [Param.tgs_sticker] - TGS animation with the sticker, uploaded using multipart/form-data
-   * @param {string} [Param.webm_sticker] - WEBM video with the sticker, uploaded using multipart/form-data
-   * @param {object} [Param.mask_position] - object for position where the mask should be placed on faces
-   * @returns
-   */
-  ctx.addStickerToSet({user_id:?, name:?, emojis:?,...})
+/**
+ * Add a new sticker to a sticker set.
+ */
+ctx.addStickerToSet({
+  user_id: 12345, // User identifier of the sticker set owner
+  name: "your_sticker_set", // Sticker set name (e.g., "your_sticker_set")
+  emojis: "🦄", // Emojis corresponding to the sticker (e.g., "🦄")
+  png_sticker: "file_path.png", // Optional: PNG sticker image (up to 512 KB) (file_path or URL)
+  tgs_sticker: "tgs_file.tgs", // Optional: TGS animation with the sticker (file_path)
+  webm_sticker: "webm_file.webm", // Optional: WEBM video with the sticker (file_path)
+  mask_position: {
+    // Optional: Position for masks on faces (e.g., { point: "forehead", x_shift: 0.5, y_shift: 0.25, scale: 0.5 })
+    point: "forehead",
+    x_shift: 0.5,
+    y_shift: 0.25,
+    scale: 0.5,
+  },
+});
 ```
 
 [setStickerPositionInSet](https://core.telegram.org/bots/api#setstickerpositioninset)
 
 ```js
-    /**
-   * Use this method to move a sticker in a set created by the bot to a specific position
-   *
-   * @param {object} Param - Object Parameter to set sticker position in set
-   * @param {string} [Param.sticker] - File identifier of the sticker
-   * @param {number} [Param.position] - New sticker position in the set, zero-based
-   * @returns True on success
-   */
-  ctx.setStickerPositionInSet({...})
+/**
+ * Move a sticker to a specific position in a sticker set.
+ */
+ctx.setStickerPositionInSet({ sticker: "sticker_file_id", position: 2 });
 ```
 
 [deleteStickerFromSet](https://core.telegram.org/bots/api#deletestickerfromset)
 
 ```js
-   /**
-   * Use this method to delete a sticker from a set created by the bot
-   *
-   * @param {object} Param - Object Parameter to delete sticker from set
-   * @param {string} [Param.sticker] - File identifier of the sticker
-   * @returns True on success
-   */
-  ctx.deleteStickerFromSet({...})
+/**
+ * Delete a sticker from a sticker set.
+ */
+ctx.deleteStickerFromSet({ sticker: "sticker_file_id" });
 ```
 
 [setStickerSetThumbnail](https://core.telegram.org/bots/api#setstickersetthumbnail)
 
 ```js
-   /**
-   * Use this method to set the thumbnail of a sticker set. Animated thumbnails can be set for animated sticker sets only. Video thumbnails can be set only for video sticker sets only
-   * @param {object} Param - Object Parameter to set sticker set thumb
-   * @param {string} Param.name - Sticker set name
-   * @param {number} Param.user_id - User identifier of the sticker set owner
-   * @param {string} [Param.thumb] - A PNG image with the thumbnail, must be up to 128 kilobytes in size and have width and height exactly 100px, or a TGS animation with the thumbnail up to 32 kilobytes in size
-   * @returns True on success
-   */
-  ctx.setStickerSetThumbnail({name:?,user_id:?...})
+/**
+ * Set the thumbnail of a sticker set.
+ */
+ctx.setStickerSetThumbnail({
+  name: "your_sticker_set", // Sticker set name (e.g., "your_sticker_set")
+  user_id: 12345, // User identifier of the sticker set owner
+  thumb: "thumbnail_file.png", // Optional: PNG image with the thumbnail (up to 128 KB) or TGS animation (up to 32 KB)
+});
 ```
 
 [editMessageText](https://core.telegram.org/bots/api#editmessagetext)
 
 ```js
-    /**
-   * Use this method to edit text and game messages. On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned
-   * @param {object} Param - Object Parameter to edit message text
-   * @param {string} [Param.chat_id] - Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target channel
-   * @param {number} [Param.message_id] - Required if inline_message_id is not specified. Identifier of the message to edit
-   * @param {number} [Param.inline_message_id] - Required if chat_id and message_id are not specified. Identifier of the inline message
-   * @param {string} Param.text - New text of the message, 1-4096 characters after entities parsing
-   * @param {string} [Param.parse_mode] - Mode for parsing entities in the message text
-   * @param {object} [Paramreply_markup] - object for an inline keyboard
-   * @param {object} [Param.entities] - list of special entities that appear in message text, which can be specified instead of parse_mode
-   * @param {boolean} [Param.disable_web_page_preview] - Disables link previews for links in this message
-   */
-  ctx.editMessageText({chat_id:?, message_id:?, text:?,...})
+/**
+ * Edit a text or game message.
+ */
+ctx.editMessageText({
+  chat_id: "@your_channel", // Required: Chat ID or channel username (e.g., "@your_channel")
+  message_id: 12345, // Required: Identifier of the message to edit (e.g., 12345)
+  text: "Updated text", // New text of the message (1-4096 characters) (e.g., "Updated text")
+  parse_mode: "Markdown", // Optional: Text formatting mode (e.g., "Markdown")
+  reply_markup: {
+    // Optional: Custom inline keyboard (e.g., { "inline_keyboard": [["Option 1", "Option 2"]] })
+    inline_keyboard: [["Option 1", "Option 2"]],
+  },
+  entities: [
+    // Optional: Special text entities (e.g., { type: "bold", offset: 0, length: 5 })
+    { type: "bold", offset: 0, length: 5 },
+  ],
+  disable_web_page_preview: true, // Optional: Disable link previews (e.g., true)
+});
 ```
 
 [editMessageCaption](https://core.telegram.org/bots/api#editmessagecaption)
 
 ```js
-   /**
-   * Use this method to edit captions of messages. On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned
-   * @param {object} Param - Object Parameter to edit message caption
-   * @param {string} [Param.chat_id] - Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target channel
-   * @param {number} [Param.message_id] - Required if inline_message_id is not specified. Identifier of the message to edit
-   * @param {number} [Param.inline_message_id] - Required if chat_id and message_id are not specified. Identifier of the inline message
-   * @param {string} [Param.caption] - New caption of the message, 0-1024 characters after entities parsing
-   * @param {string} [Param.parse_mode] - Mode for parsing entities in the message caption
-   * @param {object} [Param.reply_markup] - object for an inline keyboard
-   * @param {object} [Param.caption_entities] - list of special entities that appear in the caption, which can be specified instead of parse_mode
-   */
-  ctx.editMessageCaption({chat_id:?, message_id:?, caption:?,...})
+/**
+ * Edit the caption of a message.
+ */
+ctx.editMessageCaption({
+  chat_id: "@your_channel", // Required: Chat ID or channel username (e.g., "@your_channel")
+  message_id: 12345, // Required: Identifier of the message to edit (e.g., 12345)
+  caption: "Updated caption", // Optional: New caption of the message (0-1024 characters) (e.g., "Updated caption")
+  parse_mode: "Markdown", // Optional: Text formatting mode (e.g., "Markdown")
+  reply_markup: {
+    // Optional: Custom inline keyboard (e.g., { "inline_keyboard": [["Option 1", "Option 2"]] })
+    inline_keyboard: [["Option 1", "Option 2"]],
+  },
+  caption_entities: [
+    // Optional: Special text entities for the caption (e.g., { type: "bold", offset: 0, length: 5 })
+    { type: "bold", offset: 0, length: 5 },
+  ],
+});
 ```
 
 [editMessageMedia](https://core.telegram.org/bots/api#editmessagemedia)
 
 ```js
-  /**
-   * Use this method to edit animation, audio, document, photo, or video messages. If a message is part of a message album, then it can be edited only to an audio for audio albums, only to a document for document albums and to a photo or a video otherwise. When an inline message is edited, a new file can't be uploaded; use a previously uploaded file via its file_id or specify a URL. On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned
-   * @param {object} Param - Object Parameter to edit message media
-   * @param {string} Param.media - object for a new media content of the message
-   * @param {string} [Param.chat_id] - Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target channel
-   * @param {number} [Param.message_id] - Required if inline_message_id is not specified. Identifier of the message to edit
-   * @param {number} [Param.inline_message_id] - Required if chat_id and message_id are not specified. Identifier of the inline message
-   * @param {object} [Param.reply_markup] - object for a new inline keyboard
-   */
-  ctx.editMessageMedia({media?, chat_id:?, message_id:?,...})
+/**
+ * Edit animation, audio, document, photo, or video messages.
+ */
+ctx.editMessageMedia({
+  media: {
+    // Required: New media content for the message
+    type: "photo", // Media type (e.g., "photo")
+    media: "file_id_or_url", // Media file ID or URL (e.g., "file_id_or_url")
+  },
+  chat_id: "@your_channel", // Required: Chat ID or channel username (e.g., "@your_channel")
+  message_id: 12345, // Required: Identifier of the message to edit (e.g., 12345)
+  reply_markup: {
+    // Optional: New inline keyboard (e.g., { "inline_keyboard": [["Option 1", "Option 2"]] })
+    inline_keyboard: [["Option 1", "Option 2"]],
+  },
+});
 ```
 
 [editMessageReplyMarkup](https://core.telegram.org/bots/api#editmessagereplymarkup)
 
 ```js
-  /**
-   * Use this method to edit only the reply markup of messages. On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned
-   * @param {object} Param - Object Parameter to edit message reply markup
-   * @param {string} [Param.chat_id] - Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target channel
-   * @param {number} [Param.message_id] - Required if inline_message_id is not specified. Identifier of the message to edit
-   * @param {number} [Param.inline_message_id] - Required if chat_id and message_id are not specified. Identifier of the inline message
-   * @param {object} [Param.reply_markup] - object for an inline keyboard
-   */
-  ctx.editMessageReplyMarkup({chat_id:?, message_id:?, reply_markup:?,...})
+/**
+ * Edit the reply markup of a message.
+ */
+ctx.editMessageReplyMarkup({
+  chat_id: "@your_channel", // Required: Chat ID or channel username (e.g., "@your_channel")
+  message_id: 12345, // Required: Identifier of the message to edit (e.g., 12345)
+  reply_markup: {
+    // Optional: New inline keyboard (e.g., { "inline_keyboard": [["Option 1", "Option 2"]] })
+    inline_keyboard: [["Option 1", "Option 2"]],
+  },
+});
 ```
 
 [deleteMessage](https://core.telegram.org/bots/api#deletemessage)
 
 ```js
-  /**
-   * Use this method to delete a message, including service messages
-   * @param {object} Param - Object Parameter to delete message
-   * @param {string} [Param.chat_id] - Unique identifier for the target chat or username of the target channel
-   * @param {number} [Param.message_id] - Identifier of the message to delete
-   */
-  ctx.deleteMessage({...})
+/**
+ * Delete a message.
+ */
+ctx.deleteMessage({
+  chat_id: "@your_channel", // Optional: Chat ID or channel username (e.g., "@your_channel")
+  message_id: 12345, // Optional: Identifier of the message to delete (e.g., 12345)
+});
 ```
