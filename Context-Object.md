@@ -68,26 +68,26 @@ ctx.close();
 [**sendMessage**](https://core.telegram.org/bots/api#sendmessage)
 
 ```js
-    /**
-   * Use this method to send text messages.
-   *
-   * https://core.telegram.org/bots/api#sendmessage
-   *
-   * @param {object} Param - Object Parameter to send message
-   * @param {string} Param.chat_id - Unique identifier for the target chat or username of the target channel
-   * @param {string} Param.text - Text of the message to be sent, 1-4096 characters after entities parsing
-   * @param {number} [Param.message_thread_id] - Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
-   * @param {object} [Param.reply_markup] - object for an inline keyboard, custom reply keyboard, instructions to remove reply keyboard or to force a reply from the user
-   * @param {string} [Param.parse_mode] - Mode for parsing entities in the message text
-   * @param {object} [Param.entities] - list of special entities that appear in message text, which can be specified instead of parse_mode
-   * @param {boolean} [Param.disable_web_page_preview] - Disables link previews for links in this message
-   * @param {boolean} [Param.disable_notification] - Sends the message silently. Users will receive a notification with no sound
-   * @param {boolean} [Param.protect_content] - Protects the contents of the sent message from forwarding and saving
-   * @param {number} [Param.reply_to_message_id] - If the message is a reply, ID of the original message
-   * @param {boolean} [Param.allow_sending_without_reply] - Pass True, if the message should be sent even if the specified replied-to message is not found
-   * @returns the sent Message
-   */
-  ctx.sendMessage({chat_id:?,text:?,...})
+/**
+ * Send a text message.
+ */
+ctx.sendMessage({
+  chat_id: 123456789,                 // Required: Unique identifier for the chat or channel (e.g., 123456789)
+  text: "Hello, World!",             // Required: The text message (1-4096 characters) (e.g., "Hello, World!")
+  message_thread_id: 987654321,      // Optional: Unique identifier for forum topics (for supergroups) (e.g., 987654321)
+  reply_markup: {                    // Optional: Custom keyboard or user instructions (e.g., { "keyboard": [["Option 1", "Option 2"]] })
+    keyboard: [["Option 1", "Option 2"]]
+  },
+  parse_mode: "HTML",                // Optional: Text formatting mode (e.g., "HTML")
+  entities: [                        // Optional: Special text entities (e.g., [{ "type": "bold", "offset": 0, "length": 5 }])
+    { type: "bold", offset: 0, length: 5 }
+  ],
+  disable_web_page_preview: true,    // Optional: Disable link previews (e.g., true)
+  disable_notification: false,      // Optional: Send the message silently (no sound notification) (e.g., false)
+  protect_content: true,             // Optional: Prevent forwarding and saving the message (e.g., true)
+  reply_to_message_id: 1234,         // Optional: ID of the original message if it's a reply (e.g., 1234)
+  allow_sending_without_reply: true  // Optional: Send the message even if the replied-to message is not found (e.g., true)
+});
 ```
 
 [**forwardMessage**](https://core.telegram.org/bots/api#forwardmessage)
