@@ -1,4 +1,4 @@
-## Constant Variables
+## Environment Variables
 
 You can also `store` constant variables in apps script and use them `any where`
 
