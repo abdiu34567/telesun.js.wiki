@@ -4,7 +4,7 @@
 - [Cache Storage](https://github.com/abdiu34567/telesun.js/wiki/Cache-Storage)
 - [Session Storage](https://github.com/abdiu34567/telesun.js/wiki/Session-Storage)
 - [Create Spreadsheet](https://github.com/abdiu34567/telesun.js/wiki/Create-Spreadsheet)
-- [Constant Variables](https://github.com/abdiu34567/telesun.js/wiki/Constant-Variables)
+- [Environment Variables](https://github.com/abdiu34567/telesun.js/wiki/Environment-Variables)
 - [Getting Started - Apps script](https://github.com/abdiu34567/telesun.js/wiki/Getting-Started)
 - [Import Telesun](https://github.com/abdiu34567/telesun.js/wiki/Import-Telesun)
 - [Long Polling](https://github.com/abdiu34567/telesun.js/wiki/Long-Polling)
