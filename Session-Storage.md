@@ -81,9 +81,8 @@ Bot.PSession.getSession();
  * store specific key value for a specific amount of time
  * @param {string|number} key
  * @param {strin|number} value
- * @param {number} [timer=10M]
  */
-Bot.TSession.setSessionValue(key, value, timer);
+Bot.TSession.setSessionValue(key, value);
 
 /**
  * get single value for specified key
@@ -95,9 +94,8 @@ Bot.TSession.getSessionValue(key);
 /**
  * store multiple key value pair specified in object
  * @param {object} Obj - object of key's and values
- * @param {number} [timer=10M]
  */
-Bot.TSession.setSessionValues(Obj, timer);
+Bot.TSession.setSessionValues(Obj);
 
 /**
  * remove specific key value pair
