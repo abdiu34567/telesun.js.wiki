@@ -88,7 +88,3 @@ bot.on("message", (ctx) => {
    });
 });
 ```
-
-#### Summary
-
-The `ForumManager` class offers comprehensive methods for managing forum topics within a Telegram bot environment, specifically tailored for Google Apps Script runtime. This allows bot developers to create interactive and engaging community management features, enhancing the user experience without the need for asynchronous operations. By utilizing these methods, developers can effectively manage forum topics, making their bot a central piece of their community management strategy.
