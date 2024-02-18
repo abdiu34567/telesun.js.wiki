@@ -58,7 +58,7 @@ bot.on('edited_message', (ctx) => {
 
 ```javascript
 bot.on('inline_query', (ctx) => {
-  const query = ctx.inlineQuery.query;
+  const query = ctx.inlineQuery().query;
   // Process the inline query here
   ctx.answerInlineQuery(/* results */);
 });
@@ -68,7 +68,7 @@ bot.on('inline_query', (ctx) => {
 
 ```javascript
 bot.on('callback_query', (ctx) => {
-  const data = ctx.callbackQuery.data;
+  const data = ctx.callbackQuery().data;
   // Process the callback query here
   ctx.answerCallbackQuery('Received your request!');
 });
