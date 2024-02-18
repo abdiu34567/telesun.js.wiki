@@ -29,9 +29,9 @@ bot.command('create_sticker_set', (ctx) => {
     user_id: ctx.from.id,
     name: 'unique_name_for_stickerset',
     title: 'Sticker Set Title',
-    png_sticker: 'FILE_ID_OR_URL',
-    emojis: '😀',
-    // You can also include other optional fields such as `contains_masks` and `mask_position`
+    stickers: [{sticker:"<file_id>", emoji_list:"🍓🚗"}],
+    sticker_format: "static"
+    // You can also include other optional fields
   });
   ctx.reply('Sticker set created successfully!');
 });
@@ -43,8 +43,7 @@ bot.command('add_sticker', (ctx) => {
   ctx.addStickerToSet({
     user_id: ctx.from.id,
     name: 'existing_stickerset_name',
-    png_sticker: 'FILE_ID_OR_URL',
-    emojis: '🚀',
+    sticker: [{sticker:"<file_id>", emoji_list:"🍓🚗"}],
     // Optional parameters can be included as needed
   });
   ctx.reply('Sticker added to the set!');
