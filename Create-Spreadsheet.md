@@ -3,7 +3,7 @@
 - `sign in` to your google drive
 - click `+ new` button
 
-![G-Drive](https://github.com/abdiu34567/telesun.js/tree/v1/assets/sheet/P1.png)
+![G-Drive](https://github.com/abdiu34567/telesun.js/blob/v1/assets/sheet/P1.png)
 
 - click `Google Sheets` -> `Blank spreadsheet`
 
