@@ -1,7 +1,3 @@
-## Initial Deployment
-
----
-
 > Steps :
 >
 > - click on `Deploy` button
