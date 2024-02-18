@@ -8,13 +8,13 @@ Deploy with managed deployment every time after first time.
 
 ---
 
-## ![manage Deployment](https://github.com/abdiu34567/telesun.js/blob/main/assets/G22.png)
+## ![manage Deployment](https://github.com/abdiu34567/telesun.js/blob/v1/assets/G22.png)
 
 > - click on `pencil (edit)` button
 
 ---
 
-## ![Edit](https://github.com/abdiu34567/telesun.js/blob/main/assets/G18.png)
+## ![Edit](https://github.com/abdiu34567/telesun.js/blob/v1/assets/G18.png)
 
 ---
 
@@ -22,7 +22,7 @@ Deploy with managed deployment every time after first time.
 
 ---
 
-## ![version](https://github.com/abdiu34567/telesun.js/blob/main/assets/G19.png)
+## ![version](https://github.com/abdiu34567/telesun.js/blob/v1/assets/G19.png)
 
 ---
 
@@ -31,7 +31,7 @@ Deploy with managed deployment every time after first time.
 
 ---
 
-## ![new version](https://github.com/abdiu34567/telesun.js/blob/main/assets/G20.png)
+## ![new version](https://github.com/abdiu34567/telesun.js/blob/v1/assets/G20.png)
 
 ---
 
@@ -39,7 +39,7 @@ Deploy with managed deployment every time after first time.
 
 ---
 
-![Deploy](https://github.com/abdiu34567/telesun.js/blob/main/assets/G21.png)
+![Deploy](https://github.com/abdiu34567/telesun.js/blob/v1/assets/G21.png)
 
 ### 🌟💪 `web app url is your webhook url` 🌟
 
