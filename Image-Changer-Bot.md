@@ -1,5 +1,3 @@
-## Image Changer Bot
-
 > In this tutorial we are going to develop a bot that changes from the first photo to the next
 
 ![Image Changer](https://github.com/abdiu34567/telesun.js/blob/v1/assets/example/Image%20changer.png)
@@ -17,7 +15,7 @@
 
 function doPost() {
   const token = "5862849341:AAHvKMVz2HGq5y9NBD4B4YAsEI0X9qE";
-  const bot = new Bot.Telesun(token);
+  const bot = new Telesun.connectBot(token);
 }
 ```
 
@@ -32,7 +30,7 @@ function doPost() {
 
   //when /start command sent to bot
 
-  bot.Start((ctx)=>{
+  bot.start((ctx)=>{
 
     //photo from online to send to bot
     let photo = 'https://www.solvetic.com/uploads/monthly_11_2014/tutorials-2308-0-91146200-1417046587.jpg'
@@ -75,13 +73,13 @@ function doPost() {
   ...// don't remove previous codes
 
   //if clicked on 'next' inline keyboard
-  bot.Action('next',(ctx)=>{
+  bot.action('next',(ctx)=>{
     ctx.reply('this is next command')
 
   })
 
   //if clicked on 'prev' inline keyboard
-  bot.Action('prev',(ctx)=>{
+  bot.action('prev',(ctx)=>{
     ctx.reply('this is prev inline keyboard')
 
   })
@@ -105,7 +103,7 @@ function doPost() {
   ...// don't remove previous codes
 
   //if clicked on 'next' inline keyboard
-  bot.Action('next',(ctx)=>{
+  bot.action('next',(ctx)=>{
     let media = {
         type: "photo",
         media:
@@ -132,7 +130,7 @@ function doPost() {
   })
 
   //if clicked on 'prev' inline keyboard
-  bot.Action('prev',(ctx)=>{
+  bot.action('prev',(ctx)=>{
     let media = {
         type: "photo",
         media:
@@ -179,7 +177,7 @@ Now, Let Us `Deploy our code and make our bot live`
 
 function doPost(e) {
   const token = "5862849341:AAHvKMVz2HGq5y9NBD4B4YAsEI0X9qE";
-  const bot = new Bot.Telesun(token,e);
+  const bot = new Telesun.connectBot(token);
 
   ...//don't remove other codes
 
@@ -198,12 +196,11 @@ After, you have deployed your code and get your `webhook url` :
  * Create this function and run once, then you can delete it
  *
  */
-function settingWebhook() {
-  const token = "5862849341:AAHvKz2HGq5y9NBD4B4YAsEI0X9qE";
-
-  //use your webhook url as url object parameter
-  Bot.setWebHook(token, { url: "https://..." });
+// Define and execute this function to set your webhook
+function SettingWebHook() {
+   new Telesun.connectBot('<your-bot-token>').setWebhook({ url: "<your-web-app-url>" });
 }
+
 ```
 
 🤖 -- GO & CHECK YOUR BOT -- 🤖
