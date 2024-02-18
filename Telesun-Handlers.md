@@ -30,12 +30,53 @@ Registers a middleware to handle the `/help` command.
 **Parameters:**
 - `middleware`: Function - The middleware function to execute when the `/help` command is received.
 
-#### `on(updateType, middleware)`
-Listens for specific update types.
+Certainly! Let's revise and update the section to include the latest list of update types and provide a clearer description of the `on(updateType, middleware)` method.
 
-**Parameters:**
-- `updateType`: String - The type of update to listen for.
-- `middleware`: Function - The middleware function to execute when the specified update type is received.
+---
+
+### `on(updateType, middleware)`
+
+Listens for specific update types, allowing the bot to react to a wide range of Telegram events.
+
+#### Parameters:
+
+- **updateType**: `String` - Specifies the type of update the bot should listen for. The update type must be one of the following:
+  - `message` - New incoming message of any kind — text, photo, sticker, etc.
+  - `edited_message` - Message that has been edited.
+  - `channel_post` - New post in a channel.
+  - `edited_channel_post` - Post in a channel that has been edited.
+  - `inline_query` - Incoming inline query.
+  - `chosen_inline_result` - The result of an inline query that was chosen by a user and sent to their chat partner.
+  - `callback_query` - New incoming callback query (usually from inline buttons).
+  - `shipping_query` - New incoming shipping query. Only for invoices with flexible price.
+  - `pre_checkout_query` - Pre-checkout query. Only for invoices with flexible price.
+  - `poll` - New poll state. Can be used to keep track of poll updates.
+  - `poll_answer` - A user changed their answer in a non-anonymous poll.
+  - `my_chat_member` - Changes in the bot's chat membership status.
+  - `chat_member` - Changes in a chat member's status.
+  - `chat_join_request` - A request to join a chat has been sent.
+  - `message_reaction` - A reaction was added to a message.
+  - `message_reaction_count` - The reaction count for a message was updated.
+  - `chat_boost` - A chat was boosted.
+  - `removed_chat_boost` - A chat boost was removed.
+
+- **middleware**: `Function` - The middleware function that will be executed when an update of the specified type is received. This function can perform various actions based on the update's content, such as sending messages, processing commands, or updating a database.
+
+#### Usage Example:
+
+```javascript
+bot.on('message', (ctx) => {
+  // Code to handle new message
+  console.log(ctx.message.text);
+});
+
+bot.on('callback_query', (ctx) => {
+  // Code to handle callback query
+  console.log(ctx.callbackQuery.data);
+});
+```
+
+This method is essential for making the bot interactive and responsive to user actions and Telegram events. By listening to different update types, developers can create rich, engaging bot experiences.
 
 #### `text(middleware)`
 Registers a middleware to handle text messages.
