@@ -14,9 +14,9 @@ bot.sticker((ctx) => {
 ##### Getting a Sticker Set
 ```javascript
 // Assuming getStickerSet is an async function
-bot.command('get_stickers', async (ctx) => {
+bot.command('get_stickers',(ctx) => {
   const stickerSetName = 'yourStickerSetName';
-  const response = await ctx.getStickerSet({ name: stickerSetName });
+  const response = ctx.getStickerSet({ name: stickerSetName });
   // Process the response, for example, list stickers
   ctx.reply(`Sticker Set: ${response.title}`);
 });
