@@ -2539,28 +2539,27 @@ Options for informing a user of errors with their Telegram Passport data.
 | Name | Type | Description |
 | --- | --- | --- |
 | update | <code>function</code> | incoming update. |
-| messageUpdate | <code>function</code> | New incoming message of any kind - text, photo, sticker, etc. |
-| editedMessageUpdate | <code>function</code> | Message edit notification for known messages. |
-| channelPostUpdate | <code>function</code> | New incoming channel post of any kind - text, photo, sticker, etc. |
-| editedChannelPostUpdate | <code>function</code> | Channel post edit notification for known posts. |
-| messageReactionUpdate | <code>function</code> | User changed a message reaction; requires bot as admin. |
-| messageReactionCountUpdate | <code>function</code> | Grouped anonymous message reaction changes. |
+| message | <code>function</code> | New incoming message of any kind - text, photo, sticker, etc. |
+| editedMessage | <code>function</code> | Message edit notification for known messages. |
+| channelPost | <code>function</code> | New incoming channel post of any kind - text, photo, sticker, etc. |
+| editedChannelPost | <code>function</code> | Channel post edit notification for known posts. |
+| messageReaction | <code>function</code> | User changed a message reaction; requires bot as admin. |
+| messageReactionCount | <code>function</code> | Grouped anonymous message reaction changes. |
 | inlineQueryUpdate | <code>function</code> | New incoming inline query |
-| chosenInlineResultUpdate | <code>function</code> | User's choice from an inline query sent to chat. |
-| callbackQueryUpdate | <code>function</code> | New incoming callback query |
-| shippingQueryUpdate | <code>function</code> | New incoming shipping query. Only for invoices with flexible price |
-| preCheckoutQueryUpdate | <code>function</code> | New incoming pre-checkout query. Contains full information about checkout. |
-| pollUpdate | <code>function</code> | Notification of new poll state; for stopped polls and those sent by the bot. |
-| pollAnswerUpdate | <code>function</code> | User changed their vote in a non-anonymous poll sent by the bot. |
-| myChatMemberUpdate | <code>function</code> | Bot's chat member status updated in a chat. |
-| chatMemberUpdate | <code>function</code> | Chat member's status updated; requires bot admin. |
-| chatJoinRequestUpdate | <code>function</code> | Chat join request sent; requires bot's `can_invite_users` right. |
-| chatBoostUpdate | <code>function</code> | Chat boost added or changed; requires bot admin. |
-| removedChatBoostUpdate | <code>function</code> | Chat boost removed; requires bot admin. |
+| chosenInlineResult | <code>function</code> | User's choice from an inline query sent to chat. |
+| callbackQuery | <code>function</code> | New incoming callback query |
+| shippingQuery | <code>function</code> | New incoming shipping query. Only for invoices with flexible price |
+| preCheckoutQuery | <code>function</code> | New incoming pre-checkout query. Contains full information about checkout. |
+| poll | <code>function</code> | Notification of new poll state; for stopped polls and those sent by the bot. |
+| pollAnswer | <code>function</code> | User changed their vote in a non-anonymous poll sent by the bot. |
+| myChatMember | <code>function</code> | Bot's chat member status updated in a chat. |
+| chatMember | <code>function</code> | Chat member's status updated; requires bot admin. |
+| chatJoinRequest | <code>function</code> | Chat join request sent; requires bot's `can_invite_users` right. |
+| chatBoost | <code>function</code> | Chat boost added or changed; requires bot admin. |
+| removedChatBoost | <code>function</code> | Chat boost removed; requires bot admin. |
 | updateType | <code>function</code> | get update type. |
 | chat | <code>function</code> | chat. |
 | from | <code>function</code> | user or bot. |
-| message | <code>function</code> | message. |
 | chatId | <code>function</code> | Unique identifier of chat. |
 | userId | <code>function</code> | Unique identifier of user. |
 | messageId | <code>function</code> | Unique identifier of message. |
