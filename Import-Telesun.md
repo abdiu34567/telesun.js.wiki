@@ -5,7 +5,7 @@
 
 ---
 
-## ![libraries +](https://github.com/abdiu34567/telesun.js/blob/main/assets/G4.png)
+## ![libraries +](https://github.com/abdiu34567/telesun.js/blob/v1/assets/G4.png)
 
 ---
 
@@ -23,7 +23,7 @@
 
 ---
 
-## ![Script Id](https://github.com/abdiu34567/telesun.js/blob/main/assets/G5.png)
+## ![Script Id](https://github.com/abdiu34567/telesun.js/blob/v1/assets/G5.png)
 
 ---
 
@@ -34,6 +34,6 @@
 
 ---
 
-![Add](https://github.com/abdiu34567/telesun.js/blob/main/assets/G6.png)
+![Add](https://github.com/abdiu34567/telesun.js/blob/v1/assets/G6.png)
 
 🌟💪 **congratulation**, u have now imported the library
