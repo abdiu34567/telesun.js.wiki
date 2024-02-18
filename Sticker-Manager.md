@@ -74,7 +74,3 @@ The `StickerManager` class encapsulates various methods to interact with sticker
 - **`deleteStickerFromSet`**: Removes a sticker from a set.
 - **`setStickerEmojiList`**, **`setStickerKeywords`**, **`setStickerMaskPosition`**, **`setStickerSetTitle`**, **`setStickerSetThumbnail`**, **`setCustomEmojiStickerSetThumbnail`**: Various methods for managing the properties of stickers and sticker sets.
 - **`deleteStickerSet`**: Deletes a sticker set.
-
-#### Summary
-
-The `StickerManager` provides a comprehensive toolkit for handling stickers and sticker sets within a Telegram bot. By leveraging this class, developers can implement rich sticker-related functionalities, enhancing the user experience. Remember, when working with stickers, it's important to adhere to Telegram's guidelines and limitations, such as file size and format restrictions for stickers.
