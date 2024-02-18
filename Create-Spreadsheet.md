@@ -1,5 +1,3 @@
-## Create Spreadsheet
-
 - `sign in` to your google drive
 - click `+ new` button
 
