@@ -4,7 +4,7 @@ You can also `store` constant variables in apps script and use them `any where`
 
 To store constant variables, go to `project setting` in the sidebar and scrol down for script Properites
 
-![Constant](https://github.com/abdiu34567/telesun.js/blob/main/assets/constant%20var.png)
+![Constant](https://github.com/abdiu34567/telesun.js/blob/v1/assets/constant%20var.png)
 
 How To Access : 
 
