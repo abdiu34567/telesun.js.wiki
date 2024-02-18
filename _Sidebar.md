@@ -28,7 +28,7 @@
 - [Stages](https://github.com/abdiu34567/telesun.js/wiki/Stages)
 - [Webhook](https://github.com/abdiu34567/telesun.js/wiki/Set-Webhook)
 - [Best Practice](https://github.com/abdiu34567/telesun.js/wiki/Best-Practice)
-- [Problems You Can Face](https://github.com/abdiu34567/telesun.js/wiki/Problems-You-Can-Face)
+- [Common Challenges and Solutions](https://github.com/abdiu34567/telesun.js/wiki/Common-Challenges-and-Solutions)
 - [Types](https://github.com/abdiu34567/telesun.js/wiki/Types) 
 - [Example Types](https://github.com/abdiu34567/telesun.js/wiki/Available-Types)
   - [Message Entities](https://github.com/abdiu34567/telesun.js/wiki/Message-Entities)
