@@ -6,7 +6,7 @@ Here's a basic example of how to use the `InlineQueryManager` within an event li
 
 ```javascript
 bot.on('inline_query', (ctx) => {
-  const query = ctx.inlineQuery.query;
+  const query = ctx.inlineQuery().query;
   // Process the inline query here
   ctx.answerInlineQuery(/* results */);
 });
