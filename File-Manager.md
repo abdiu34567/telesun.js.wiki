@@ -48,7 +48,3 @@ bot.on("document", (ctx) => {
   ctx.getFile(options);
 });
 ```
-
-### Summary
-
-The `FileManager` class provides a structured way to manage file-related operations within a Telegram bot, specifically designed for non-asynchronous environments like Google Apps Script. By implementing these functionalities, developers can extend their bot's capabilities to include interactions with user-shared media and other file types, enhancing the overall user experience.
