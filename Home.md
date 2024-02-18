@@ -239,7 +239,7 @@ function doPost() {
   // Handle inline_query updates.
   telesun
     .on("inline_query", (ctx) => {
-      const inline_query = ctx.inlineQuery;
+      const inline_query = ctx.inlineQuery();
       const query = inline_query.query;
       const offset = parseInt(inline_query.offset, 10) || 0; // Parse the offset, defaulting to 0 if absent.
       const apiKey = "<your-giphy-api-key>";
@@ -274,7 +274,7 @@ function doPost(e) {
   // Handle inline_query updates.
   telesun
     .on("inline_query", (ctx) => {
-      const inline_query = ctx.inlineQuery;
+      const inline_query = ctx.inlineQuery();
       const query = inline_query.query;
       const offset = parseInt(inline_query.offset, 10) || 0; // Parse the offset, defaulting to 0 if absent.
       const apiKey = "<your-giphy-api-key>";
