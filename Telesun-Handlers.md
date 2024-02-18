@@ -209,7 +209,3 @@ bot.hears(/weather (\w+)/, (ctx) => {
   ctx.reply(`Looking up weather for ${city}...`);
 });
 ```
-
-## Conclusion
-
-Telesun handlers offer a powerful and flexible way to manage bot interactions. By understanding and utilizing these handlers, developers can create dynamic and responsive Telegram bots tailored to their specific needs.
