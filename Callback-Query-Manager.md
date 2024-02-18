@@ -6,7 +6,7 @@ Here's how you might use the `CallbackQueryManager` in conjunction with the bot 
 
 ```javascript
 bot.on('callback_query', (ctx) => {
-  const data = ctx.callbackQuery.data;
+  const data = ctx.callbackQuery().data;
   // Process the callback query here
   ctx.answerCallbackQuery({
       callback_query_id: "<callback_query_id>",
