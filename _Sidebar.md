@@ -25,7 +25,6 @@
 - [Long Polling](https://github.com/abdiu34567/telesun.js/wiki/Long-Polling)
 - [Middleware](https://github.com/abdiu34567/telesun.js/wiki/Middleware)
 - [Getting Updates](https://github.com/abdiu34567/telesun.js/wiki/Getting-Updates)
-- [Sheet Database](https://github.com/abdiu34567/telesun.js/wiki/Sheet-Database)
 - [Stage](https://github.com/abdiu34567/telesun.js/wiki/Stage)
 - [Set Webhook](https://github.com/abdiu34567/telesun.js/wiki/Set-Webhook)
 - [Best Practice](https://github.com/abdiu34567/telesun.js/wiki/Best-Practice)
