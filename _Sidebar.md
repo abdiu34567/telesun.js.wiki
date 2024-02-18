@@ -14,8 +14,8 @@
 - [Message Manager](https://github.com/abdiu34567/telesun.js/wiki/Message-Manager)
 - [Sheet Manager](https://github.com/abdiu34567/telesun.js/wiki/Sheet-Manager)
 - [Temporary Session Manager](https://github.com/abdiu34567/telesun.js/wiki/Temporary-Session-Manager)
-- [Cache Storage](https://github.com/abdiu34567/telesun.js/wiki/Cache-Storage)
-- [Session Storage](https://github.com/abdiu34567/telesun.js/wiki/Session-Storage)
+- [Permanent Session Manager](https://github.com/abdiu34567/telesun.js/wiki/Permanent-Session-Manager)
+
 - [Create Spreadsheet](https://github.com/abdiu34567/telesun.js/wiki/Create-Spreadsheet)
 - [Environment Variables](https://github.com/abdiu34567/telesun.js/wiki/Environment-Variables)
 - [Getting Started - Apps script](https://github.com/abdiu34567/telesun.js/wiki/Getting-Started)
