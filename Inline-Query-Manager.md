@@ -31,7 +31,7 @@ This method is used to respond to an inline query with a set of results that the
 ```javascript
 // Example of answering an inline query with a list of articles
 ctx.answerInlineQuery({
-  inline_query_id: '<inline_query_id>'
+  inline_query_id: ctx.inlineQuery().id
   results: [
     {
       type: 'article',
