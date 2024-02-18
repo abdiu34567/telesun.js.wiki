@@ -58,7 +58,3 @@ ctx.answerCallbackQuery({
   showAlert: true // Optional, based on whether you want to show the text as an alert
 });
 ```
-
-#### Summary
-
-The `CallbackQueryManager` simplifies the handling of callback queries by encapsulating the logic needed to respond to user interactions with inline keyboards. By using this class, developers can maintain cleaner code, improve readability, and facilitate easier maintenance and updates to the bot's functionality related to callback queries.
