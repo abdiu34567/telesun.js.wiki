@@ -50,8 +50,8 @@ bot.on("message", (ctx) => {
 ```javascript
 // Editing a previously sent message's text
 bot.on("command", (ctx) => {
-   const messageId = ctx.message.message_id;
-   const chatId = ctx.message.chat.id;
+   const messageId = ctx.messageId();
+   const chatId = ctx.chat().id;
    ctx.editMessageText({chat_id: chatId, message_id: messageId, text: "Updated message text"});
 });
 ```
@@ -61,15 +61,15 @@ bot.on("command", (ctx) => {
 ```javascript
 // Forwarding a message
 bot.on("message", (ctx) => {
-   const fromChatId = ctx.message.chat.id;
-   const messageId = ctx.message.message_id;
+   const fromChatId = ctx.chat().id;
+   const messageId = ctx.messageId;
    ctx.forwardMessage({chat_id: "<TARGET_CHAT_ID>", from_chat_id: fromChatId, message_id: messageId});
 });
 
 // Copying a message
 bot.on("message", (ctx) => {
-   const fromChatId = ctx.message.chat.id;
-   const messageId = ctx.message.message_id;
+   const fromChatId = ctx.chat().id;
+   const messageId = ctx.messageId;
    ctx.copyMessage({chat_id: "<TARGET_CHAT_ID>", from_chat_id: fromChatId, message_id: messageId});
 });
 ```
@@ -79,13 +79,13 @@ bot.on("message", (ctx) => {
 ```javascript
 // Sending a chat action (e.g., typing)
 bot.on("message", (ctx) => {
-   ctx.sendChatAction({chat_id: ctx.message.chat.id, action: "typing"});
+   ctx.sendChatAction({chat_id: ctx.chat().id, action: "typing"});
 });
 
 // Sending a poll
 bot.on("message", (ctx) => {
    ctx.sendPoll({
-      chat_id: ctx.message.chat.id, 
+      chat_id: ctx.chat().id, 
       question: "What's your favorite color?", 
       options: ["Red", "Blue", "Green"]
    });
