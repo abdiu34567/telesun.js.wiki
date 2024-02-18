@@ -139,6 +139,23 @@ Welcome to this exciting tutorial where we'll embark on the journey of creating 
     <img src="https://raw.githubusercontent.com/abdiu34567/telesun.js/V2-beta/asset/cars.png" alt="Image 1" style="width: 40%;">
     <img src="https://raw.githubusercontent.com/abdiu34567/telesun.js/V2-beta/asset/bmw.png" alt="Image 2" style="width: 40%">
 </div>
+<style>
+  .image-container {
+    display: flex;
+    flex-wrap: nowrap; /* Ensure images stay in a single row */
+    justify-content: space-between; /* Adjust spacing between images */
+  }
+  .image-container img {
+    width: 40%; /* Adjust width as necessary */
+    max-height: 100px; /* Optional: Control the image height */
+    object-fit: contain; /* Keep aspect ratio of images */
+  }
+</style>
+<div class="image-container">
+    <img src="https://raw.githubusercontent.com/abdiu34567/telesun.js/V2-beta/asset/cars.png" alt="Image 1">
+    <img src="https://raw.githubusercontent.com/abdiu34567/telesun.js/V2-beta/asset/bmw.png" alt="Image 2">
+</div>
+
 
 Features to Get Excited About:
 
