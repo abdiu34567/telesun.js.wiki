@@ -76,7 +76,7 @@ function initializeTelesunBot() {
   telesun.on("inline_query", (ctx) => {
     ctx.answerInlineQuery({
       results: [], // Specify the results array
-      inline_query_id: ctx.inlineQuery.id, // Correctly reference inline_query_id
+      inline_query_id: ctx.inlineQuery().id, // Correctly reference inline_query_id
     });
   });
 }
