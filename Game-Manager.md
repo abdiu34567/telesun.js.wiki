@@ -46,15 +46,8 @@ bot.on("command", (ctx) => {
     user_id: ctx.from.id
     // Optional: chat_id and message_id to specify the game message
   });
-  // Processing and responding with the high scores would go here
-  // Note: Since Google Apps Script does not support async/await,
-  // you might need to use callbacks or other synchronous patterns.
 });
 ```
-
-### Considerations for Google Apps Script
-
-Since Google Apps Script (GAS) does not natively support asynchronous operations like `async/await`, it's important to structure your bot's operations in a way that complies with GAS's execution model. This might involve using synchronous HTTP requests for sending and receiving data from Telegram's API or structuring your code to work within the confines of Apps Script's event-driven architecture.
 
 ### Summary
 
