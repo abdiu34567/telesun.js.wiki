@@ -26,7 +26,7 @@
 - [Next Middleware](https://github.com/abdiu34567/telesun.js/wiki/Next-Middleware)
 - [Dev Hook](https://github.com/abdiu34567/telesun.js/wiki/Dev-Hook)
 - [Stages](https://github.com/abdiu34567/telesun.js/wiki/Stages)
-- [Webhook](https://github.com/abdiu34567/telesun.js/wiki/Set-Webhook)
+- [Webhook](https://github.com/abdiu34567/telesun.js/wiki/Webhook)
 - [Best Practice](https://github.com/abdiu34567/telesun.js/wiki/Best-Practice)
 - [Common Challenges and Solutions](https://github.com/abdiu34567/telesun.js/wiki/Common-Challenges-and-Solutions)
 - [Types](https://github.com/abdiu34567/telesun.js/wiki/Types) 
