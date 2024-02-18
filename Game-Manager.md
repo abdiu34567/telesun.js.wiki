@@ -48,7 +48,3 @@ bot.on("command", (ctx) => {
   });
 });
 ```
-
-### Summary
-
-The `GameManager` provides a convenient way to incorporate Telegram's gaming capabilities into your bot, allowing for engaging and interactive user experiences. By following the examples provided and adhering to the execution constraints of Google Apps Script, you can effectively manage game operations within your Telegram bot.
