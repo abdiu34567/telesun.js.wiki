@@ -1,5 +1,3 @@
-## Inline Query Bot
-
 > In this tutorial we are going to develop a bot that can query inline datas by using `title` and `description` from json data
 >
 > ![Result](https://github.com/abdiu34567/telesun.js/blob/v1/assets/example/inlineQuery.png)
