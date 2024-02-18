@@ -1,6 +1,4 @@
-## Manage Deployments
-
-Deploy with managed deployment every time after first time.
+Deploy with managed deployment every time, after first time.
 
 ---
 
