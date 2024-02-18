@@ -136,7 +136,7 @@ BotFather will give you a token, something like `123456789:AbCdfGhIJKlmNoQQRsTUV
 Welcome to this exciting tutorial where we'll embark on the journey of creating a `Gif Inline Query` bot. This isn't just any bot; it's your gateway to integrating the dynamic and fun world of GIFs right into any chat. Picture this: users type, scroll, and BAM! - an endless stream of GIFs at their fingertips. And guess what? We're tapping into the vast universe of [GIPHY API](https://developers.giphy.com/docs/api/endpoint/) to power our search for those perfect GIFs.
 
 <div style="text-align: center;">
-    <img src="YOUR_IMAGE_URL" alt="Descriptive Alt Text" style="max-width: 80%; height: auto;">
+    <img src="https://raw.githubusercontent.com/abdiu34567/telesun.js/V2-beta/asset/bmw.png" alt="BMW CAR GIFs" style="max-width: 80%; height: auto;">
 </div>
 
 Features to Get Excited About:
