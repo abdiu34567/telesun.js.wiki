@@ -71,7 +71,3 @@ The `EmailManager` class encapsulates the email functionality into a single meth
 - `subject` (string): The subject line of the email.
 - `body` (string): The main content/body of the email. This can be plain text or HTML (if specified in options).
 - `options` (object): An optional parameter to specify additional settings like HTML body, CC, BCC, and attachments.
-
-#### Summary
-
-The `EmailManager` class provides a simple yet powerful way to integrate email sending capabilities within your Telegram bot, leveraging the Google Apps Script environment. This functionality can enhance the interaction between your bot and its users by enabling direct email communication for various purposes such as notifications, alerts, newsletters, and more. Remember, the actual sending of emails is subject to the limitations and quotas imposed by the Google Apps Script runtime environment.
