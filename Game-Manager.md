@@ -15,7 +15,7 @@ When you want to send a game to a chat, use the `sendGame` method. You'll need t
 ```javascript
 bot.on("message", (ctx) => {
   ctx.sendGame({
-    chat_id: ctx.chat.id,
+    chat_id: ctx.chat().id,
     game_short_name: "your_game_short_name"
   });
 });
@@ -29,7 +29,7 @@ To update a user's score for a game, utilize the `setGameScore` method. This ope
 // Assuming a command to set a score
 bot.on("command", (ctx) => {
   ctx.setGameScore({
-    user_id: ctx.from.id,
+    user_id: ctx.from().id,
     score: 10 // Replace with the actual score
     // Optional: chat_id and message_id if the score is for a specific game message
   });
@@ -43,7 +43,7 @@ Retrieving the high scores for a game can be done using the `getGameHighScores` 
 ```javascript
 bot.on("command", (ctx) => {
   ctx.getGameHighScores({
-    user_id: ctx.from.id
+    user_id: ctx.from().id
     // Optional: chat_id and message_id to specify the game message
   });
 });
