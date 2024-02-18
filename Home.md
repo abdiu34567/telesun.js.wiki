@@ -140,6 +140,8 @@ Welcome to this exciting tutorial where we'll embark on the journey of creating 
     <img src="https://raw.githubusercontent.com/abdiu34567/telesun.js/V2-beta/asset/cars.png" alt="CAR GIFS" width= "45%" margin-left: "10px">
 </div>
 
+<br>
+
 Features to Get Excited About:
 
 - **Instant Gratification:** Just by mentioning the bot's username in the text area, you'll unleash a world of trending GIFs, loading automatically to greet the user.
