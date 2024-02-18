@@ -11,6 +11,7 @@ This method is used to send a detailed invoice to a user.
 ```javascript
 bot.on("message", (ctx) => {
   ctx.sendInvoice({
+    chat_id: '<chat-id>,
     title: 'Product Name',
     description: 'A brief description of the product',
     payload: 'Unique_Payload',
@@ -61,7 +62,11 @@ function handleShippingQuery(ctx) {
     }
   ];
 
-  ctx.answerShippingQuery(true, shippingOptions);
+  ctx.answerShippingQuery({
+    ok:true, 
+    shipping_options:shippingOptions, 
+    shipping_query_id:'<shipping_query_id>'
+  });
 }
 ```
 
@@ -75,9 +80,12 @@ function handlePreCheckoutQuery(ctx) {
   const isEverythingOk = true; // Perform any necessary checks here
 
   if (isEverythingOk) {
-    ctx.answerPreCheckoutQuery(true);
+    ctx.answerPreCheckoutQuery({ok:true, pre_checkout_query_id:'<pre_checkout_query_id>'});
   } else {
-    ctx.answerPreCheckoutQuery(false, "There was a problem with your payment.");
+    ctx.answerPreCheckoutQuery({
+     ok:false,
+     pre_checkout_query_id:'<pre_checkout_query_id>',
+     error_message:"There was a problem with your payment."});
   }
 }
 ```
