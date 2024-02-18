@@ -38,7 +38,6 @@
   - [Keyboard Markup](https://github.com/abdiu34567/telesun.js/wiki/Keyboard-Markup)
   - [ChatAdministratorRights](https://github.com/abdiu34567/telesun.js/wiki/ChatAdministratorRights)
   - [Scope](https://github.com/abdiu34567/telesun.js/wiki/Scope)
-- [Old Ways](https://github.com/abdiu34567/telesun.js/wiki/Old-Ways)
 - [Example Bots](https://github.com/abdiu34567/telesun.js/wiki/Example-Bots)
   - [Channel Scraper](https://github.com/abdiu34567/telesun.js/wiki/Channel-Scraper)
   - [Json Dumper Bot](https://github.com/abdiu34567/telesun.js/wiki/Json-Dumper-Bot) 
