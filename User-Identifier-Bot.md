@@ -2,7 +2,7 @@
 
 > In this tutorial we are going to develop a sample `User identifier bot`
 
-![Result](https://github.com/abdiu34567/telesun.js/blob/main/assets/example/useridentifier.png)
+![Result](https://github.com/abdiu34567/telesun.js/blob/v1/assets/example/useridentifier.png)
 
 ## Getting Started
 
