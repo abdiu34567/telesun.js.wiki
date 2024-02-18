@@ -1,7 +1,7 @@
 > refer [Medias](https://core.telegram.org/bots/api#inputmedia) for more
 
 ```js
-bot.Use((ctx)=>{
+bot.use((ctx)=>{
 //How to use media object on edit Message media
   let medias = {
     type: "photo",
