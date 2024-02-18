@@ -6,6 +6,7 @@
 - [Inline Query Manager](https://github.com/abdiu34567/telesun.js/wiki/Inline-Query-Manager)
 - [BotInfoManager](https://github.com/abdiu34567/telesun.js/wiki/BotInfoManager)
 - [Sticker Manager](https://github.com/abdiu34567/telesun.js/wiki/Sticker-Manager)
+- [Forum Manager](https://github.com/abdiu34567/telesun.js/wiki/Forum-Manager)
 - [Cache Storage](https://github.com/abdiu34567/telesun.js/wiki/Cache-Storage)
 - [Session Storage](https://github.com/abdiu34567/telesun.js/wiki/Session-Storage)
 - [Create Spreadsheet](https://github.com/abdiu34567/telesun.js/wiki/Create-Spreadsheet)
