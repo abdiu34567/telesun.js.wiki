@@ -3,16 +3,16 @@
 - `sign in` to your google drive
 - click `+ new` button
 
-![G-Drive](https://github.com/abdiu34567/telesun.js/v1/raw/main/assets/sheet/P1.png)
+![G-Drive](https://github.com/abdiu34567/telesun.js/tree/v1/assets/sheet/P1.png)
 
 - click `Google Sheets` -> `Blank spreadsheet`
 
-![createSheet](https://github.com/abdiu34567/telesun.js/v1/raw/main/assets/sheet/P2.png)
+![createSheet]https://github.com/abdiu34567/telesun.js/tree/v1/assets/sheet/P2.png)
 
 - `copy` the ` spreadsheet Id` as the following
 - The spreadsheet Id is : `1l5gUq-UF1zvwHxqhda--glhxq1vnVfBj222E9SpwSg`
 
-![sheetId](https://github.com/abdiu34567/telesun.js/v1/raw/main/assets/sheet/P3.png)
+![sheetId]https://github.com/abdiu34567/telesun.js/tree/v1/assets/sheet/P3.png)
 
 ## 🌟 Sheet Name
 
