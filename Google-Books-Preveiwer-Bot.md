@@ -4,7 +4,7 @@
 >
 > the bot will make a search for any specific word sent to bot
 >
-> ![Result](https://github.com/abdiu34567/telesun.js/blob/main/assets/example/googlebook.png)
+> ![Result](https://github.com/abdiu34567/telesun.js/blob/v1/assets/example/googlebook.png)
 
 ## Getting Started
 
@@ -19,7 +19,7 @@
 
 function doPost() {
   const token = "5862849341:AAHvKMVz2HGq5y9NBD4B4YAsEI0X9qE";
-  const bot = new Bot.Telesun(token);
+  const bot = new Telesun.connectBot(token);
 }
 ```
 
@@ -31,7 +31,7 @@ function doPost(){
     ...//don't remove previous codes
 
     //Executes at all cases
-    bot.Use((ctx)=>{
+    bot.use((ctx)=>{
         ctx.reply('working..')
     })
 }
@@ -51,7 +51,7 @@ function doPost(){
 
     ...//don't remove previous codes
 
-  bot.Use((ctx)=>{
+  bot.use((ctx)=>{
     let query = ctx.message().text
     const books = UrlFetchApp.fetch(
       `https://www.googleapis.com/books/v1/volumes?q=${query}&key=AIzaSyARWN-E4fPF-Qqva71wyLelQtO51Ysb81Y&country=DE`
@@ -103,7 +103,7 @@ Now, Let Us `Deploy our code and make our bot live`
 
 function doPost(e) {
   const token = "5862849341:AAHvKMVz2HGq5y9NBD4B4YAsEI0X9qE";
-  const bot = new Bot.Telesun(token,e);
+  const bot = new Telesun.connectBot(token).handleWebhook(e);
 
   ...//don't remove other codes
 
@@ -122,11 +122,9 @@ After, you have deployed your code and get your `webhook url` :
  * Create this function and run once, then you can delete it
  *
  */
-function settingWebhook() {
-  const token = "5862849341:AAHvKMVzGq5y9NBD4B4YAsEI0X9qE";
-
-  //use your webhook url as url object parameter
-  Bot.setWebHook(token, { url: "https://..." });
+// Define and execute this function to set your webhook
+function SettingWebHook() {
+   new Telesun.connectBot('<your-bot-token>').setWebhook({ url: "<your-web-app-url>" });
 }
 ```
 
