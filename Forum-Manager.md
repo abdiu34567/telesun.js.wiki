@@ -9,8 +9,8 @@ Below are detailed examples of how to use the `ForumManager` class methods withi
 ```javascript
 bot.on("message", (ctx) => {
    ctx.createForumTopic({
-       title: "New Topic Title",
-       description: "This is a detailed description of the forum topic.",
+       chat_id: "<chat_id>",
+       name: "News",
        // Additional parameters as needed
    });
 });
@@ -21,9 +21,8 @@ bot.on("message", (ctx) => {
 ```javascript
 bot.on("message", (ctx) => {
    ctx.editForumTopic({
-       topicId: "existingTopicId",
-       newTitle: "Updated Topic Title",
-       newDescription: "Updated description of the forum topic.",
+       chat_id: "<chat_id>",
+       message_thread_id: 455,
        // Additional parameters for editing
    });
 });
@@ -34,8 +33,8 @@ bot.on("message", (ctx) => {
 ```javascript
 bot.on("message", (ctx) => {
    ctx.closeForumTopic({
-       topicId: "topicIdToClose",
-       reason: "Reason for closing the topic."
+       chat_id: "<chat_id>",
+       message_thread_id: 455,
    });
 });
 ```
@@ -45,7 +44,8 @@ bot.on("message", (ctx) => {
 ```javascript
 bot.on("message", (ctx) => {
    ctx.reopenForumTopic({
-       topicId: "topicIdToReopen"
+       chat_id: "<chat_id>",
+       message_thread_id: 455,
    });
 });
 ```
@@ -55,7 +55,8 @@ bot.on("message", (ctx) => {
 ```javascript
 bot.on("message", (ctx) => {
    ctx.deleteForumTopic({
-       topicId: "topicIdToDelete"
+       chat_id: "<chat_id>",
+       message_thread_id: 455,
    });
 });
 ```
@@ -66,14 +67,14 @@ bot.on("message", (ctx) => {
 // Hiding a general forum topic
 bot.on("message", (ctx) => {
    ctx.hideGeneralForumTopic({
-       topicId: "generalTopicIdToHide"
+        chat_id: "<chat_id>",
    });
 });
 
 // Unhiding a general forum topic
 bot.on("message", (ctx) => {
    ctx.unhideGeneralForumTopic({
-       topicId: "generalTopicIdToUnhide"
+       chat_id: "<chat_id>",
    });
 });
 ```
@@ -83,7 +84,7 @@ bot.on("message", (ctx) => {
 ```javascript
 bot.on("message", (ctx) => {
    ctx.unpinAllForumTopicMessages({
-       topicId: "topicIdToUnpinMessagesFrom"
+       chat_id: "<chat_id>",
    });
 });
 ```
