@@ -6,7 +6,6 @@ First, initialize your bot and connect it to a Google Spreadsheet for session ma
 
 ```javascript
 const bot = new Telesun.connectBot("BOT_TOKEN");
-telesun.connectToSpreadSheet("<sheet-id>");
 
 bot.on("message", (ctx) => {
    ctx.getTSession();
