@@ -4,7 +4,7 @@
 ```javascript
 bot.sticker((ctx) => {
   ctx.sendSticker({
-    chat_id: ctx.chat.id,
+    chat_id: ctx.chat().id,
     sticker: 'FILE_ID_OR_URL'
     // You can also specify other optional parameters here
   });
@@ -26,7 +26,7 @@ bot.command('get_stickers',(ctx) => {
 ```javascript
 bot.command('create_sticker_set', (ctx) => {
   ctx.createNewStickerSet({
-    user_id: ctx.from.id,
+    user_id: ctx.from().id,
     name: 'unique_name_for_stickerset',
     title: 'Sticker Set Title',
     stickers: [{sticker:"<file_id>", emoji_list:"🍓🚗"}],
@@ -41,7 +41,7 @@ bot.command('create_sticker_set', (ctx) => {
 ```javascript
 bot.command('add_sticker', (ctx) => {
   ctx.addStickerToSet({
-    user_id: ctx.from.id,
+    user_id: ctx.from().id,
     name: 'existing_stickerset_name',
     sticker: [{sticker:"<file_id>", emoji_list:"🍓🚗"}],
     // Optional parameters can be included as needed
