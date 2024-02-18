@@ -49,46 +49,6 @@ bot.on("document", (ctx) => {
 });
 ```
 
-#### Implementing the Methods
-
-The `FileManager` methods, such as `getUserProfilePhotos` and `getFile`, are crucial for managing file interactions within a Telegram bot. These methods allow bots to access and manipulate media files shared by users or needed for bot responses.
-
-#### getUserProfilePhotos Implementation
-
-```javascript
-getUserProfilePhotos(objParam) {
-  // Implementation for getting user profile photos
-  // Note: Ensure you replace this pseudocode with actual Google Apps Script HTTP request code
-  const response = UrlFetchApp.fetch('https://api.telegram.org/bot<TOKEN>/getUserProfilePhotos', {
-    method: 'post',
-    contentType: 'application/json',
-    payload: JSON.stringify({
-      user_id: objParam.user_id,
-      offset: objParam.offset || 0,
-      limit: objParam.limit || 100 // Defaulting to a practical limit
-    })
-  });
-  return JSON.parse(response.getContentText());
-}
-```
-
-#### getFile Implementation
-
-```javascript
-getFile(objParam) {
-  // Implementation for getting file information
-  // Note: This is pseudocode. Adapt this logic to use with Google Apps Script's UrlFetchApp
-  const response = UrlFetchApp.fetch('https://api.telegram.org/bot<TOKEN>/getFile', {
-    method: 'post',
-    contentType: 'application/json',
-    payload: JSON.stringify({
-      file_id: objParam.file_id
-    })
-  });
-  return JSON.parse(response.getContentText());
-}
-```
-
 ### Summary
 
 The `FileManager` class provides a structured way to manage file-related operations within a Telegram bot, specifically designed for non-asynchronous environments like Google Apps Script. By implementing these functionalities, developers can extend their bot's capabilities to include interactions with user-shared media and other file types, enhancing the overall user experience.
