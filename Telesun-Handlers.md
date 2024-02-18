@@ -9,7 +9,7 @@ Handlers in Telesun are designed to intercept and process different types of upd
 Handlers are registered using the Telesun instance. Here's a general structure for registering a handler:
 
 ```javascript
-const bot = new Telesun('<Your_Bot_Token>');
+const bot = new Telesun.connectBot('<Your_Bot_Token>');
 
 bot.<HandlerMethod>(<Parameters>, (ctx, next) => {
   // Handler logic here
@@ -106,7 +106,3 @@ bot.command('echo', (ctx) => {
 ## Conclusion
 
 Telesun handlers offer a powerful and flexible way to manage bot interactions. By understanding and utilizing these handlers, developers can create dynamic and responsive Telegram bots tailored to their specific needs.
-
---- 
-
-This template provides a starting point for documenting the handlers in your Telesun library. Be sure to include examples and detailed explanations for each handler to assist developers in implementing your library effectively.
