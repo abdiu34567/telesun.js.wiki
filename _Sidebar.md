@@ -23,7 +23,7 @@
 - [Getting Started - Apps script](https://github.com/abdiu34567/telesun.js/wiki/Getting-Started)
 - [Import Telesun](https://github.com/abdiu34567/telesun.js/wiki/Import-Telesun)
 - [Polling and Long Polling](https://github.com/abdiu34567/telesun.js/wiki/Polling-and-Long-Polling)
-- [Middleware](https://github.com/abdiu34567/telesun.js/wiki/Middleware)
+- [Next Middleware](https://github.com/abdiu34567/telesun.js/wiki/Next-Middleware)
 - [Getting Updates](https://github.com/abdiu34567/telesun.js/wiki/Getting-Updates)
 - [Stage](https://github.com/abdiu34567/telesun.js/wiki/Stage)
 - [Set Webhook](https://github.com/abdiu34567/telesun.js/wiki/Set-Webhook)
