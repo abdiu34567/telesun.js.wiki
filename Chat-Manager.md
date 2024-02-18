@@ -9,12 +9,12 @@ Below are additional examples showcasing the use of various methods within the `
 ```javascript
 // Ban a chat member
 bot.on("message", (ctx) => {
-   ctx.banChatMember({chatId: ctx.chat.id, userId: userToBanId});
+   ctx.banChatMember({chatId: ctx.chat().id, userId: userToBanId});
 });
 
 // Unban a chat member
 bot.on("command", (ctx) => {
-   ctx.unbanChatMember({chatId: ctx.chat.id, userId: userToUnbanId});
+   ctx.unbanChatMember({chatId: ctx.chat().id, userId: userToUnbanId});
 });
 ```
 
@@ -24,7 +24,7 @@ bot.on("command", (ctx) => {
 // Restrict a chat member
 bot.on("message", (ctx) => {
    ctx.restrictChatMember({
-       chatId: ctx.chat.id, 
+       chatId: ctx.chat().id, 
        userId: userToRestrictId, 
        permissions: {
            can_send_messages: false,
@@ -42,7 +42,7 @@ bot.on("message", (ctx) => {
 // Promote a chat member to admin
 bot.on("message", (ctx) => {
    ctx.promoteChatMember({
-       chatId: ctx.chat.id,
+       chatId: ctx.chat().id,
        userId: userToPromoteId,
        can_change_info: true,
        can_post_messages: true,
@@ -64,7 +64,7 @@ bot.on("message", (ctx) => {
 // Set new permissions for the chat
 bot.on("message", (ctx) => {
    ctx.setChatPermissions({
-       chatId: ctx.chat.id,
+       chatId: ctx.chat().id,
        permissions: {
            can_send_messages: false,
            can_send_audios: false,
@@ -85,7 +85,7 @@ bot.on("message", (ctx) => {
 // Create a new chat invite link
 bot.on("message", (ctx) => {
    ctx.createChatInviteLink({
-       chatId: ctx.chat.id,
+       chatId: ctx.chat().id,
        name: "Special Event",
        expireDate: expirationTimestamp,
        memberLimit: 100
@@ -95,7 +95,7 @@ bot.on("message", (ctx) => {
 // Revoke an existing chat invite link
 bot.on("message", (ctx) => {
    ctx.revokeChatInviteLink({
-       chatId: ctx.chat.id,
+       chatId: ctx.chat().id,
        inviteLink: "https://t.me/joinchat/AAAAAExxxxxx"
    });
 });
@@ -107,13 +107,13 @@ bot.on("message", (ctx) => {
 // Pin a chat message
 bot.on("message", (ctx) => {
    ctx.pinChatMessage({
-       chatId: ctx.chat.id,
+       chatId: ctx.chat().id,
        messageId: messageIdToPin
    });
 });
 
 // Unpin all chat messages
 bot.on("message", (ctx) => {
-   ctx.unpinAllChatMessages({chatId: ctx.chat.id});
+   ctx.unpinAllChatMessages({chatId: ctx.chat().id});
 });
 ```
