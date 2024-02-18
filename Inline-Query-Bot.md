@@ -19,7 +19,7 @@
 
 function doPost() {
   const token = "5862849341:AvKMVz2HGq5y9NBD4B4YAsEI0X9qE";
-  const bot = new Bot.Telesun(token);
+  const bot = new Telesun.connectBot(token);
 }
 ```
 
@@ -33,7 +33,7 @@ function doPost() {
   ...// don't remove previous codes
 
   //on inline query
-  bot.Inline_query((ctx)=>{
+  bot.on('inline_query',(ctx)=>{
     ctx.reply('this is inline query')
   })
 
@@ -54,7 +54,7 @@ function doPost() {
   ...// don't remove previous codes
 
 //on inline query
-bot.Inline_query((ctx) => {
+bot.on('inline_query',(ctx) => {
     let datas = [
       {
         title: "JavaScript",
@@ -131,7 +131,7 @@ Now, Let Us `Deploy our code and make our bot live`
 
 function doPost(e) {
   const token = "5862849341:AAHvKMVz2HGq5y9NBD4B4YAsEI0X9qE";
-  const bot = new Bot.Telesun(token,e);
+  const bot = new Telesun.connectBot(token);
 
   ...//don't remove other codes
 
@@ -146,15 +146,9 @@ After, you have deployed your code and get your `webhook url` :
 > - create a function called `settingWebhook` (can also be any name)
 
 ```js
-/**
- * Create this function and run once, then you can delete it
- *
- */
-function settingWebhook() {
-  const token = "5862849341:AAHvKz2HGq5y9NBD4B4YAsEI0X9qE";
-
-  //use your webhook url as url object parameter
-  Bot.setWebHook(token, { url: "https://..." });
+// Define and execute this function to set your webhook
+function SettingWebHook() {
+   new Telesun.connectBot('<your-bot-token>').setWebhook({ url: "<your-web-app-url>" });
 }
 ```
 
