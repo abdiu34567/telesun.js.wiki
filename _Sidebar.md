@@ -11,6 +11,7 @@
 - [Game Manager](https://github.com/abdiu34567/telesun.js/wiki/Game-Manager)
 - [Payment Manager](https://github.com/abdiu34567/telesun.js/wiki/Payment-Manager)
 - [Chat Manager](https://github.com/abdiu34567/telesun.js/wiki/Chat-Manager)
+- [Message Manager](https://github.com/abdiu34567/telesun.js/wiki/Message-Manager]
 - [Cache Storage](https://github.com/abdiu34567/telesun.js/wiki/Cache-Storage)
 - [Session Storage](https://github.com/abdiu34567/telesun.js/wiki/Session-Storage)
 - [Create Spreadsheet](https://github.com/abdiu34567/telesun.js/wiki/Create-Spreadsheet)
