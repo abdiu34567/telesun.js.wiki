@@ -10,7 +10,7 @@
 >
 > - click on `+ new` button
 
-## ![Loged In Google Drive](https://github.com/abdiu34567/telesun.js/blob/main/assets/G1.png)
+## ![Loged In Google Drive](https://github.com/abdiu34567/telesun.js/blob/v1/assets/G1.png)
 
 ---
 
@@ -18,7 +18,7 @@
 
 ---
 
-## ![more](https://github.com/abdiu34567/telesun.js/blob/main/assets/G2.png)
+## ![more](https://github.com/abdiu34567/telesun.js/blob/v1/assets/G2.png)
 
 ---
 
@@ -26,7 +26,7 @@
 
 ---
 
-![apps script editor page](https://github.com/abdiu34567/telesun.js/blob/main/assets/G3.png)
+![apps script editor page](https://github.com/abdiu34567/telesun.js/blob/v1/assets/G3.png)
 
 ---
 
