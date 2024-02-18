@@ -59,6 +59,7 @@ This method is specifically for responding to inline queries that originate from
 ```javascript
 // Example usage is similar to answerInlineQuery but tailored for Web App contexts
 ctx.answerWebAppQuery({
+  web_app_query_id: 123,
   results: [
     // Results tailored for the web app
   ]
