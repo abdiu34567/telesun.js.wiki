@@ -101,6 +101,7 @@ Registers a middleware to handle text messages.
 bot.text((ctx) => {
   ctx.reply(`You said: ${ctx.message.text}`);
 });
+```
 
 ### Command Handler
 
