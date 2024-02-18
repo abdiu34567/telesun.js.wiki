@@ -9,7 +9,7 @@
 - [Forum Manager](https://github.com/abdiu34567/telesun.js/wiki/Forum-Manager)
 - [File Manager](https://github.com/abdiu34567/telesun.js/wiki/File-Manager)
 - [Game Manager](https://github.com/abdiu34567/telesun.js/wiki/Game-Manager)
-- [Payement Manager](https://github.com/abdiu34567/telesun.js/wiki/Payement-Manager)
+- [Payement Manager](https://github.com/abdiu34567/telesun.js/wiki/Payment-Manager)
 - [Chat Manager](https://github.com/abdiu34567/telesun.js/wiki/Chat-Manager)
 - [Cache Storage](https://github.com/abdiu34567/telesun.js/wiki/Cache-Storage)
 - [Session Storage](https://github.com/abdiu34567/telesun.js/wiki/Session-Storage)
