@@ -5,7 +5,8 @@ The `TemporaryCacheManager` is designed to facilitate short-term data storage, m
 Before diving into the methods, here's how you might initialize your bot and use the `TemporaryCacheManager`:
 
 ```javascript
-const bot = new Telesun.connectBot("BOT_TOKEN");
+const bot = new Telesun.connectBot("BOT_TOKEN")
+                .temporaryMemory(CacheService);
 
 bot.on("message", (ctx) => {
   const value = ctx.getTCacheValue("someKey"); // Attempt to retrieve a value
