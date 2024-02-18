@@ -27,14 +27,14 @@ bot.on("message", (ctx) => {
        chatId: ctx.chat.id, 
        userId: userToRestrictId, 
        permissions: {
-           canSendMessages: false,
-           canSendMediaMessages: false,
-           canSendPolls: false,
-           canSendOtherMessages: false,
-           canAddWebPagePreviews: false,
-           canChangeInfo: false,
-           canInviteUsers: false,
-           canPinMessages: false
+           can_send_messages: false,
+           can_send_audios: false,
+           can_send_polls: false,
+           can_send_documents: false,
+           can_send_photos: false,
+           can_send_videos: false,
+           can_send_video_notes: false,
+           can_pin_messages: false
        }
    });
 });
@@ -44,16 +44,16 @@ bot.on("message", (ctx) => {
    ctx.promoteChatMember({
        chatId: ctx.chat.id,
        userId: userToPromoteId,
-       canChangeInfo: true,
-       canPostMessages: true,
-       canEditMessages: true,
-       canDeleteMessages: true,
-       canInviteUsers: true,
-       canRestrictMembers: true,
-       canPinMessages: true,
-       canPromoteMembers: false,
-       canManageChat: true,
-       canManageVoiceChats: true
+       can_change_info: true,
+       can_post_messages: true,
+       can_edit_messages: true,
+       can_delete_messages: true,
+       can_invite_users: true,
+       can_restrict_members: true,
+       can_pin_messages: true,
+       can_promote_members: false,
+       can_manage_chat: true,
+       can_manage_video_chats: true
    });
 });
 ```
@@ -66,14 +66,14 @@ bot.on("message", (ctx) => {
    ctx.setChatPermissions({
        chatId: ctx.chat.id,
        permissions: {
-           canSendMessages: true,
-           canSendMediaMessages: true,
-           canSendPolls: true,
-           canSendOtherMessages: true,
-           canAddWebPagePreviews: true,
-           canChangeInfo: false,
-           canInviteUsers: true,
-           canPinMessages: false
+           can_send_messages: false,
+           can_send_audios: false,
+           can_send_polls: false,
+           can_send_documents: false,
+           can_send_photos: false,
+           can_send_videos: false,
+           can_send_video_notes: false,
+           can_pin_messages: false
        }
    });
 });
