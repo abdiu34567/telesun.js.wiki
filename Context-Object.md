@@ -1,9 +1,3 @@
-Based on the information you've provided and your request, below is a reconstructed documentation page for the "Context Object" with a summary list of methods available within it. This structure assumes a concise documentation style, focusing on listing available methods without going into detailed descriptions of each method's functionality, parameters, or return values.
-
----
-
-# Context Object
-
 The Context Object (often referred to as `ctx` within code examples) is a central part of the bot framework, providing a wide array of methods for interacting with the bot API, managing messages, queries, games, payments, chats, stickers, and more. It encapsulates the current state and context in which the bot operates, allowing for responsive and dynamic interactions with users.
 
 ## Usage Example
