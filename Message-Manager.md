@@ -91,7 +91,3 @@ bot.on("message", (ctx) => {
    });
 });
 ```
-
-### Summary
-
-The `MessageManager` class offers a robust and versatile toolkit for handling messages within a Telegram bot. By leveraging this class, developers can easily implement a wide range of messaging functionalities, from sending and editing messages in various formats to managing interactive content and responses. This documentation aims to provide clear examples and guidance for effectively utilizing the `MessageManager` in your Telegram bot projects, especially within the Google Apps Script environment.
