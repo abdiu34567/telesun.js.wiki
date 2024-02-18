@@ -1,6 +1,3 @@
-## Imporing Library
-
-
 > - Click on The `+` button in the right side of `libraries`
 
 ---
