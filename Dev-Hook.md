@@ -12,13 +12,16 @@ Dev Hook operates by using webhooks internally, in conjunction with a standard G
 
 To utilize Dev Hook, follow these steps:
 
-1. **Deploy your project as an "API Executable"** within Google Cloud Platform or Google Apps Script settings.
+1. **Deploy your project as an "API Executable"** within Google Apps Script settings.
 2. **Create a standard Google Apps Script project** and connect the project ID to your Apps Script project.
 
 ### Example Usage
 
 ```javascript
-const telesun = new Telesun.connectBot("YOUR_BOT_TOKEN").devHook(e, { server: "VERCEL" }); // Options: "GAS", "RENDER"
+function doPost( e ){
+  const telesun = new Telesun.connectBot("YOUR_BOT_TOKEN")
+                  .devHook(e, { server: "VERCEL" }); // Options: "GAS", "RENDER"
+}
 ```
 
 Replace `"YOUR_BOT_TOKEN"` with your actual bot token. The `server` option specifies which middleware server to use for handling the webhook.
