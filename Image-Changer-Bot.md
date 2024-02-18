@@ -2,7 +2,7 @@
 
 > In this tutorial we are going to develop a bot that changes from the first photo to the next
 
-![Image Changer](https://github.com/abdiu34567/telesun.js/blob/main/assets/example/Image%20changer.png)
+![Image Changer](https://github.com/abdiu34567/telesun.js/blob/v1/assets/example/Image%20changer.png)
 
 ## Getting Started
 
