@@ -9,7 +9,7 @@
 > - `/replykeyboard`
 > - `/hidekeyboard`
 
-![Result](https://github.com/abdiu34567/telesun.js/blob/main/assets/example/commandbot.png)
+![Result](https://github.com/abdiu34567/telesun.js/blob/v1/assets/example/commandbot.png)
 
 ## Getting Started
 
