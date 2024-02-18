@@ -137,7 +137,7 @@ Welcome to this exciting tutorial where we'll embark on the journey of creating 
 
 <div style="display: flex;">
     <img src="https://github.com/abdiu34567/telesun.js/raw/V2-beta/asset/cars.png" alt="Image 1" style="width: 40%;">
-    <img src="https://github.com/abdiu34567/telesun.js/raw/V2-beta/asset/bmw.png" alt="Image 2" style="width: 40%; margin-left: 8px;">
+    <img src="https://github.com/abdiu34567/telesun.js/raw/V2-beta/asset/bmw.png" alt="Image 2" style="width: 40%">
 </div>
 
 Features to Get Excited About:
