@@ -2,6 +2,7 @@
 - [Telesun-Handlers](https://github.com/abdiu34567/telesun.js/wiki/Telesun-Handlers)
 - [Context Object](https://github.com/abdiu34567/telesun.js/wiki/Context-Object)
 - [Update Manager](https://github.com/abdiu34567/telesun.js/wiki/Update-Manager)
+- [Callback Query Manager](https://github.com/abdiu34567/telesun.js/wiki/Callback-Query-Manager)
 - [Cache Storage](https://github.com/abdiu34567/telesun.js/wiki/Cache-Storage)
 - [Session Storage](https://github.com/abdiu34567/telesun.js/wiki/Session-Storage)
 - [Create Spreadsheet](https://github.com/abdiu34567/telesun.js/wiki/Create-Spreadsheet)
