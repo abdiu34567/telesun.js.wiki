@@ -5,7 +5,8 @@ The `PermanentSessionManager` is designed to handle session data for users inter
 First, connect your bot using the bot token:
 
 ```javascript
-const bot = new Telesun.connectBot("BOT_TOKEN");
+const bot = new Telesun.connectBot("BOT_TOKEN")
+            .permanentMemory(PropertiesService);
 ```
 
 Then, interact with the session in your message handler:
