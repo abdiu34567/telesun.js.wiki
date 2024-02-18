@@ -9,7 +9,7 @@
 
 ---
 
-## ![Initial deployment](https://github.com/abdiu34567/telesun.js/blob/main/assets/G7.png)
+## ![Initial deployment](https://github.com/abdiu34567/telesun.js/blob/v1/assets/G7.png)
 
 ---
 
@@ -18,7 +18,7 @@
 
 ---
 
-## ![web App](https://github.com/abdiu34567/telesun.js/blob/main/assets/G8.png)
+## ![web App](https://github.com/abdiu34567/telesun.js/blob/v1/assets/G8.png)
 
 ## t
 
@@ -29,7 +29,7 @@
 
 ---
 
-## ![Deploy](https://github.com/abdiu34567/telesun.js/blob/main/assets/G9.png)
+## ![Deploy](https://github.com/abdiu34567/telesun.js/blob/v1/assets/G9.png)
 
 ---
 
@@ -39,7 +39,7 @@
 
 ---
 
-## ![Authorize Access](https://github.com/abdiu34567/telesun.js/blob/main/assets/G10.png)
+## ![Authorize Access](https://github.com/abdiu34567/telesun.js/blob/v1/assets/G10.png)
 
 ---
 
@@ -47,7 +47,7 @@
 
 ---
 
-## ![Choose Google Account](https://github.com/abdiu34567/telesun.js/blob/main/assets/G11.png)
+## ![Choose Google Account](https://github.com/abdiu34567/telesun.js/blob/v1/assets/G11.png)
 
 ---
 
@@ -55,7 +55,7 @@
 
 ---
 
-## ![Advanced](https://github.com/abdiu34567/telesun.js/blob/main/assets/G12.png)
+## ![Advanced](https://github.com/abdiu34567/telesun.js/blob/v1/assets/G12.png)
 
 ---
 
@@ -63,7 +63,7 @@
 
 ---
 
-## ![Go to Learning The Library (unsafe)](https://github.com/abdiu34567/telesun.js/blob/main/assets/G13.png)
+## ![Go to Learning The Library (unsafe)](https://github.com/abdiu34567/telesun.js/blob/v1/assets/G13.png)
 
 ---
 
@@ -71,7 +71,7 @@
 
 ---
 
-## ![Allow](https://github.com/abdiu34567/telesun.js/blob/main/assets/G14.png)
+## ![Allow](https://github.com/abdiu34567/telesun.js/blob/v1/assets/G14.png)
 
 ---
 
@@ -80,7 +80,7 @@
 
 ---
 
-## ![web hook url](https://github.com/abdiu34567/telesun.js/blob/main/assets/G15.png)
+## ![web hook url](https://github.com/abdiu34567/telesun.js/blob/v1/assets/G15.png)
 
 ---
 
