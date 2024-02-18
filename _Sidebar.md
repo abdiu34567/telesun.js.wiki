@@ -1,5 +1,5 @@
-- [Getting Started - create your first bot](https://github.com/abdiu34567/telesun.js/wiki/Home)
-- [Bot Methods](https://github.com/abdiu34567/telesun.js/wiki/Bot-Methods)
+- [Telesun](https://github.com/abdiu34567/telesun.js/wiki/Home)
+- [Telesun-Handlers](https://github.com/abdiu34567/telesun.js/wiki/Telesun-Handlers)
 - [Context Object](https://github.com/abdiu34567/telesun.js/wiki/Context-Object)
 - [Cache Storage](https://github.com/abdiu34567/telesun.js/wiki/Cache-Storage)
 - [Session Storage](https://github.com/abdiu34567/telesun.js/wiki/Session-Storage)
