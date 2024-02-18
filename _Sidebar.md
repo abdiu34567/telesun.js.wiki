@@ -24,7 +24,7 @@
 - [Import Telesun](https://github.com/abdiu34567/telesun.js/wiki/Import-Telesun)
 - [Polling and Long Polling](https://github.com/abdiu34567/telesun.js/wiki/Polling-and-Long-Polling)
 - [Next Middleware](https://github.com/abdiu34567/telesun.js/wiki/Next-Middleware)
-- [Getting Updates](https://github.com/abdiu34567/telesun.js/wiki/Getting-Updates)
+- [Dev Hook](https://github.com/abdiu34567/telesun.js/wiki/Dev-Hook)
 - [Stage](https://github.com/abdiu34567/telesun.js/wiki/Stage)
 - [Set Webhook](https://github.com/abdiu34567/telesun.js/wiki/Set-Webhook)
 - [Best Practice](https://github.com/abdiu34567/telesun.js/wiki/Best-Practice)
