@@ -8,6 +8,7 @@
 - [Sticker Manager](https://github.com/abdiu34567/telesun.js/wiki/Sticker-Manager)
 - [Forum Manager](https://github.com/abdiu34567/telesun.js/wiki/Forum-Manager)
 - [File Manager](https://github.com/abdiu34567/telesun.js/wiki/File-Manager)
+- [Game Manager](https://github.com/abdiu34567/telesun.js/wiki/Game-Manager)
 - [Cache Storage](https://github.com/abdiu34567/telesun.js/wiki/Cache-Storage)
 - [Session Storage](https://github.com/abdiu34567/telesun.js/wiki/Session-Storage)
 - [Create Spreadsheet](https://github.com/abdiu34567/telesun.js/wiki/Create-Spreadsheet)
