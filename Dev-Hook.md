@@ -2,7 +2,7 @@ Dev Hook is an innovative feature designed for development purposes, facilitatin
 
 ### How Dev Hook Works
 
-Dev Hook operates by using webhooks internally, in conjunction with a standard Google Apps Script project. Telesun integrates with middleware servers hosted on platforms such as Vercel, Render, and Google Apps Script to make this possible. Here's a step-by-step breakdown of how it functions:
+Dev Hook operates by using webhooks internally, in conjunction with a standard Google Apps Script project. Telesun integrates with middleware servers hosted on platforms such as `Vercel`, `Render`, and `Google Apps Script` to make this possible. Here's a step-by-step breakdown of how it functions:
 
 1. **Set the webhook** to one of the supported servers.
 2. The **Telegram Bot API server sends a POST request** containing updates to the configured server.
