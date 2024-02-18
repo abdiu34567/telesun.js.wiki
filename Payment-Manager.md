@@ -96,7 +96,3 @@ function handlePreCheckoutQuery(ctx) {
 - `createInvoiceLink(objParam)`: Generates a shareable link to an invoice for payment.
 - `answerShippingQuery(isSuccessful, shippingOptions)`: Responds to shipping queries with available shipping options.
 - `answerPreCheckoutQuery(isSuccessful, errorMessage)`: Confirms or denies the completion of a payment transaction.
-
-#### Summary
-
-The `PaymentManager` class equips Telegram bots with comprehensive capabilities to handle payments seamlessly within the chat interface, offering an intuitive and secure way for users to transact. By following the examples and method descriptions provided, developers can effectively integrate payment functionalities into their bots, enhancing the overall user experience.
