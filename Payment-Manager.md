@@ -11,7 +11,7 @@ This method is used to send a detailed invoice to a user.
 ```javascript
 bot.on("message", (ctx) => {
   ctx.sendInvoice({
-    chat_id: '<chat-id>,
+    chat_id: ctx.chat().id,
     title: 'Product Name',
     description: 'A brief description of the product',
     payload: 'Unique_Payload',
