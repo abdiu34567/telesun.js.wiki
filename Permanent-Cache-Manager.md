@@ -5,7 +5,8 @@ The `Permanent Cache Manager` facilitates seamless interaction with Google Apps 
 Here's how you might initialize your bot and use the `PermanentCacheManager` within an event listener:
 
 ```javascript
-const bot = new Telesun.connectBot("YOUR_BOT_TOKEN");
+const bot = new Telesun.connectBot("YOUR_BOT_TOKEN")
+               .permanentMemory(PropertiesService);
 
 bot.on("message", (ctx) => {
    const welcomeMessage = ctx.getPCacheValue('welcomeMessage') || 'Welcome to our bot!';
