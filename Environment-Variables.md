@@ -1,5 +1,3 @@
-## Environment Variables
-
 You can also `store` constant variables in apps script and use them `any where`
 
 To store constant variables, go to `project setting` in the sidebar and scrol down for script Properites
