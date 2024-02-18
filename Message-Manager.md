@@ -36,12 +36,12 @@ bot.on("message", (ctx) => {
 // Sending a document
 bot.on("message", (ctx) => {
    const documentUrl = 'https://example.com/document.pdf';
-   ctx.sendDocument({document: documentUrl, caption: "Here is a document for you."});
+   ctx.sendDocument({chat_id:"<TARGET_CHAT_ID>", document: documentUrl, caption: "Here is a document for you."});
 });
 
 // Sending a location
 bot.on("message", (ctx) => {
-   ctx.sendLocation({latitude: 48.8584, longitude: 2.2945});
+   ctx.sendLocation({chat_id:"<TARGET_CHAT_ID>", latitude: 48.8584, longitude: 2.2945});
 });
 ```
 
@@ -84,13 +84,13 @@ bot.on("message", (ctx) => {
 
 // Sending a poll
 bot.on("message", (ctx) => {
-   ctx.sendPoll({question: "What's your favorite color?", options: ["Red", "Blue", "Green"]});
+   ctx.sendPoll({
+      chat_id: ctx.message.chat.id, 
+      question: "What's your favorite color?", 
+      options: ["Red", "Blue", "Green"]
+   });
 });
 ```
-
-#### Note on Google Apps Script Runtime
-
-Given that Google Apps Script does not support asynchronous operations in the same way as other JavaScript environments, all interactions with the Telegram Bot API through this class should be conducted in a synchronous manner. This constraint has been taken into account in the design of the `MessageManager` class to ensure compatibility and ease of use within the Google Apps Script runtime.
 
 ### Summary
 
