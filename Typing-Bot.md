@@ -2,7 +2,7 @@
 
 > In this tutorial we are going to develop a sample `typing bot`
 
-![Result](https://github.com/abdiu34567/telesun.js/blob/main/assets/example/typing.png)
+![Result](https://github.com/abdiu34567/telesun.js/blob/v1/assets/example/typing.png)
 
 ## Getting Started
 
