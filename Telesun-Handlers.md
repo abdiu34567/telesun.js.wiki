@@ -77,12 +77,12 @@ Listens for specific update types, allowing the bot to react to a wide range of 
 ```javascript
 bot.on('message', (ctx) => {
   // Code to handle new message
-  console.log(ctx.message.text);
+  console.log(ctx.message().text);
 });
 
 bot.on('callback_query', (ctx) => {
   // Code to handle callback query
-  console.log(ctx.callbackQuery.data);
+  console.log(ctx.callbackQuery().data);
 });
 ```
 
@@ -99,7 +99,7 @@ Registers a middleware to handle text messages.
 **Example:**
 ```javascript
 bot.text((ctx) => {
-  ctx.reply(`You said: ${ctx.message.text}`);
+  ctx.reply(`You said: ${ctx.message().text}`);
 });
 ```
 
@@ -115,7 +115,7 @@ Registers a middleware for a specific command.
 **Example:**
 ```javascript
 bot.command('echo', (ctx) => {
-  const msg = ctx.message.text.split(' ').slice(1).join(' ');
+  const msg = ctx.message().text.split(' ').slice(1).join(' ');
   ctx.reply(msg);
 });
 ```
