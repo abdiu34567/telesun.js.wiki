@@ -2545,7 +2545,7 @@ Options for informing a user of errors with their Telegram Passport data.
 | editedChannelPost | <code>function</code> | Channel post edit notification for known posts. |
 | messageReaction | <code>function</code> | User changed a message reaction; requires bot as admin. |
 | messageReactionCount | <code>function</code> | Grouped anonymous message reaction changes. |
-| inlineQueryUpdate | <code>function</code> | New incoming inline query |
+| inlineQuery | <code>function</code> | New incoming inline query |
 | chosenInlineResult | <code>function</code> | User's choice from an inline query sent to chat. |
 | callbackQuery | <code>function</code> | New incoming callback query |
 | shippingQuery | <code>function</code> | New incoming shipping query. Only for invoices with flexible price |
