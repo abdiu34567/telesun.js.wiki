@@ -16,7 +16,15 @@ bot.<HandlerMethod>(<Parameters>, (ctx, next) => {
 });
 ```
 
-### Common Handlers
+--------------------
+
+
+
+
+
+----------------------------------------------------------------
+
+### Basic Command Handlers
 
 #### `start(middleware)`
 Registers a middleware to handle the `/start` command.
@@ -24,15 +32,25 @@ Registers a middleware to handle the `/start` command.
 **Parameters:**
 - `middleware`: Function - The middleware function to execute when the `/start` command is received.
 
+**Example:**
+```javascript
+bot.start((ctx) => {
+  ctx.reply('Welcome! How can I assist you today?');
+});
+```
+
 #### `help(middleware)`
 Registers a middleware to handle the `/help` command.
 
 **Parameters:**
 - `middleware`: Function - The middleware function to execute when the `/help` command is received.
 
-Certainly! Let's revise and update the section to include the latest list of update types and provide a clearer description of the `on(updateType, middleware)` method.
-
----
+**Example:**
+```javascript
+bot.help((ctx) => {
+  ctx.reply('Send /start to begin or /about to learn more about this bot.');
+});
+```
 
 ### `on(updateType, middleware)`
 
@@ -78,18 +96,36 @@ bot.on('callback_query', (ctx) => {
 
 This method is essential for making the bot interactive and responsive to user actions and Telegram events. By listening to different update types, developers can create rich, engaging bot experiences.
 
+### Text Handler
+
 #### `text(middleware)`
 Registers a middleware to handle text messages.
 
 **Parameters:**
 - `middleware`: Function - The middleware function to execute when a text message is received.
 
+**Example:**
+```javascript
+bot.text((ctx) => {
+  ctx.reply(`You said: ${ctx.message.text}`);
+});
+
+### Command Handler
+
 #### `command(command, middleware)`
 Registers a middleware for a specific command.
 
 **Parameters:**
-- `command`: String - The command to listen for (without the leading `/`).
+- `command`: String|RegExp|Array<String> - The command to listen for (without the leading `/`).
 - `middleware`: Function - The middleware function to execute when the specified command is received.
+
+**Example:**
+```javascript
+bot.command('echo', (ctx) => {
+  const msg = ctx.message.text.split(' ').slice(1).join(' ');
+  ctx.reply(msg);
+});
+```
 
 ### Media Handlers
 
@@ -99,11 +135,25 @@ Handles incoming photo messages.
 **Parameters:**
 - `middleware`: Function - The middleware to process photo messages.
 
+**Example:**
+```javascript
+bot.photo((ctx) => {
+  ctx.reply('Nice photo!');
+});
+```
+
 #### `video(middleware)`
 Handles incoming video messages.
 
 **Parameters:**
 - `middleware`: Function - The middleware to process video messages.
+
+**Example:**
+```javascript
+bot.video((ctx) => {
+  ctx.reply('That’s an interesting video!');
+});
+```
 
 #### `audio(middleware)`
 Handles incoming audio messages.
@@ -111,11 +161,25 @@ Handles incoming audio messages.
 **Parameters:**
 - `middleware`: Function - The middleware to process audio messages.
 
+**Example:**
+```javascript
+bot.audio((ctx) => {
+  ctx.reply('Listening to your audio...');
+});
+```
+
 #### `document(middleware)`
 Handles incoming document messages.
 
 **Parameters:**
 - `middleware`: Function - The middleware to process document messages.
+
+**Example:**
+```javascript
+bot.document((ctx) => {
+  ctx.reply('Document received. Thank you!');
+});
+```
 
 ### Advanced Handlers
 
@@ -123,24 +187,33 @@ Handles incoming document messages.
 Registers a middleware for callback queries with specific data.
 
 **Parameters:**
-- `action`: String - The action data to listen for in callback queries.
+- `action`: String|RegExp|Array<String> - The action data to listen for in callback queries.
 - `middleware`: Function - The middleware function to execute when a matching callback query is received.
+
+**Example:**
+```javascript
+bot.action('like_photo', (ctx) => {
+  ctx.reply('Glad you liked it!');
+});
+```
 
 #### `hears(text, middleware)`
 Listens for messages that match a specified text or regular expression.
 
 **Parameters:**
-- `text`: String|RegExp - The text or regular expression to match against incoming messages.
+- `text`: String|RegExp|Array<String> - The text or regular expression to match against incoming messages.
 - `middleware`: Function - The middleware function to execute when a match is found.
 
-### Example
-
-Here's an example of setting up a simple command handler:
-
+**Example:**
 ```javascript
-bot.command('echo', (ctx) => {
-  const message = ctx.message.text;
-  ctx.reply(`You said: ${message}`);
+bot.hears('hello', (ctx) => {
+  ctx.reply('Hello! How can I help you?');
+});
+
+// Using regular expression
+bot.hears(/weather (\w+)/, (ctx) => {
+  const city = ctx.match[1]; // Capture group from the regex
+  ctx.reply(`Looking up weather for ${city}...`);
 });
 ```
 
