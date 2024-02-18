@@ -9,7 +9,7 @@ Below are detailed examples of how to use the `ForumManager` class methods withi
 ```javascript
 bot.on("message", (ctx) => {
    ctx.createForumTopic({
-       chat_id: "<chat_id>",
+       chat_id: ctx.chat().id,
        name: "News",
        // Additional parameters as needed
    });
@@ -21,7 +21,7 @@ bot.on("message", (ctx) => {
 ```javascript
 bot.on("message", (ctx) => {
    ctx.editForumTopic({
-       chat_id: "<chat_id>",
+       chat_id: ctx.chat().id,
        message_thread_id: 455,
        // Additional parameters for editing
    });
@@ -33,7 +33,7 @@ bot.on("message", (ctx) => {
 ```javascript
 bot.on("message", (ctx) => {
    ctx.closeForumTopic({
-       chat_id: "<chat_id>",
+       chat_id: ctx.chat().id,
        message_thread_id: 455,
    });
 });
@@ -44,7 +44,7 @@ bot.on("message", (ctx) => {
 ```javascript
 bot.on("message", (ctx) => {
    ctx.reopenForumTopic({
-       chat_id: "<chat_id>",
+       chat_id: ctx.chat().id,
        message_thread_id: 455,
    });
 });
@@ -55,7 +55,7 @@ bot.on("message", (ctx) => {
 ```javascript
 bot.on("message", (ctx) => {
    ctx.deleteForumTopic({
-       chat_id: "<chat_id>",
+       chat_id: ctx.chat().id,
        message_thread_id: 455,
    });
 });
@@ -67,14 +67,14 @@ bot.on("message", (ctx) => {
 // Hiding a general forum topic
 bot.on("message", (ctx) => {
    ctx.hideGeneralForumTopic({
-        chat_id: "<chat_id>",
+        chat_id: ctx.chat().id,
    });
 });
 
 // Unhiding a general forum topic
 bot.on("message", (ctx) => {
    ctx.unhideGeneralForumTopic({
-       chat_id: "<chat_id>",
+       chat_id: ctx.chat().id,
    });
 });
 ```
@@ -84,7 +84,7 @@ bot.on("message", (ctx) => {
 ```javascript
 bot.on("message", (ctx) => {
    ctx.unpinAllForumTopicMessages({
-       chat_id: "<chat_id>",
+       chat_id: ctx.chat().id,
    });
 });
 ```
