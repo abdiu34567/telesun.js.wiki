@@ -5,7 +5,8 @@ The `TemporarySessionManager` class is designed for Telegram bots running in the
 First, initialize your bot and connect it to a Google Spreadsheet for session management:
 
 ```javascript
-const bot = new Telesun.connectBot("BOT_TOKEN");
+const bot = new Telesun.connectBot("BOT_TOKEN")
+             .temporaryMemory(CacheService);
 
 bot.on("message", (ctx) => {
    ctx.getTSession();
