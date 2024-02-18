@@ -16,14 +16,6 @@ bot.<HandlerMethod>(<Parameters>, (ctx, next) => {
 });
 ```
 
---------------------
-
-
-
-
-
-----------------------------------------------------------------
-
 ### Basic Command Handlers
 
 #### `start(middleware)`
