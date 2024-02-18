@@ -117,7 +117,3 @@ bot.on("message", (ctx) => {
    ctx.unpinAllChatMessages({chatId: ctx.chat.id});
 });
 ```
-
-### Summary
-
-The `ChatManager` class is designed to handle a wide range of chat management tasks within a Telegram bot. By leveraging its methods, developers can effectively control and customize chat behavior, enforce rules, and enhance the overall user experience. The provided examples demonstrate how to utilize these methods within the Google Apps Script runtime environment, ensuring compatibility and straightforward implementation in Telegram bot projects.
