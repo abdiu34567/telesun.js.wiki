@@ -170,7 +170,7 @@ Now, Let Us `Deploy our code and make our bot live`
 
 function doPost(e) {
   const token = "5862849341:AAHvKMVz2HGq5y9NBD4B4YAsEI0X9qE";
-  const bot = new Telesun.connectBot(token,e);
+  const bot = new Telesun.connectBot(token).handleWebhook(e);
 
   ...//don't remove other codes
 
