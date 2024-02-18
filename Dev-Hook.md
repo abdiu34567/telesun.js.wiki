@@ -31,6 +31,4 @@ Below is a simplified architecture diagram of the Dev Hook process:
 [Telegram Bot API] --(POST request)--> [Middleware Server (e.g., VERCEL)] --(doPost)--> [Google Apps Script]
 ```
 
-![Dev Hook Architecture](https://via.placeholder.com/500x300?text=Dev+Hook+Architecture)
-
 This diagram represents the flow from setting up the webhook, through the Telegram Bot API sending POST requests, to the middleware server executing the `doPost` function in your Google Apps Script project.
