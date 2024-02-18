@@ -42,7 +42,7 @@ bot.on("message", (ctx) => {
 ```javascript
 bot.on("text", (ctx) => {
   // Setting a session value
-  ctx.setTSessionValue("username", ctx.message.from.username, 3600); // Expires in 1 hour
+  ctx.setTSessionValue("username", ctx.from().username, 3600); // Expires in 1 hour
 
   // Getting a session value
   const username = ctx.getTSessionValue("username");
@@ -58,7 +58,7 @@ bot.on("command", (ctx) => {
     ctx.setStage("welcome");
     ctx.reply("Welcome to the bot. What's your name?");
   } else if (ctx.getStage() === "welcome") {
-    const name = ctx.message.text;
+    const name = ctx.message().text;
     ctx.setTSessionValue("name", name);
     ctx.clearStage(); // Move out of the welcome stage
     ctx.reply(`Nice to meet you, ${name}! How can I help you today?`);
@@ -78,7 +78,7 @@ bot.on("command", (ctx) => {
 
 bot.on("text", (ctx) => {
   if (ctx.message.text.startsWith("remove ")) {
-    const key = ctx.message.text.split(" ")[1];
+    const key = ctx.message().text.split(" ")[1];
     ctx.removeTSessionValue(key);
     ctx.reply(`${key} has been removed from your session.`);
   }
