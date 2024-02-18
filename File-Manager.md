@@ -20,7 +20,7 @@ This class offers methods to interact with files and media on the Telegram platf
 
 ```javascript
 bot.on("message", (ctx) => {
-  const userId = ctx.message.from.id;
+  const userId = ctx.from().id;
   const options = {
     user_id: userId,
     offset: 0, // Optional
@@ -41,7 +41,7 @@ bot.on("message", (ctx) => {
 
 ```javascript
 bot.on("document", (ctx) => {
-  const fileId = ctx.message.document.file_id;
+  const fileId = ctx.message().document.file_id;
   const options = {
     file_id: fileId
   };
