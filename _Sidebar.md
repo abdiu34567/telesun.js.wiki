@@ -22,14 +22,17 @@
 - [Email Manager](https://github.com/abdiu34567/telesun.js/wiki/Email-Manager)
 - [Create Spreadsheet](https://github.com/abdiu34567/telesun.js/wiki/Create-Spreadsheet)
 - [Environment Variables](https://github.com/abdiu34567/telesun.js/wiki/Environment-Variables)
-- [Polling and Long Polling](https://github.com/abdiu34567/telesun.js/wiki/Polling-and-Long-Polling)
 - [Next Middleware](https://github.com/abdiu34567/telesun.js/wiki/Next-Middleware)
-- [Dev Hook](https://github.com/abdiu34567/telesun.js/wiki/Dev-Hook)
 - [Stages](https://github.com/abdiu34567/telesun.js/wiki/Stages)
-- [Webhook](https://github.com/abdiu34567/telesun.js/wiki/Webhook)
 - [Best Practice](https://github.com/abdiu34567/telesun.js/wiki/Best-Practice)
 - [Common Challenges and Solutions](https://github.com/abdiu34567/telesun.js/wiki/Common-Challenges-and-Solutions)
 - [Enhancing Autocompletion in Google Apps Script with Telesun](https://github.com/abdiu34567/telesun.js/wiki/Enhancing-Autocompletion-in-Google-Apps-Script-with-Telesun)
+---
+- Getting Updates
+  - [Polling and Long Polling](https://github.com/abdiu34567/telesun.js/wiki/Polling-and-Long-Polling)
+  - [Dev Hook](https://github.com/abdiu34567/telesun.js/wiki/Dev-Hook)
+  - [Webhook](https://github.com/abdiu34567/telesun.js/wiki/Webhook)
+---
 - [Types](https://github.com/abdiu34567/telesun.js/wiki/Types) 
 - [Example Types](https://github.com/abdiu34567/telesun.js/wiki/Available-Types)
   - [Message Entities](https://github.com/abdiu34567/telesun.js/wiki/Message-Entities)
