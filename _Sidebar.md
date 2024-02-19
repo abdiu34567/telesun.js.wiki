@@ -29,7 +29,7 @@
 - [Webhook](https://github.com/abdiu34567/telesun.js/wiki/Webhook)
 - [Best Practice](https://github.com/abdiu34567/telesun.js/wiki/Best-Practice)
 - [Common Challenges and Solutions](https://github.com/abdiu34567/telesun.js/wiki/Common-Challenges-and-Solutions)
-- [Enhancing Autocompletion in Google Apps Script with Telesun]
+- [Enhancing Autocompletion in Google Apps Script with Telesun](https://github.com/abdiu34567/telesun.js/wiki/Enhancing-Autocompletion-in-Google-Apps-Script-with-Telesun)
 - [Types](https://github.com/abdiu34567/telesun.js/wiki/Types) 
 - [Example Types](https://github.com/abdiu34567/telesun.js/wiki/Available-Types)
   - [Message Entities](https://github.com/abdiu34567/telesun.js/wiki/Message-Entities)
