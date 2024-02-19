@@ -1,3 +1,4 @@
+```js
 /**
  * TypeScript Definitions for Telesun Library
  * ==============================================================
@@ -3315,3 +3316,4 @@
  * @property {function(number, number): *} getValue - Gets the value of a specific cell.
  * @property {function(number, number, number=, number=): Object[][]} getValues - Gets values from a specified range.
  */
+```
