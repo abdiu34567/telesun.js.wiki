@@ -16,8 +16,6 @@
 1UEBSz8k-wBSBEBZ2mZUo09k8ethHHuo3eDnf1HGF_16aHMtDFrRqS2Rh
 ```
 
----
-
 > **`[BETA-V2]` Script Id :**
 ```JS
 1urtoYoBRs8dwflCTbRa9RWS-QYL8zTLF9zaQc1ajExG3XxluOzOSn4Lg
