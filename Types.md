@@ -1,3 +1,5 @@
+## Typedefs
+
 <dl>
 <dt><a href="#telesun">telesun</a> : <code>Object</code></dt>
 <dd><p>main telesun class</p>
@@ -423,13 +425,13 @@
 <dd><p>the options used for link preview generation.</p>
 </dd>
 <dt><a href="#Animation">Animation</a> : <code>Object</code></dt>
-<dd><p>an animation file (GIF or H.264/MPEG-4 AVC video without sound).</p>
+<dd><p>an animation file, GIF or H.264/MPEG-4 AVC video without sound.</p>
 </dd>
 <dt><a href="#Audio">Audio</a> : <code>Object</code></dt>
 <dd><p>an audio file to be treated as music by the Telegram clients.</p>
 </dd>
 <dt><a href="#Document">Document</a> : <code>Object</code></dt>
-<dd><p>a general file (as opposed to photos, voice messages and audio files).</p>
+<dd><p>a general file, as opposed to photos, voice messages and audio files.</p>
 </dd>
 <dt><a href="#PhotoSize">PhotoSize</a> : <code>Object</code></dt>
 <dd><p>one size of a photo or a file / sticker thumbnail.</p>
@@ -441,7 +443,7 @@
 <dd><p>a video file.</p>
 </dd>
 <dt><a href="#VideoNote">VideoNote</a> : <code>Object</code></dt>
-<dd><p>a video message (available in Telegram apps as of v.4.0).</p>
+<dd><p>a video message, available in Telegram apps as of v.4.0.</p>
 </dd>
 <dt><a href="#Voice">Voice</a> : <code>Object</code></dt>
 <dd><p>a voice note.</p>
@@ -690,7 +692,7 @@
 <dd><p>a video to be sent.</p>
 </dd>
 <dt><a href="#InputMediaAnimation">InputMediaAnimation</a> : <code>Object</code></dt>
-<dd><p>an animation file (GIF or H.264/MPEG-4 AVC video without sound) to be sent.</p>
+<dd><p>an animation file GIF or H.264/MPEG-4 AVC video without sound to be sent.</p>
 </dd>
 <dt><a href="#InputMediaAudio">InputMediaAudio</a> : <code>object</code></dt>
 <dd><p>an audio file to be treated as music to be sent.</p>
@@ -726,7 +728,7 @@
 <dd><p>a link to an animated GIF file.</p>
 </dd>
 <dt><a href="#InlineQueryResultMpeg4Gif">InlineQueryResultMpeg4Gif</a> : <code>Object</code></dt>
-<dd><p>a link to a video animation (H.264/MPEG-4 AVC video without sound).</p>
+<dd><p>a link to a video animation H.264/MPEG-4 AVC video without sound.</p>
 </dd>
 <dt><a href="#InlineQueryResultVideo">InlineQueryResultVideo</a> : <code>Object</code></dt>
 <dd><p>a link to a page containing an embedded video player or a video file.</p>
@@ -759,7 +761,7 @@
 <dd><p>a link to an animated GIF file stored on the Telegram servers.</p>
 </dd>
 <dt><a href="#InlineQueryResultCachedMpeg4Gif">InlineQueryResultCachedMpeg4Gif</a> : <code>Object</code></dt>
-<dd><p>a link to a video animation (H.264/MPEG-4 AVC video without sound) stored on the Telegram servers.</p>
+<dd><p>a link to a video animation H.264/MPEG-4 AVC video without sound stored on the Telegram servers.</p>
 </dd>
 <dt><a href="#InlineQueryResultCachedSticker">InlineQueryResultCachedSticker</a> : <code>Object</code></dt>
 <dd><p>a link to a sticker stored on the Telegram servers.</p>
@@ -1035,9 +1037,9 @@ Options for forwarding a single message from one chat to another.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | [message_thread_id] | <code>number</code> | Unique identifier for the target message thread, only for messages in threads. |
-| from_chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the chat where the original message was sent or username of the target channel, in the format @channelusername. |
+| from_chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the chat where the original message was sent (or channel username in the format `@channelusername`) |
 | message_id | <code>number</code> | Unique message identifier to forward. |
 | [disable_notification] | <code>boolean</code> | Sends the message silently. Users will receive a notification with no sound. |
 | [protect_content] | <code>boolean</code> | Protects the content of the forwarded message from forwarding and saving. |
@@ -1052,9 +1054,9 @@ Options for forwarding multiple messages from one chat to another.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel (in the format `@channelusername`). |
 | [message_thread_id] | <code>number</code> | Unique identifier for the target message thread, only for messages in threads. |
-| from_chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the chat where the original messages were sent or username of the target channel, in the format @channelusername. |
+| from_chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the chat where the original messages were sent (or channel username in the format `@channelusername`). |
 | message_ids | <code>Array.&lt;number&gt;</code> | Array of unique message identifiers to forward. |
 | [disable_notification] | <code>boolean</code> | Sends the messages silently. Users will receive a notification with no sound. |
 | [protect_content] | <code>boolean</code> | Protects the content of the forwarded messages from forwarding and saving. |
@@ -1069,9 +1071,9 @@ Options for copying a single message from one chat to another, potentially with 
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | [message_thread_id] | <code>number</code> | Unique identifier for the target message thread, only for messages in threads. |
-| from_chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the chat where the original message was sent or username of the target channel, in the format @channelusername. |
+| from_chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the chat where the original message was sent (or channel username in the format `@channelusername`). |
 | message_id | <code>number</code> | Unique message identifier to copy. |
 | [caption] | <code>string</code> | New caption for the message. |
 | [parse_mode] | [<code>Format</code>](#Format) | Formatting options for the caption, Markdown or HTML. |
@@ -1091,9 +1093,9 @@ Options for copying multiple messages from one chat to another without changing 
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | [message_thread_id] | <code>number</code> | Unique identifier for the target message thread, only for messages in threads. |
-| from_chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the chat where the original messages were sent or username of the target channel, in the format @channelusername. |
+| from_chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the chat where the original messages were sent (or channel username in the format `@channelusername`). |
 | message_ids | <code>Array.&lt;number&gt;</code> | Array of unique message identifiers to copy. |
 | [disable_notification] | <code>boolean</code> | Sends the messages silently. Users will receive a notification with no sound. |
 | [protect_content] | <code>boolean</code> | Protects the content of the copied messages from forwarding and saving. |
@@ -1109,7 +1111,7 @@ Options for sending a photo.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | [message_thread_id] | <code>number</code> | Unique identifier for the target message thread, only for messages in threads. |
 | photo | <code>InputFile</code> \| <code>string</code> | Photo to send. |
 | [caption] | <code>string</code> | Photo caption, may also be used when resending photos by file_id. |
@@ -1160,7 +1162,7 @@ Options for sending a document.
 | [message_thread_id] | <code>number</code> | Unique identifier for the target message thread. |
 | document | <code>InputFile</code> \| <code>string</code> | File to send. |
 | [thumbnail] | <code>InputFile</code> \| <code>string</code> | Thumbnail of the file to send. |
-| [caption] | <code>string</code> | Document caption, may also be used when resending documents by file_id), 0-1024 characters after entities parsing. |
+| [caption] | <code>string</code> | Document caption, may also be used when resending documents by file_id, 0-1024 characters after entities parsing. |
 | [parse_mode] | [<code>Format</code>](#Format) | Format of the caption text: Markdown or HTML. |
 | [caption_entities] | [<code>Array.&lt;MessageEntity&gt;</code>](#MessageEntity) | List of special entities that appear in the caption, which can be specified instead of parse_mode. |
 | [disable_content_type_detection] | <code>boolean</code> | Disables automatic server-side content type detection for files uploaded using multipart/form-data. |
@@ -1186,7 +1188,7 @@ Options for sending a video.
 | [width] | <code>number</code> | Video width. |
 | [height] | <code>number</code> | Video height. |
 | [thumbnail] | <code>InputFile</code> \| <code>string</code> | Thumbnail of the file to send. |
-| [caption] | <code>string</code> | Video caption, may also be used when resending videos by file_id), 0-1024 characters after entities parsing. |
+| [caption] | <code>string</code> | Video caption, may also be used when resending videos by file_id, 0-1024 characters after entities parsing. |
 | [parse_mode] | [<code>Format</code>](#Format) | Format of the caption text: Markdown or HTML. |
 | [caption_entities] | [<code>Array.&lt;MessageEntity&gt;</code>](#MessageEntity) | List of special entities that appear in the caption, which can be specified instead of parse_mode. |
 | [has_spoiler] | <code>boolean</code> | Marks the caption as containing a spoiler. |
@@ -1206,7 +1208,7 @@ Options for sending an animation.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | [message_thread_id] | <code>number</code> | Unique identifier for the target message thread, only for messages in threads. |
 | animation | <code>InputFile</code> \| <code>string</code> | Animation to send. |
 | [duration] | <code>number</code> | Duration of sent animation in seconds. |
@@ -1232,7 +1234,7 @@ Options for sending a voice message.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | [message_thread_id] | <code>number</code> | Unique identifier for the target message thread, only for messages in threads. |
 | voice | <code>InputFile</code> \| <code>string</code> | Audio file to send as a voice message. |
 | [caption] | <code>string</code> | Caption for the voice message, 0-1024 characters after entities parsing. |
@@ -1254,7 +1256,7 @@ Options for sending a video note.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | [message_thread_id] | <code>number</code> | Unique identifier for the target message thread, only for messages in threads. |
 | video_note | <code>InputFile</code> \| <code>string</code> | Video note to send. |
 | [duration] | <code>number</code> | Duration of the video note in seconds. |
@@ -1275,7 +1277,7 @@ Options for sending a media group.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | [message_thread_id] | <code>number</code> | Unique identifier for the target message thread, only for messages in threads. |
 | media | [<code>Array.&lt;InputMediaAudio&gt;</code>](#InputMediaAudio) \| [<code>Array.&lt;InputMediaDocument&gt;</code>](#InputMediaDocument) \| [<code>Array.&lt;InputMediaPhoto&gt;</code>](#InputMediaPhoto) \| [<code>Array.&lt;InputMediaVideo&gt;</code>](#InputMediaVideo) | A JSON-serialized array describing photos, videos, documents, or audios to be sent, making up a media group. |
 | [disable_notification] | <code>boolean</code> | Sends the messages silently. Users will receive notifications with no sound. |
@@ -1292,7 +1294,7 @@ Options for sending a location message.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | [message_thread_id] | <code>number</code> | Unique identifier for the target message thread, only for messages in threads. |
 | latitude | <code>number</code> | Latitude of the location. |
 | longitude | <code>number</code> | Longitude of the location. |
@@ -1315,7 +1317,7 @@ Options for sending a venue message.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | [message_thread_id] | <code>number</code> | Unique identifier for the target message thread, only for messages in threads. |
 | latitude | <code>number</code> | Latitude of the venue. |
 | longitude | <code>number</code> | Longitude of the venue. |
@@ -1340,7 +1342,7 @@ Options for sending a contact message.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | [message_thread_id] | <code>number</code> | Unique identifier for the target message thread, only for messages in threads. |
 | phone_number | <code>string</code> | Contact's phone number. |
 | first_name | <code>string</code> | Contact's first name. |
@@ -1361,7 +1363,7 @@ Options for sending a poll.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | [message_thread_id] | <code>number</code> | Unique identifier for the target message thread, only for messages in threads. |
 | question | <code>string</code> | Poll question, 1-300 characters. |
 | options | <code>Array.&lt;string&gt;</code> | List of answer options, 2-10 strings 1-100 characters each. |
@@ -1390,7 +1392,7 @@ Options for sending a dice message.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | [message_thread_id] | <code>number</code> | Unique identifier for the target message thread, only for messages in threads. |
 | [emoji] | <code>string</code> | Emoji on which the dice throw animation is based. |
 | [disable_notification] | <code>boolean</code> | Sends the message silently. Users will receive a notification with no sound. |
@@ -1408,7 +1410,7 @@ Options for sending chat action.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | [message_thread_id] | <code>number</code> | Unique identifier for the target message thread, only for messages in threads. |
 | action | <code>string</code> | Type of action to broadcast. |
 
@@ -1422,7 +1424,7 @@ Options for setting message reaction.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | message_id | <code>number</code> | Identifier of the message to add the reaction to. |
 | [reaction] | [<code>Array.&lt;ReactionType&gt;</code>](#ReactionType) | Types of reactions to set on the message. |
 | [is_big] | <code>boolean</code> | Whether the reaction should be displayed in a larger format. |
@@ -1463,7 +1465,7 @@ Options for banning a chat member.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | user_id | <code>number</code> | Unique identifier of the target user to be banned. |
 | [until_date] | <code>number</code> | Date when the ban will be lifted. Unix time. |
 | [revoke_messages] | <code>boolean</code> | Pass True to delete all messages from the chat for the user that is being removed. |
@@ -1478,7 +1480,7 @@ Options for unbanning a previously banned user in a supergroup or channel.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | user_id | <code>number</code> | Unique identifier of the target user. |
 | [only_if_banned] | <code>boolean</code> | Do the unban action only if the user is currently banned. |
 
@@ -1492,7 +1494,7 @@ Options for restricting a user in a supergroup.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | user_id | <code>number</code> | Unique identifier of the target user to restrict. |
 | permissions | [<code>ChatPermissions</code>](#ChatPermissions) | Permissions to be set for the restricted user. |
 | [use_independent_chat_permissions] | <code>boolean</code> | Use independent permissions for the chat. |
@@ -1508,7 +1510,7 @@ Options for promoting or demoting a user in a supergroup or channel.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | user_id | <code>number</code> | Unique identifier of the target user to promote or demote. |
 | [is_anonymous] | <code>boolean</code> | The user's presence in chat is hidden. |
 | [can_manage_chat] | <code>boolean</code> | The user can access the chat event log, chat statistics, message statistics in channels, see channel members, manage voice chats. |
@@ -1521,7 +1523,7 @@ Options for promoting or demoting a user in a supergroup or channel.
 | [can_post_messages] | <code>boolean</code> | The user can post in the channel. |
 | [can_edit_messages] | <code>boolean</code> | The user can edit messages of others and can pin messages. |
 | [can_pin_messages] | <code>boolean</code> | The user can pin messages. /** Options for setting a custom title for an administrator in a supergroup. |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | user_id | <code>number</code> | Unique identifier of the target user to set a custom title. |
 | custom_title | <code>string</code> | New custom title for the administrator; 0-16 characters, emoji are not allowed. |
 
@@ -1535,7 +1537,7 @@ Options for banning a channel chat in a supergroup or channel.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | sender_chat_id | <code>number</code> | Unique identifier of the target sender chat to ban. |
 
 <a name="UnbanChatSenderChatOptions"></a>
@@ -1548,7 +1550,7 @@ Options for unbanning a previously banned channel chat.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | sender_chat_id | <code>number</code> | Unique identifier of the target sender chat to unban. |
 
 <a name="SetChatPermissionsOptions"></a>
@@ -1561,7 +1563,7 @@ Options for setting default chat permissions for all members.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | permissions | [<code>ChatPermissions</code>](#ChatPermissions) | New default chat permissions to set. |
 | [use_independent_chat_permissions] | <code>boolean</code> | Specifies whether the chat supports independent default chat permissions for channels and supergroups. |
 
@@ -1575,7 +1577,7 @@ Options for generating a new primary invite link for a chat.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 
 <a name="CreateChatInviteLinkOptions"></a>
 
@@ -1587,7 +1589,7 @@ Options for creating an additional invite link for a chat.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | [name] | <code>string</code> | Invite link name. |
 | [expire_date] | <code>number</code> | Date when the link will expire. |
 | [member_limit] | <code>number</code> | Maximum number of users that can be invited. |
@@ -1603,7 +1605,7 @@ Options for editing a non-primary invite link created by the bot.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | invite_link | <code>string</code> | The invite link to edit. |
 | [name] | <code>string</code> | New name for the invite link. |
 | [expire_date] | <code>number</code> | New expiration date for the invite link. |
@@ -1620,7 +1622,7 @@ Options for revoking an invite link created by the bot.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | invite_link | <code>string</code> | The invite link to revoke. |
 
 <a name="ChatJoinRequestOptions"></a>
@@ -1633,7 +1635,7 @@ Options for managing a chat join request.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | user_id | <code>number</code> | Unique identifier of the target user. |
 
 <a name="SetChatPhotoOptions"></a>
@@ -1646,7 +1648,7 @@ Options for setting a new chat photo.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | photo | <code>InputFile</code> | New chat photo. |
 
 <a name="deleteChatPhotoOptions"></a>
@@ -1659,7 +1661,7 @@ Basic options for operations on a chat.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 
 <a name="SetChatTitleOptions"></a>
 
@@ -1671,7 +1673,7 @@ Options for changing the title of a chat.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | title | <code>string</code> | New chat title. |
 
 <a name="SetChatDescriptionOptions"></a>
@@ -1684,7 +1686,7 @@ Options for changing the description of a chat.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | [description] | <code>string</code> | New chat description. |
 
 <a name="PinChatMessageOptions"></a>
@@ -1697,7 +1699,7 @@ Options for pinning a message in a chat.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | message_id | <code>number</code> | Identifier of a message to pin. |
 | [disable_notification] | <code>boolean</code> | If true, the message will be pinned silently. This means users will not receive a notification. |
 
@@ -1711,7 +1713,7 @@ Options for unpinning a chat message.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | [message_id] | <code>number</code> | Identifier of a message to unpin. If not specified, the most recent pinned message, by sending date) will be unpinned. |
 
 <a name="ChatIdOptions"></a>
@@ -1724,7 +1726,7 @@ Options requiring only a chat ID.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 
 <a name="GetChatMemberOptions"></a>
 
@@ -1736,7 +1738,7 @@ Options for getting information about a chat member.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | user_id | <code>number</code> | Unique identifier of the target user. |
 
 <a name="GetChatMemberOptions"></a>
@@ -1749,7 +1751,7 @@ Options for getting information about a member of a chat.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | user_id | <code>number</code> | Unique identifier of the target user. |
 
 <a name="SetChatStickerSetOptions"></a>
@@ -1762,7 +1764,7 @@ Options for setting a new group sticker set for a supergroup.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | sticker_set_name | <code>string</code> | Name of the sticker set to be set as the group sticker set. |
 
 <a name="CreateForumTopicOptions"></a>
@@ -1775,7 +1777,7 @@ Options for creating a topic in a forum supergroup chat.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | name | <code>string</code> | Name of the forum topic. |
 | [icon_color] | <code>number</code> | Color of the forum topic icon. |
 | [icon_custom_emoji_id] | <code>string</code> | Custom emoji identifier to be used as the icon of the forum topic. |
@@ -1790,7 +1792,7 @@ Options for editing the name and icon of a forum topic.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | message_thread_id | <code>number</code> | Unique identifier for the target message thread. |
 | [name] | <code>string</code> | New name for the forum topic. |
 | [icon_custom_emoji_id] | <code>string</code> | Custom emoji identifier to be used as the new icon of the forum topic. |
@@ -1805,7 +1807,7 @@ Options for closing or reopening a topic in a forum supergroup chat.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | message_thread_id | <code>number</code> | Unique identifier for the target message thread. |
 
 <a name="EditGeneralForumTopicOptions"></a>
@@ -1818,7 +1820,7 @@ Options for editing the name of the 'General' topic in a forum supergroup chat.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | The unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | name | <code>string</code> | New name for the 'General' topic. |
 
 <a name="AnswerCallbackQueryOptions"></a>
@@ -1962,7 +1964,7 @@ Options for setting the chat menu button.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| [chat_id] | <code>number</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. Defaults to the bot's chat. |
+| [chat_id] | <code>number</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | [menu_button] | [<code>MenuButton</code>](#MenuButton) | The menu button to be set. If not specified, the button is removed. |
 
 <a name="GetChatMenuButtonOptions"></a>
@@ -1975,7 +1977,7 @@ Options for getting the chat menu button.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| [chat_id] | <code>number</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. Defaults to the bot's chat. |
+| [chat_id] | <code>number</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 
 <a name="SetMyDefaultAdministratorRightsOptions"></a>
 
@@ -2012,7 +2014,7 @@ Options for editing the text of messages.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| [chat_id] | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| [chat_id] | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | [message_id] | <code>number</code> | Identifier of the message to edit. |
 | [inline_message_id] | <code>string</code> | Identifier of the inline message to edit. |
 | text | <code>string</code> | New text of the message. |
@@ -2031,7 +2033,7 @@ Options for editing the caption of a message.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| [chat_id] | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| [chat_id] | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | [message_id] | <code>number</code> | Identifier of the message to edit. |
 | [inline_message_id] | <code>string</code> | Identifier of the inline message. |
 | [caption] | <code>string</code> | New caption of the message. |
@@ -2049,7 +2051,7 @@ Options for editing the media content of messages.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| [chat_id] | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| [chat_id] | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | [message_id] | <code>number</code> | Identifier of the message to edit. |
 | [inline_message_id] | <code>string</code> | Identifier of the inline message. |
 | media | [<code>InputMedia</code>](#InputMedia) | New media content of the message. |
@@ -2065,7 +2067,7 @@ Options for editing the live location of a message.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| [chat_id] | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| [chat_id] | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | [message_id] | <code>number</code> | Identifier of the message to edit. |
 | [inline_message_id] | <code>string</code> | Identifier of the inline message. |
 | latitude | <code>number</code> | Latitude of new location. |
@@ -2085,7 +2087,7 @@ Options for stopping a live location message.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| [chat_id] | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| [chat_id] | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | [message_id] | <code>number</code> | Identifier of the message to stop showing the live location. |
 | [inline_message_id] | <code>string</code> | Identifier of the inline message to stop showing the live location. |
 | [reply_markup] | [<code>InlineKeyboardMarkup</code>](#InlineKeyboardMarkup) | A JSON-serialized object for an inline keyboard. |
@@ -2100,7 +2102,7 @@ Options for stopping a live location message.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| [chat_id] | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| [chat_id] | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | [message_id] | <code>number</code> | Identifier of the message with live location to stop. |
 | [inline_message_id] | <code>string</code> | Identifier of the inline message with live location to stop. |
 | [reply_markup] | [<code>InlineKeyboardMarkup</code>](#InlineKeyboardMarkup) | A JSON-serialized object for a new inline keyboard. |
@@ -2115,7 +2117,7 @@ Options for editing the reply markup of messages.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| [chat_id] | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| [chat_id] | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | [message_id] | <code>number</code> | Identifier of the message to edit. |
 | [inline_message_id] | <code>string</code> | Identifier of the inline message to edit. |
 | [reply_markup] | [<code>InlineKeyboardMarkup</code>](#InlineKeyboardMarkup) | A JSON-serialized object for a new inline keyboard. |
@@ -2130,7 +2132,7 @@ Options for stopping a poll.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | message_id | <code>number</code> | Identifier of the original message with the poll. |
 | [reply_markup] | [<code>InlineKeyboardMarkup</code>](#InlineKeyboardMarkup) | A JSON-serialized object for a new inline keyboard. |
 
@@ -2144,7 +2146,7 @@ Options for deleting a message.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | message_id | <code>number</code> | Identifier of the message to delete. |
 
 <a name="DeleteMessagesOptions"></a>
@@ -2157,7 +2159,7 @@ Options for deleting multiple messages.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | message_ids | <code>Array.&lt;number&gt;</code> | Array of message identifiers to delete. |
 
 <a name="SendStickerOptions"></a>
@@ -2170,7 +2172,7 @@ Options for sending a sticker.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username of the target channel, in the format @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | [message_thread_id] | <code>number</code> | Unique identifier for the target message thread, only for messages in threads. |
 | sticker | <code>InputFile</code> \| <code>string</code> | Sticker to send. Can be a file_id as String to send a sticker that exists on the Telegram servers, or a file from the filesystem. |
 | [emoji] | <code>string</code> | Emoji associated with the sticker. |
@@ -2740,7 +2742,7 @@ Options for sending a message to a chat.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| chat_id | <code>number</code> \| <code>string</code> | The unique identifier for the target chat or username of the target channel. This can be a numeric ID or a string in the format of @channelusername. |
+| chat_id | <code>number</code> \| <code>string</code> | Unique identifier for the target chat or username (in the format `@channelusername`). |
 | [message_thread_id] | <code>number</code> | Unique identifier for the target message thread. |
 | text | <code>string</code> | Text of the message to be sent. |
 | [parse_mode] | [<code>Format</code>](#Format) | Send Markdown or HTML, if you want Telegram apps to show bold, italic, fixed-width text or inline URLs in your bot's message. |
@@ -2976,7 +2978,7 @@ a boost removed from a chat.
 | --- | --- | --- |
 | chat | [<code>Chat</code>](#Chat) | Chat which was boosted |
 | boost_id | <code>string</code> | Unique identifier of the boost |
-| remove_date | <code>number</code> | Point in time (Unix timestamp) when the boost was removed |
+| remove_date | <code>number</code> | Point in time - Unix timestamp, when the boost was removed |
 | source | [<code>ChatBoostSource</code>](#ChatBoostSource) | Source of the removed boost |
 
 <a name="PollAnswer"></a>
@@ -3075,7 +3077,7 @@ contains information about an incoming pre-checkout query.
 | id | <code>string</code> | Unique query identifier. |
 | from | [<code>User</code>](#User) | User who sent the query. |
 | currency | <code>string</code> | Three-letter ISO 4217 currency code. |
-| total_amount | <code>number</code> | Total price in the smallest units of the currency (integer, not float/double). |
+| total_amount | <code>number</code> | Total price in the smallest units of the currency. integer, not float/double. |
 | invoice_payload | <code>string</code> | Bot specified invoice payload. |
 | [shipping_option_id] | <code>string</code> | Identifier of the shipping option chosen by the user. |
 | [order_info] | [<code>OrderInfo</code>](#OrderInfo) | Order information provided by the user. |
@@ -3409,7 +3411,7 @@ the options used for link preview generation.
 <a name="Animation"></a>
 
 ## Animation : <code>Object</code>
-an animation file (GIF or H.264/MPEG-4 AVC video without sound).
+an animation file, GIF or H.264/MPEG-4 AVC video without sound.
 
 **Kind**: global typedef  
 **Properties**
@@ -3449,7 +3451,7 @@ an audio file to be treated as music by the Telegram clients.
 <a name="Document"></a>
 
 ## Document : <code>Object</code>
-a general file (as opposed to photos, voice messages and audio files).
+a general file, as opposed to photos, voice messages and audio files.
 
 **Kind**: global typedef  
 **Properties**
@@ -3528,7 +3530,7 @@ a video file.
 <a name="VideoNote"></a>
 
 ## VideoNote : <code>Object</code>
-a video message (available in Telegram apps as of v.4.0).
+a video message, available in Telegram apps as of v.4.0.
 
 **Kind**: global typedef  
 **Properties**
@@ -3537,7 +3539,7 @@ a video message (available in Telegram apps as of v.4.0).
 | --- | --- | --- |
 | file_id | <code>string</code> | Identifier for this file, which can be used to download or reuse the file. |
 | file_unique_id | <code>string</code> | Unique identifier for this file, which is supposed to be the same over time and for different bots. |
-| length | <code>number</code> | Video width and height (diameter of the video message) as defined by sender. |
+| length | <code>number</code> | Video width and height, diameter of the video message as defined by sender. |
 | duration | <code>number</code> | Duration of the video in seconds as defined by sender. |
 | [thumbnail] | [<code>PhotoSize</code>](#PhotoSize) | Video thumbnail. |
 | [file_size] | <code>number</code> | File size in bytes. |
@@ -3626,7 +3628,7 @@ contains information about a poll.
 | [explanation] | <code>string</code> | Text that is shown when a user chooses an incorrect answer or taps on the lamp icon in a quiz-style poll. |
 | [explanation_entities] | [<code>Array.&lt;MessageEntity&gt;</code>](#MessageEntity) | Special entities like usernames, URLs, bot commands, etc. |
 | [open_period] | <code>number</code> | Amount of time in seconds the poll will be active after creation. |
-| [close_date] | <code>number</code> | Point in time (Unix timestamp) when the poll will be automatically closed. |
+| [close_date] | <code>number</code> | Point in time - Unix timestamp, when the poll will be automatically closed. |
 
 <a name="Venue"></a>
 
@@ -3642,7 +3644,7 @@ a venue.
 | title | <code>string</code> | Name of the venue |
 | address | <code>string</code> | Address of the venue |
 | [foursquare_id] | <code>string</code> | Foursquare identifier of the venue |
-| [foursquare_type] | <code>string</code> | Foursquare type of the venue. ex. `arts_entertainment/default`, `arts_entertainment/aquarium or `food/icecream`.) |
+| [foursquare_type] | <code>string</code> | Foursquare type of the venue. ex. `arts_entertainment/default`, `arts_entertainment/aquarium or `food/icecream`. |
 | [google_place_id] | <code>string</code> | Google Places identifier of the venue. |
 | [google_place_type] | <code>string</code> | Google Places type of the venue. |
 
@@ -3689,7 +3691,7 @@ contains basic information about an invoice.
 | description | <code>string</code> | Product description |
 | start_parameter | <code>string</code> | Unique bot deep-linking parameter that can be used to generate this invoice |
 | currency | <code>string</code> | Three-letter ISO 4217 currency code |
-| total_amount | <code>number</code> | Total price in the smallest units of the currency (integer, not float/double). |
+| total_amount | <code>number</code> | Total price in the smallest units of the currency, integer, not float/double. |
 
 <a name="SuccessfulPayment"></a>
 
@@ -3702,7 +3704,7 @@ contains basic information about a successful payment.
 | Name | Type | Description |
 | --- | --- | --- |
 | currency | <code>string</code> | Three-letter ISO 4217 currency code. |
-| total_amount | <code>number</code> | Total price in the smallest units of the currency (integer, not float/double). |
+| total_amount | <code>number</code> | Total price in the smallest units of the currency, integer, not float/double. |
 | invoice_payload | <code>string</code> | Bot specified invoice payload. |
 | shipping_option_id | <code>string</code> | Identifier of the shipping option chosen by the user. |
 | order_info | [<code>OrderInfo</code>](#OrderInfo) | Order information provided by the user. |
@@ -3814,7 +3816,7 @@ a message about a scheduled giveaway.
 | Name | Type | Description |
 | --- | --- | --- |
 | chats | [<code>Array.&lt;Chat&gt;</code>](#Chat) | The list of chats which the user must join to participate in the giveaway |
-| winners_selection_date | <code>number</code> | Point in time (Unix timestamp) when winners of the giveaway will be selected |
+| winners_selection_date | <code>number</code> | Point in time - Unix timestamp, when winners of the giveaway will be selected |
 | winner_count | <code>number</code> | The number of users which are supposed to be selected as winners of the giveaway |
 | [only_new_members] | <code>boolean</code> | True, if only users who join the chats after the giveaway started should be eligible to win |
 | [has_public_winners] | <code>boolean</code> | True, if the list of giveaway winners will be visible to everyone |
@@ -3834,7 +3836,7 @@ a message about the completion of a giveaway with public winners.
 | --- | --- | --- |
 | chat | [<code>Chat</code>](#Chat) | The chat that created the giveaway |
 | giveaway_message_id | <code>number</code> | Identifier of the message with the giveaway in the chat |
-| winners_selection_date | <code>number</code> | Point in time (Unix timestamp) when winners of the giveaway were selected |
+| winners_selection_date | <code>number</code> | Point in time - Unix timestamp when winners of the giveaway were selected |
 | winner_count | <code>number</code> | Total number of winners in the giveaway |
 | winners | [<code>Array.&lt;User&gt;</code>](#User) | List of up to 100 winners of the giveaway |
 | [additional_chat_count] | <code>number</code> | The number of other chats the user had to join in order to be eligible for the giveaway |
@@ -3868,7 +3870,7 @@ a service message about a video chat scheduled in the chat.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| start_date | <code>number</code> | Point in time (Unix timestamp) when the video chat is supposed to be started by a chat administrator |
+| start_date | <code>number</code> | Point in time - Unix timestamp, when the video chat is supposed to be started by a chat administrator |
 
 <a name="VideoChatEnded"></a>
 
@@ -4012,7 +4014,7 @@ a user's profile pictures.
 | Name | Type | Description |
 | --- | --- | --- |
 | total_count | <code>number</code> | Total number of profile pictures the target user has. |
-| photos | <code>Array.&lt;Array.&lt;PhotoSize&gt;&gt;</code> | Requested profile pictures (in up to 4 sizes each). |
+| photos | <code>Array.&lt;Array.&lt;PhotoSize&gt;&gt;</code> | Requested profile pictures, in up to 4 sizes each. |
 
 <a name="File"></a>
 
@@ -4142,10 +4144,10 @@ a chat photo.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| small_file_id | <code>string</code> | File identifier of small (160x160) chat photo. |
-| small_file_unique_id | <code>string</code> | Unique file identifier of small (160x160) chat photo, which is supposed to be the same over time and for different bots. |
-| big_file_id | <code>string</code> | File identifier of big (640x640) chat photo. |
-| big_file_unique_id | <code>string</code> | Unique file identifier of big (640x640) chat photo, which is supposed to be the same over time and for different bots. |
+| small_file_id | <code>string</code> | File identifier of small - 160x160 chat photo. |
+| small_file_unique_id | <code>string</code> | Unique file identifier of small - 160x160 chat photo, which is supposed to be the same over time and for different bots. |
+| big_file_id | <code>string</code> | File identifier of big - 640x640 chat photo. |
+| big_file_unique_id | <code>string</code> | Unique file identifier of big - 640x640 chat photo, which is supposed to be the same over time and for different bots. |
 
 <a name="ChatInviteLink"></a>
 
@@ -4163,7 +4165,7 @@ an invite link for a chat.
 | is_primary | <code>boolean</code> | True, if the link is primary. |
 | is_revoked | <code>boolean</code> | True, if the link is revoked. |
 | name | <code>string</code> | Invite link name. |
-| expire_date | <code>number</code> | Point in time (Unix timestamp) when the link will expire or has been expired. |
+| expire_date | <code>number</code> | Point in time - Unix timestamp when the link will expire or has been expired. |
 | member_limit | <code>number</code> | The maximum number of users that can be members of the chat simultaneously after joining the chat via this invite link |
 | pending_join_request_count | <code>number</code> | Number of pending join requests created using this link |
 
@@ -4656,8 +4658,8 @@ contains information about a chat boost.
 | Name | Type | Description |
 | --- | --- | --- |
 | boost_id | <code>string</code> | Unique identifier of the boost. |
-| add_date | <code>number</code> | Point in time (Unix timestamp) when the chat was boosted. |
-| expiration_date | <code>number</code> | Point in time (Unix timestamp) when the boost will automatically expire. |
+| add_date | <code>number</code> | Point in time - Unix timestamp when the chat was boosted. |
+| expiration_date | <code>number</code> | Point in time - Unix timestamp when the boost will automatically expire. |
 | source | [<code>ChatBoostSource</code>](#ChatBoostSource) | Source of the added boost. |
 
 <a name="UserChatBoosts"></a>
@@ -4733,7 +4735,7 @@ a video to be sent.
 <a name="InputMediaAnimation"></a>
 
 ## InputMediaAnimation : <code>Object</code>
-an animation file (GIF or H.264/MPEG-4 AVC video without sound) to be sent.
+an animation file GIF or H.264/MPEG-4 AVC video without sound to be sent.
 
 **Kind**: global typedef  
 **Properties**
@@ -4945,7 +4947,7 @@ a link to an animated GIF file.
 | [gif_width] | <code>number</code> | Width of the GIF. |
 | [gif_height] | <code>number</code> | Height of the GIF. |
 | [gif_duration] | <code>number</code> | Duration of the GIF in seconds. |
-| thumbnail_url | <code>string</code> | URL of the static (JPEG or GIF) or animated (MPEG4) thumbnail for the result. |
+| thumbnail_url | <code>string</code> | URL of the static JPEG or GIF or animated MPEG4 thumbnail for the result. |
 | [thumbnail_mime_type] | <code>string</code> | MIME type of the thumbnail, must be one of `image/jpeg`, `image/gif`, or `video/mp4`. |
 | [title] | <code>string</code> | Title for the result. |
 | [caption] | <code>string</code> | Caption of the GIF file to be sent, 0-1024 characters after entities parsing. |
@@ -4957,7 +4959,7 @@ a link to an animated GIF file.
 <a name="InlineQueryResultMpeg4Gif"></a>
 
 ## InlineQueryResultMpeg4Gif : <code>Object</code>
-a link to a video animation (H.264/MPEG-4 AVC video without sound).
+a link to a video animation H.264/MPEG-4 AVC video without sound.
 
 **Kind**: global typedef  
 **Properties**
@@ -4970,7 +4972,7 @@ a link to a video animation (H.264/MPEG-4 AVC video without sound).
 | [mpeg4_width] | <code>number</code> | Video width |
 | [mpeg4_height] | <code>number</code> | Video height |
 | [mpeg4_duration] | <code>number</code> | Video duration in seconds |
-| thumbnail_url | <code>string</code> | URL of the static (JPEG or GIF) or animated (MPEG4) thumbnail for the result |
+| thumbnail_url | <code>string</code> | URL of the static JPEG or GIF or animated MPEG4 thumbnail for the result |
 | [thumbnail_mime_type] | <code>string</code> | MIME type of the thumbnail, must be one of `image/jpeg`, `image/gif`, or `video/mp4`. Defaults to `image/jpeg` |
 | [title] | <code>string</code> | Title for the result. |
 | [caption] | <code>string</code> | Caption of the MPEG-4 file to be sent, 0-1024 characters after entities parsing. |
@@ -4993,7 +4995,7 @@ a link to a page containing an embedded video player or a video file.
 | id | <code>string</code> | Unique identifier for this result, 1-64 bytes. |
 | video_url | <code>string</code> | A valid URL for the embedded video player or video file. |
 | mime_type | <code>string</code> | MIME type of the content of the video URL, `text/html` or `video/mp4`. |
-| thumbnail_url | <code>string</code> | URL of the thumbnail (JPEG only) for the video. |
+| thumbnail_url | <code>string</code> | URL of the thumbnail JPEG only for the video. |
 | title | <code>string</code> | Title for the result. |
 | [caption] | <code>string</code> | Caption of the video to be sent, 0-1024 characters after entities parsing. |
 | [parse_mode] | <code>string</code> | Mode for parsing entities in the video caption. See formatting options for more details. |
@@ -5069,7 +5071,7 @@ a link to a file.
 | [description] | <code>string</code> | Short description of the result. |
 | [reply_markup] | [<code>InlineKeyboardMarkup</code>](#InlineKeyboardMarkup) | Inline keyboard attached to the message. |
 | [input_message_content] | [<code>InputMessageContent</code>](#InputMessageContent) | Content of the message to be sent instead of the file. |
-| [thumbnail_url] | <code>string</code> | URL of the thumbnail (JPEG only) for the file. |
+| [thumbnail_url] | <code>string</code> | URL of the thumbnail JPEG only for the file. |
 | [thumbnail_width] | <code>number</code> | Thumbnail width. |
 | [thumbnail_height] | <code>number</code> | Thumbnail height. |
 
@@ -5205,7 +5207,7 @@ a link to an animated GIF file stored on the Telegram servers.
 <a name="InlineQueryResultCachedMpeg4Gif"></a>
 
 ## InlineQueryResultCachedMpeg4Gif : <code>Object</code>
-a link to a video animation (H.264/MPEG-4 AVC video without sound) stored on the Telegram servers.
+a link to a video animation H.264/MPEG-4 AVC video without sound stored on the Telegram servers.
 
 **Kind**: global typedef  
 **Properties**
@@ -5370,7 +5372,7 @@ the content of a venue message to be sent as the result of an inline query.
 | title | <code>string</code> | Name of the venue. |
 | address | <code>string</code> | Address of the venue. |
 | [foursquare_id] | <code>string</code> | Foursquare identifier of the venue. |
-| [foursquare_type] | <code>string</code> | Foursquare type of the venue, if known. (For example, `arts_entertainment/default`, `arts_entertainment/aquarium` or `food/icecream`.) |
+| [foursquare_type] | <code>string</code> | Foursquare type of the venue, if known. For example, `arts_entertainment/default`, `arts_entertainment/aquarium` or `food/icecream`. |
 | [google_place_id] | <code>string</code> | Google Places identifier of the venue. |
 | [google_place_type] | <code>string</code> | Google Places type of the venue. |
 
