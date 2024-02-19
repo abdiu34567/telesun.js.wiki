@@ -6,7 +6,7 @@
 
 ---
 
-> **`[STABLE] - V1` Script Id :**
+> **`[STABLE-V1]` Script Id :**
 
 ```js
 1Kfhs6aTHAdKs-Hmv14JV76mVfaYkjt66MLTmc3jAKmWhcweGnOH3b9Ir
@@ -16,7 +16,15 @@
 1UEBSz8k-wBSBEBZ2mZUo09k8ethHHuo3eDnf1HGF_16aHMtDFrRqS2Rh
 ```
 
-> - `copy` one of the script Id and paste on `Script Id` text input
+---
+
+> **`[BETA-V2]` Script Id :**
+```JS
+1urtoYoBRs8dwflCTbRa9RWS-QYL8zTLF9zaQc1ajExG3XxluOzOSn4Lg
+```
+---
+
+> `copy` one of the script Id and paste on `Script Id` text input
 
 ---
 
