@@ -1,5 +1,3 @@
-## Typedefs
-
 <dl>
 <dt><a href="#telesun">telesun</a> : <code>Object</code></dt>
 <dd><p>main telesun class</p>
