@@ -30,8 +30,7 @@ function send(ctx) {
     // With this, you gain full autocompletion support for the ctx object
 }
 
-------------------
-
+or:
 
 function send(/** @type {ctx} */ctx) {
     // With this, you gain full autocompletion support for the ctx object
