@@ -17,7 +17,7 @@ Imagine you want to register users by collecting their `username` and `password`
 Start by prompting the user to enter their username. At this point, set the stage to `username` to indicate that you're waiting for this piece of information.
 
 ```javascript
-const bot = new Bot.Telesun("your-bot-token");
+const bot = new Telesun.connectBot("your-bot-token").temporaryMemory(CacheService);
 
 bot.text((ctx) => {
     ctx.reply('Please type your username:');
