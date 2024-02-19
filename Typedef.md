@@ -1099,7 +1099,7 @@
 
 /**
  * @typedef {Object} ctx
- * @property {function(): Update} update - incoming update.
+ * @property {Update} update - incoming update.
  * @property {function(): Message} message - New incoming message of any kind - text, photo, sticker, etc.
  * @property {function(): Message} editedMessage - Message edit notification for known messages.
  * @property {function(): Message} channelPost - New incoming channel post of any kind - text, photo, sticker, etc.
@@ -3316,4 +3316,5 @@
  * @property {function(number, number): *} getValue - Gets the value of a specific cell.
  * @property {function(number, number, number=, number=): Object[][]} getValues - Gets values from a specified range.
  */
+
 ```
