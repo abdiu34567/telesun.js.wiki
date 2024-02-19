@@ -14,19 +14,22 @@
 - [Payment Manager](https://github.com/abdiu34567/telesun.js/wiki/Payment-Manager)
 - [Chat Manager](https://github.com/abdiu34567/telesun.js/wiki/Chat-Manager)
 - [Message Manager](https://github.com/abdiu34567/telesun.js/wiki/Message-Manager)
-- [Sheet Manager](https://github.com/abdiu34567/telesun.js/wiki/Sheet-Manager)
 - [Temporary Session Manager](https://github.com/abdiu34567/telesun.js/wiki/Temporary-Session-Manager)
 - [Permanent Session Manager](https://github.com/abdiu34567/telesun.js/wiki/Permanent-Session-Manager)
 - [Permanent Cache Manager](https://github.com/abdiu34567/telesun.js/wiki/Permanent-Cache-Manager)
 - [Temporary Cache Manager](https://github.com/abdiu34567/telesun.js/wiki/Temporary-Cache-Manager)
 - [Email Manager](https://github.com/abdiu34567/telesun.js/wiki/Email-Manager)
-- [Create Spreadsheet](https://github.com/abdiu34567/telesun.js/wiki/Create-Spreadsheet)
-- [Environment Variables](https://github.com/abdiu34567/telesun.js/wiki/Environment-Variables)
 - [Next Middleware](https://github.com/abdiu34567/telesun.js/wiki/Next-Middleware)
 - [Stages](https://github.com/abdiu34567/telesun.js/wiki/Stages)
-- [Best Practice](https://github.com/abdiu34567/telesun.js/wiki/Best-Practice)
-- [Common Challenges and Solutions](https://github.com/abdiu34567/telesun.js/wiki/Common-Challenges-and-Solutions)
-- [Enhancing Autocompletion in Google Apps Script with Telesun](https://github.com/abdiu34567/telesun.js/wiki/Enhancing-Autocompletion-in-Google-Apps-Script-with-Telesun)
+---
+- Google Spreadsheet:
+  - [Create Spreadsheet](https://github.com/abdiu34567/telesun.js/wiki/Create-Spreadsheet)
+  - [Sheet Manager](https://github.com/abdiu34567/telesun.js/wiki/Sheet-Manager)
+---
+- Best Practice:
+  - [Common Challenges and Solutions](https://github.com/abdiu34567/telesun.js/wiki/Common-Challenges-and-Solutions)
+  - [Enhancing Autocompletion in Google Apps Script with Telesun](https://github.com/abdiu34567/telesun.js/wiki/Enhancing-Autocompletion-in-Google-Apps-Script-with-Telesun)
+  - [Environment Variables](https://github.com/abdiu34567/telesun.js/wiki/Environment-Variables)
 ---
 - Getting Updates:
   - [Polling and Long Polling](https://github.com/abdiu34567/telesun.js/wiki/Polling-and-Long-Polling)
