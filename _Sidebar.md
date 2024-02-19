@@ -28,12 +28,15 @@
 - [Common Challenges and Solutions](https://github.com/abdiu34567/telesun.js/wiki/Common-Challenges-and-Solutions)
 - [Enhancing Autocompletion in Google Apps Script with Telesun](https://github.com/abdiu34567/telesun.js/wiki/Enhancing-Autocompletion-in-Google-Apps-Script-with-Telesun)
 ---
-- Getting Updates
+- Getting Updates:
   - [Polling and Long Polling](https://github.com/abdiu34567/telesun.js/wiki/Polling-and-Long-Polling)
   - [Dev Hook](https://github.com/abdiu34567/telesun.js/wiki/Dev-Hook)
   - [Webhook](https://github.com/abdiu34567/telesun.js/wiki/Webhook)
 ---
-- [Types](https://github.com/abdiu34567/telesun.js/wiki/Types) 
+- Docs:
+  - [Types](https://github.com/abdiu34567/telesun.js/wiki/Types) 
+  - [Typedef](https://github.com/abdiu34567/telesun.js/wiki/Typedef)
+---
 - [Example Types](https://github.com/abdiu34567/telesun.js/wiki/Available-Types)
   - [Message Entities](https://github.com/abdiu34567/telesun.js/wiki/Message-Entities)
   - [Medias](https://github.com/abdiu34567/telesun.js/wiki/Medias)
