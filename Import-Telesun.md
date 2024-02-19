@@ -6,7 +6,7 @@
 
 ---
 
-> **Script Id :**
+> **`[STABLE] - V1` Script Id :**
 
 ```js
 1Kfhs6aTHAdKs-Hmv14JV76mVfaYkjt66MLTmc3jAKmWhcweGnOH3b9Ir
