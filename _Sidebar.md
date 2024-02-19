@@ -37,7 +37,7 @@
   - [Types](https://github.com/abdiu34567/telesun.js/wiki/Types) 
   - [Typedef](https://github.com/abdiu34567/telesun.js/wiki/Typedef)
 ---
-- [Example Types](https://github.com/abdiu34567/telesun.js/wiki/Available-Types)
+- Example Types:
   - [Message Entities](https://github.com/abdiu34567/telesun.js/wiki/Message-Entities)
   - [Medias](https://github.com/abdiu34567/telesun.js/wiki/Medias)
   - [Menu Button](https://github.com/abdiu34567/telesun.js/wiki/Menu-Button)
@@ -45,7 +45,8 @@
   - [Keyboard Markup](https://github.com/abdiu34567/telesun.js/wiki/Keyboard-Markup)
   - [ChatAdministratorRights](https://github.com/abdiu34567/telesun.js/wiki/ChatAdministratorRights)
   - [Scope](https://github.com/abdiu34567/telesun.js/wiki/Scope)
-- [Example Bots](https://github.com/abdiu34567/telesun.js/wiki/Example-Bots)
+---
+- Example Bots:
   - [Channel Scraper](https://github.com/abdiu34567/telesun.js/wiki/Channel-Scraper)
   - [Json Dumper Bot](https://github.com/abdiu34567/telesun.js/wiki/Json-Dumper-Bot) 
   - [Daily Quote Bot](https://github.com/abdiu34567/telesun.js/wiki/Daily-Quote-Bot)
