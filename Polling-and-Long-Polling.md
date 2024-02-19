@@ -14,7 +14,7 @@ In this context, `limit` refers to the maximum number of updates to be fetched i
 
 ### Long Polling
 
-Unlike simple polling, long polling is designed to keep the execution running for an extended period. In the context of Google Apps Script, this means that your script will continue to request updates from the Telegram server for up to 6 minutes, which is the maximum execution time allowed for scripts running on customer accounts. This is beneficial as it ensures your bot remains responsive to new updates without needing to restart the execution manually, even if errors or crashes occur.
+Unlike simple polling, long polling is designed to keep the execution running for an extended period. In the context of Google Apps Script, this means that your script will continue to request updates from the Telegram server for up to 6 minutes, which is the maximum execution time allowed for scripts running on customer accounts. This is beneficial as it ensures your bot remains responsive to new updates without needing to restart the execution manually.
 
 **Usage Example:**
 
