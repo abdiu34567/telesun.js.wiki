@@ -25,8 +25,15 @@ telesun.use(ctx => {
 For scenarios where you're passing a callback function to Telesun handlers and wish to benefit from autocompletion within that function, simply use the `/** @type telesun */` annotation. However, to ensure autocompletion support for the `ctx` methods when defining separate functions, you should annotate the function parameter with `/** @param {Type} ctx */`, where `Type` is the specific type you're working with, typically related to the context or any other relevant object from the Telesun library.
 
 ```javascript
-/** @param {Type} ctx */
+/** @param {ctx} ctx */
 function send(ctx) {
+    // With this, you gain full autocompletion support for the ctx object
+}
+
+------------------
+
+
+function send(/** @type {ctx} */ctx) {
     // With this, you gain full autocompletion support for the ctx object
 }
 ```
