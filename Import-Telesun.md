@@ -13,7 +13,7 @@
 ```
 
 ```js
-1UEBSz8k-wBSBEBZ2mZUo09k8ethHHuo3eDnf1HGF_16aHMtDFrRqS2Rh
+1_Xc5k4pc1VE5tA8Yeecc-kEVi3VuzHDqxSJM0yP3LVbyZ7NKO5OeTKV_
 ```
 
 > **`[BETA-V2]` Script Id :**
