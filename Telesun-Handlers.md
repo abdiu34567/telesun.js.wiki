@@ -84,6 +84,12 @@ bot.on('callback_query', (ctx) => {
   // Code to handle callback query
   console.log(ctx.callbackQuery().data);
 });
+
+or:
+
+bot.on(['callback_query', 'message'], (ctx) => {
+  console.log(ctx.update);
+});
 ```
 
 This method is essential for making the bot interactive and responsive to user actions and Telegram events. By listening to different update types, developers can create rich, engaging bot experiences.
