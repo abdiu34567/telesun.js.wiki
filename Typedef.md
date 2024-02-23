@@ -1241,12 +1241,12 @@
  * @property {function(SetGameScoreOptions): (Message | boolean)} setGameScore - set the score of the specified user in a game message.
  * @property {function(GetGameHighScoresOptions): GameHighScore[]} getGameHighScores - get data for high score tables.
  * @property {function(SetPassportDataErrorsOptions): boolean} setPassportDataErrors - Informs user of errors in Telegram Passport elements.
- * @property {function(ReplyOptions): Message} reply
- * @property {function(ReplyWithFormattedTextOptions): Message} replyWithHtml
- * @property {function(ReplyWithFormattedTextOptions): Message} replyWithMarkdown
- * @property {function(ReplyWithPhotoOptions): Message} replyWithPhoto - reply photo to the current chat.
- * @property {function(ReplyWithChatActionOptions): boolean} replyWithChatAction - reply chat action to the current chat.
- * @property {function(ReplyWithEditedMessageOptions): Message} replyWithEditedMessage - reply edited message to the current chat.
+ * @property {function(string, ReplyOptions): Message} reply
+ * @property {function(string, ReplyWithFormattedTextOptions): Message} replyWithHtml
+ * @property {function(string, ReplyWithFormattedTextOptions): Message} replyWithMarkdown
+ * @property {function(photoUrl|photoFileId, ReplyWithPhotoOptions): Message} replyWithPhoto - reply photo to the current chat.
+ * @property {function(Action, ReplyWithChatActionOptions): boolean} replyWithChatAction - reply chat action to the current chat.
+ * @property {function(string, ReplyWithEditedMessageOptions): Message} replyWithEditedMessage - reply edited message to the current chat.
  *
  *
  * @property {function(): Object} getTSession - Gets the temporary session object.
