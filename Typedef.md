@@ -1333,6 +1333,10 @@
  */
 
 /**
+ * @typedef {"typing"|"upload_photo"|"record_video"|"upload_video"|"record_voice"|"upload_document"|"choose_sticker"|"find_location"|"record_video_note"} Action
+ */
+
+/**
  * Options for editing and replying with a message.
  * @typedef {Object} ReplyWithEditedMessageOptions
  * @property {string} text Text of the message to be edited and sent.
