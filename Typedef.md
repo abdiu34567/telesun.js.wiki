@@ -428,6 +428,7 @@
  * Options for sending chat action.
  * @typedef {Object} SendChatActionOptions
  * @property {(number|string)} chat_id Unique identifier for the target chat or username (in the format `@channelusername`).
+ * @property {Action} action Type of action to broadcast.
  * @property {number} [message_thread_id] Unique identifier for the target message thread, only for messages in threads.
  * @property {string} action Type of action to broadcast.
  */
@@ -1316,7 +1317,6 @@
 /**
  * Options for replying with a message formatted in HTML or Markdown.
  * @typedef {Object} ReplyWithFormattedTextOptions
- * @property {string} text Text of the message to be sent, formatted in HTML or Markdown.
  * @property {boolean} [disable_notification] Sends the message silently. Users will receive a notification with no sound.
  * @property {boolean} [protect_content] Protects the content of the sent message from forwarding and saving.
  * @property {ReplyParameters} [reply_parameters] Additional parameters for replying to messages.
@@ -1326,7 +1326,6 @@
 /**
  * Options for replying with chat action.
  * @typedef {Object} ReplyWithChatActionOptions
- * @property {string} action Type of action to broadcast. Choose one, depending on what the user is about to receive.
  * @property {boolean} [disable_notification] Sends the chat action silently. Users will see the action with no sound.
  * @property {boolean} [protect_content] Protects the content of the sent action from forwarding and saving.
  * @property {ReplyParameters} [reply_parameters] Additional parameters for replying to messages.
@@ -1339,7 +1338,6 @@
 /**
  * Options for editing and replying with a message.
  * @typedef {Object} ReplyWithEditedMessageOptions
- * @property {string} text Text of the message to be edited and sent.
  * @property {Format} [parse_mode] Format of the text: Markdown or HTML.
  * @property {MessageEntity[]} [entities] List of special entities that appear in message text, which can be specified instead of parse_mode.
  * @property {LinkPreviewOptions} [link_preview_options] Options for how links in the message should be previewed.
@@ -1349,7 +1347,6 @@
 /**
  * Options for replying with a photo.
  * @typedef {Object} ReplyWithPhotoOptions
- * @property {(InputFile|string)} photo Unique file identifier of the photo to send or the photo itself.
  * @property {string} [caption] Caption for the photo, 0-1024 characters after entities parsing.
  * @property {Format} [parse_mode] Format of the caption text: Markdown or HTML.
  * @property {MessageEntity[]} [caption_entities] List of special entities that appear in the caption, which can be specified instead of parse_mode.
