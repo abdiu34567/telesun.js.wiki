@@ -10,13 +10,13 @@ First, access the template by visiting the provided link. This will take you to 
 
 Once the template page is open, click on the `Overview` tab from the sidebar to view the details of the template.
 
-![Overview Step](step1.png)
+![Overview Step](https://github.com/abdiu34567/telesun.js/blob/V2-beta/asset/step1.png)
 
 ## Step 3: Copy the Template
 
 With the overview open, you'll see a `copy` icon near the top of the page. Click on this icon to create a copy of the template.
 
-![Copy Template](step2.png)
+![Copy Template](https://github.com/abdiu34567/telesun.js/blob/V2-beta/asset/step2.png)
 
 After clicking the copy icon, a new tab will open with your copied version of the template. This is where you will start customizing the template for your own use.
 
