@@ -25,5 +25,5 @@ After clicking the copy icon, a new tab will open with your copied version of th
 Now that you have a copy of the template, you can begin setting up your Telegram bot:
 
 1. **Configure the Bot Token**: Replace the placeholder in the `SettingWebHook` function with your `actual Telegram bot token`.
-2. **Deploy as Web App**: [Deploy]()
+2. **Deploy as Web App**: [Deploy](https://github.com/abdiu34567/telesun.js/wiki/Manage-Deployments)
 3. **Set the Webhook**: Run the `SettingWebHook` function manually from the Apps Script editor to `set` the `webhook URL` to your web app's URL.
