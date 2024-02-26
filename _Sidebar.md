@@ -60,6 +60,7 @@
 ---
 - Example Bots:
   - [Book Downloader Bot](https://github.com/abdiu34567/telesun.js/wiki/Book-Downloader-Bot)
+  - [Random Quote Generator bot](https://github.com/abdiu34567/telesun.js/wiki/Random-Quote-Generator-bot)
   - [Emoji Generator](https://github.com/abdiu34567/telesun.js/wiki/Emoji-Generator)
   - [EmojiCrypt Bot](https://github.com/abdiu34567/telesun.js/wiki/EmojiCrypt-Bot)
   - [Json Dumper Bot](https://github.com/abdiu34567/telesun.js/wiki/Json-Dumper-Bot) 
