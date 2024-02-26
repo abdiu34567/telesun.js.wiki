@@ -1,5 +1,3 @@
-## Json Dumper bot
-
 > In this tutorial we are going to develop a sample `json dumper bot`
 
 ## Getting Started
