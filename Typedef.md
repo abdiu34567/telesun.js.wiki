@@ -1121,7 +1121,7 @@
  * @property {function(): ChatBoostRemoved} removedChatBoost - Chat boost removed; requires bot admin.
  * @property {function(): string} updateType - get update type.
  * @property {function(): Chat} chat - chat.
- * @property {function(): From} from - user or bot.
+ * @property {function(): User} from - user or bot.
  * @property {function(): string} chatId - Unique identifier of chat.
  * @property {function(): string} userId - Unique identifier of user.
  * @property {function(): number} messageId - Unique identifier of message.
