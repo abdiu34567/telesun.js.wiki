@@ -61,6 +61,7 @@
 - Example Bots:
   - [Book Downloader Bot](https://github.com/abdiu34567/telesun.js/wiki/Book-Downloader-Bot)
   - [Emoji Generator](https://github.com/abdiu34567/telesun.js/wiki/Emoji-Generator)
+  - [EmojiCrypt Bot](https://github.com/abdiu34567/telesun.js/wiki/EmojiCrypt-Bot)
   - [Json Dumper Bot](https://github.com/abdiu34567/telesun.js/wiki/Json-Dumper-Bot) 
   - [Daily Quote Bot](https://github.com/abdiu34567/telesun.js/wiki/Daily-Quote-Bot)
   - [Command Bot](https://github.com/abdiu34567/telesun.js/wiki/Command-Bot)
