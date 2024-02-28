@@ -9,9 +9,9 @@ Handlers in Telesun are designed to intercept and process different types of upd
 Handlers are registered using the Telesun instance. Here's a general structure for registering a handler:
 
 ```javascript
-const bot = new Telesun.connectBot('<Your_Bot_Token>');
+const telesun = new Telesun.connectBot('<Your_Bot_Token>');
 
-bot.<HandlerMethod>(<Parameters>, (ctx, next) => {
+telesun.<HandlerMethod>(<Parameters>, (ctx, next) => {
   // Handler logic here
 });
 ```
@@ -26,7 +26,7 @@ Registers a middleware to handle the `/start` command.
 
 **Example:**
 ```javascript
-bot.start((ctx) => {
+telesun.start((ctx) => {
   ctx.reply('Welcome! How can I assist you today?');
 });
 ```
@@ -39,7 +39,7 @@ Registers a middleware to handle the `/help` command.
 
 **Example:**
 ```javascript
-bot.help((ctx) => {
+telesun.help((ctx) => {
   ctx.reply('Send /start to begin or /about to learn more about this bot.');
 });
 ```
@@ -75,19 +75,19 @@ Listens for specific update types, allowing the bot to react to a wide range of 
 #### Usage Example:
 
 ```javascript
-bot.on('message', (ctx) => {
+telesun.on('message', (ctx) => {
   // Code to handle new message
   console.log(ctx.message().text);
 });
 
-bot.on('callback_query', (ctx) => {
+telesun.on('callback_query', (ctx) => {
   // Code to handle callback query
   console.log(ctx.callbackQuery().data);
 });
 
 or:
 
-bot.on(['callback_query', 'message'], (ctx) => {
+telesun.on(['callback_query', 'message'], (ctx) => {
   console.log(ctx.update);
 });
 ```
@@ -104,7 +104,7 @@ Registers a middleware to handle text messages.
 
 **Example:**
 ```javascript
-bot.text((ctx) => {
+telesun.text((ctx) => {
   ctx.reply(`You said: ${ctx.message().text}`);
 });
 ```
@@ -120,7 +120,7 @@ Registers a middleware for a specific command.
 
 **Example:**
 ```javascript
-bot.command('echo', (ctx) => {
+telesun.command('echo', (ctx) => {
   const msg = ctx.message().text.split(' ').slice(1).join(' ');
   ctx.reply(msg);
 });
@@ -136,7 +136,7 @@ Handles incoming photo messages.
 
 **Example:**
 ```javascript
-bot.photo((ctx) => {
+telesun.photo((ctx) => {
   ctx.reply('Nice photo!');
 });
 ```
@@ -149,7 +149,7 @@ Handles incoming video messages.
 
 **Example:**
 ```javascript
-bot.video((ctx) => {
+telesun.video((ctx) => {
   ctx.reply('That’s an interesting video!');
 });
 ```
@@ -162,7 +162,7 @@ Handles incoming audio messages.
 
 **Example:**
 ```javascript
-bot.audio((ctx) => {
+telesun.audio((ctx) => {
   ctx.reply('Listening to your audio...');
 });
 ```
@@ -175,7 +175,7 @@ Handles incoming document messages.
 
 **Example:**
 ```javascript
-bot.document((ctx) => {
+telesun.document((ctx) => {
   ctx.reply('Document received. Thank you!');
 });
 ```
@@ -191,7 +191,7 @@ Registers a middleware for callback queries with specific data.
 
 **Example:**
 ```javascript
-bot.action('like_photo', (ctx) => {
+telesun.action('like_photo', (ctx) => {
   ctx.reply('Glad you liked it!');
 });
 ```
@@ -205,12 +205,12 @@ Listens for messages that match a specified text or regular expression.
 
 **Example:**
 ```javascript
-bot.hears('hello', (ctx) => {
+telesun.hears('hello', (ctx) => {
   ctx.reply('Hello! How can I help you?');
 });
 
 // Using regular expression
-bot.hears(/weather (\w+)/, (ctx) => {
+telesun.hears(/weather (\w+)/, (ctx) => {
   const city = ctx.message().text.match[1]; // Capture group from the regex
   ctx.reply(`Looking up weather for ${city}...`);
 });
