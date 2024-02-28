@@ -17,9 +17,9 @@ Imagine you want to register users by collecting their `username` and `password`
 Start by prompting the user to enter their username. At this point, set the stage to `username` to indicate that you're waiting for this piece of information.
 
 ```javascript
-const bot = new Telesun.connectBot("your-bot-token").temporaryMemory(CacheService);
+const telesun = new Telesun.connectBot("your-bot-token").temporaryMemory(CacheService);
 
-bot.text((ctx) => {
+telesun.text((ctx) => {
     ctx.reply('Please type your username:');
     ctx.setStage('username');
 });
@@ -30,7 +30,7 @@ bot.text((ctx) => {
 Once the user provides a username, move to the next stage by asking for their password. Change the stage to `password` to reflect the new expectation.
 
 ```javascript
-bot.stage('username', (ctx) => {
+telesun.stage('username', (ctx) => {
     ctx.reply('Please type your password:');
     ctx.setStage('password');
 });
@@ -41,7 +41,7 @@ bot.stage('username', (ctx) => {
 After receiving the password, finalize the registration process by acknowledging the completion.
 
 ```javascript
-bot.stage('password', (ctx) => {
+telesun.stage('password', (ctx) => {
     ctx.reply('Registration successfully completed.');
 });
 ```
