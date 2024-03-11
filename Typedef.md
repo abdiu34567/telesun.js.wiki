@@ -1378,19 +1378,6 @@
  */
 
 /**
- * message that was deleted or is otherwise inaccessible to the bot.
- * @typedef {Object} InaccessibleMessage
- * @property {Chat} chat - Chat the message belonged to
- * @property {number} message_id - Unique message identifier inside the chat
- * @property {number} date - Always 0. The field can be used to differentiate regular and inaccessible messages.
- */
-
-/**
- * message that can be inaccessible to the bot.
- * @typedef {Message | InaccessibleMessage} MaybeInaccessibleMessage
- */
-
-/**
  * @typedef {Object} ReplyParameters
  * @property {number} message_id - Identifier of the message.
  * @property {(number|string)} [chat_id] - unique identifier for the chat or username of the channel.
@@ -1494,7 +1481,7 @@
  * @typedef {Object} CallbackQuery
  * @property {string} id - Unique identifier for this query
  * @property {User} from - Sender
- * @property {MaybeInaccessibleMessage} [message] - Message sent by the bot with the callback button that originated the query
+ * @property {Message} [message] - Message sent by the bot with the callback button that originated the query
  * @property {string} [inline_message_id] - Identifier of the message sent via the bot in inline mode, that originated the query.
  * @property {string} chat_instance - Global identifier, uniquely corresponding to the chat.
  * @property {string} [data] - Data associated with the callback button.
@@ -1618,7 +1605,7 @@
  * @property {MessageAutoDeleteTimerChanged} [message_auto_delete_timer_changed] - Service message: auto-delete timer settings changed in the chat.
  * @property {number} [migrate_to_chat_id] - The group has been migrated to a supergroup with the specified identifier.
  * @property {number} [migrate_from_chat_id] - The supergroup has been migrated from a group with the specified identifier.
- * @property {MaybeInaccessibleMessage} [pinned_message] - Specified message was pinned.
+ * @property {Message} [pinned_message] - Specified message was pinned.
  * @property {Invoice} [invoice] - Message is an invoice for a payment, information about the invoice.
  * @property {SuccessfulPayment} [successful_payment] - Message is a service message about a successful payment.
  * @property {UsersShared} [users_shared] - Service message: users were shared with the bot.
