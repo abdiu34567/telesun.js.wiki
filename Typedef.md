@@ -132,6 +132,7 @@
 
 /**
  * @typedef {Object} Update
+ * @property {number} [update_id] - The update's unique identifier.
  * @property {Message} [message] - New incoming message of any kind - text, photo, sticker, etc.
  * @property {Message} [edited_message] - Message edit notification for known messages.
  * @property {Message} [channel_post] - New incoming channel post of any kind - text, photo, sticker, etc.
