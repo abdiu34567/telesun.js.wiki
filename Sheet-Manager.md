@@ -5,7 +5,7 @@ The `SheetManager` class is designed to facilitate interaction with Google Sheet
 Before utilizing the `SheetManager`, establish a connection with your Telegram bot and specify the Google Sheet ID as shown:
 
 ```javascript
-const bot = new Telesun.connectBot("YOUR_BOT_TOKEN");
+const telesun = new Telesun.connectBot("YOUR_BOT_TOKEN");
 telesun.connectToSpreadSheet("YOUR_SHEET_ID");
 
 bot.on("message", (ctx) => {
@@ -65,7 +65,7 @@ bot.on("message", (ctx) => {
 For a practical example, consider appending a row with user input from a Telegram message:
 
 ```javascript
-bot.on("message", (ctx) => {
+telesun.on("message", (ctx) => {
    const messageText = ctx.update.message.text; // Get the text from the incoming message.
    ctx.sheet("YourSheetName").appendRow([messageText]);
 });
