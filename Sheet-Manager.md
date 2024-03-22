@@ -8,7 +8,7 @@ Before utilizing the `SheetManager`, establish a connection with your Telegram b
 const telesun = new Telesun.connectBot("YOUR_BOT_TOKEN");
 telesun.connectToSpreadSheet("YOUR_SHEET_ID");
 
-bot.on("message", (ctx) => {
+telesun.on("message", (ctx) => {
    ctx.sheet("Sheet1").appendRow(["Data1", "Data2", "Data3"]);
 });
 ```
