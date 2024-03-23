@@ -6,10 +6,12 @@ Here's how you might initialize your bot and use the `PermanentCacheManager` wit
 
 ```javascript
 const bot = new Telesun.connectBot("YOUR_BOT_TOKEN")
-               .permanentMemory(PropertiesService);
 
 bot.on("message", (ctx) => {
-   const welcomeMessage = ctx.getPCacheValue('welcomeMessage') || 'Welcome to our bot!';
+   //config
+   ctx.pmemory(PropertiesService)
+
+   const welcomeMessage = ctx.pcache.getValue('welcomeMessage');
    ctx.reply(welcomeMessage);
 });
 ```
@@ -18,16 +20,16 @@ bot.on("message", (ctx) => {
 
 The `PermanentCacheManager` includes several methods for interacting with the cache:
 
-- `getPCacheValue(key)`: Retrieves a value from the cache using its key.
-- `getPCache()`: Retrieves all key-value pairs stored in the permanent cache.
-- `setPCacheValue(key, value)`: Stores a value in the cache under the specified key.
-- `setPCacheValues(objectOfKeyValuePairs)`: Stores multiple key-value pairs in the cache at once.
-- `removePCacheValue(key)`: Removes a specific key-value pair from the cache.
-- `deletePCache()`: Clears all data stored in the permanent cache.
+- `getValue(key)`: Retrieves a value from the cache using its key.
+- `getCache()`: Retrieves all key-value pairs stored in the permanent cache.
+- `setValue(key, value)`: Stores a value in the cache under the specified key.
+- `setValues(objectOfKeyValuePairs)`: Stores multiple key-value pairs in the cache at once.
+- `removeValue(key)`: Removes a specific key-value pair from the cache.
+- `delete()`: Clears all data stored in the permanent cache.
 
 #### Detailed Method Usage
 
-##### `getPCacheValue`
+##### `getValue`
 
 **Parameters:**
 - `key`: The key for the cache value to retrieve.
@@ -35,13 +37,16 @@ The `PermanentCacheManager` includes several methods for interacting with the ca
 **Example:**
 
 ```javascript
-let userSettings = ctx.getPCacheValue('userSettings');
+//config
+ctx.pmemory(PropertiesService)
+
+let userSettings = ctx.pcache.getValue('userSettings');
 if (!userSettings) {
   // Default settings or prompt user for settings
 }
 ```
 
-##### `setPCacheValue`
+##### `setValue`
 
 **Parameters:**
 - `key`: The key under which to store the value.
@@ -50,10 +55,13 @@ if (!userSettings) {
 **Example:**
 
 ```javascript
-ctx.setPCacheValue('userSettings', JSON.stringify({ theme: 'dark', notifications: true }));
+//config
+ctx.pmemory(PropertiesService)
+
+ctx.pcache.setValue('userSettings', JSON.stringify({ theme: 'dark', notifications: true }));
 ```
 
-##### `setPCacheValues`
+##### `setValues`
 
 **Parameters:**
 - `objectOfKeyValuePairs`: An object containing keys and values to store in the cache.
@@ -61,13 +69,16 @@ ctx.setPCacheValue('userSettings', JSON.stringify({ theme: 'dark', notifications
 **Example:**
 
 ```javascript
-ctx.setPCacheValues({
+//config
+ctx.pmemory(PropertiesService)
+
+ctx.pcache.setValues({
   userSettings: JSON.stringify({ theme: 'dark', notifications: true }),
   lastVisited: new Date().toISOString()
 });
 ```
 
-##### `removePCacheValue`
+##### `removeValue`
 
 **Parameters:**
 - `key`: The key of the cache value to remove.
@@ -75,7 +86,9 @@ ctx.setPCacheValues({
 **Example:**
 
 ```javascript
-ctx.removePCacheValue('lastVisited');
+//config
+ctx.pmemory(PropertiesService)
+ctx.pcache.removeValue('lastVisited');
 ```
 
 #### Summary
