@@ -6,10 +6,13 @@ Before diving into the methods, here's how you might initialize your bot and use
 
 ```javascript
 const bot = new Telesun.connectBot("BOT_TOKEN")
-                .temporaryMemory(CacheService);
+                
 
 bot.on("message", (ctx) => {
-  const value = ctx.getTCacheValue("someKey"); // Attempt to retrieve a value
+  //config
+  ctx.tmemory(CacheService);
+
+  const value = ctx.getValue("someKey"); // Attempt to retrieve a value
   if (value) {
     ctx.reply(`Cached value: ${value}`);
   } else {
@@ -22,12 +25,12 @@ bot.on("message", (ctx) => {
 
 Here's an overview of the methods provided by the `TemporaryCacheManager`:
 
-- **`getTCacheValue(key)`**: Retrieves a value from the cache using a specific key.
-- **`setTCacheValue(key, value, time)`**: Sets a value in the cache with a specified expiration time.
-- **`getTCacheValues(arrayOfKeys)`**: Retrieves multiple values from the cache using an array of keys.
-- **`setTCacheValues(objectOfKeyValuePairs, time)`**: Sets multiple values in the cache with the same expiration time using an object containing key-value pairs.
-- **`removeTCacheValue(key)`**: Removes a specific key-value pair from the cache.
-- **`removeTCacheValues(arrayOfKeys)`**: Removes multiple key-value pairs from the cache based on an array of keys.
+- **`getValue(key)`**: Retrieves a value from the cache using a specific key.
+- **`setValue(key, value, time)`**: Sets a value in the cache with a specified expiration time.
+- **`getValues(arrayOfKeys)`**: Retrieves multiple values from the cache using an array of keys.
+- **`setValues(objectOfKeyValuePairs, time)`**: Sets multiple values in the cache with the same expiration time using an object containing key-value pairs.
+- **`removeValue(key)`**: Removes a specific key-value pair from the cache.
+- **`removeValues(arrayOfKeys)`**: Removes multiple key-value pairs from the cache based on an array of keys.
 
 ##### Additional Usage Examples
 
@@ -35,7 +38,10 @@ Here's an overview of the methods provided by the `TemporaryCacheManager`:
 
 ```javascript
 bot.on("message", (ctx) => {
-  ctx.setTCacheValue("userGreeting", "Hello there!", 300); // Cache value for 5 minutes
+  //config
+  ctx.tmemory(CacheService);
+
+  ctx.tcache.setValue("userGreeting", "Hello there!", 300); // Cache value for 5 minutes
   ctx.reply("Your greeting is cached.");
 });
 ```
@@ -44,8 +50,11 @@ bot.on("message", (ctx) => {
 
 ```javascript
 bot.on("command", (ctx) => {
+  //config
+  ctx.tmemory(CacheService);
+
   const keys = ["userGreeting", "lastCommand"];
-  const values = ctx.getTCacheValues(keys);
+  const values = ctx.tcache.getValues(keys);
   ctx.reply(`Cached Values: ${JSON.stringify(values)}`);
 });
 ```
@@ -54,11 +63,13 @@ bot.on("command", (ctx) => {
 
 ```javascript
 bot.on("setup", (ctx) => {
+   //config
+  ctx.tmemory(CacheService);
   const keyValuePairs = {
     userGreeting: "Welcome!",
     lastInteraction: new Date().toISOString()
   };
-  ctx.setTCacheValues(keyValuePairs, 600); // Cache values for 10 minutes
+  ctx.tcache.setValues(keyValuePairs, 600); // Cache values for 10 minutes
   ctx.reply("Your settings have been cached.");
 });
 ```
@@ -67,7 +78,9 @@ bot.on("setup", (ctx) => {
 
 ```javascript
 bot.on("logout", (ctx) => {
-  ctx.removeTCacheValue("userSession");
+    //config
+  ctx.tmemory(CacheService);
+  ctx.tcache.removeValue("userSession");
   ctx.reply("Your session has been cleared from the cache.");
 });
 ```
