@@ -104,11 +104,3 @@ bot.on("text", (ctx) => {
   }
 });
 ```
-
-#### Note
-
-Remember, this library is tailored for Google Apps Script runtime and does not support asynchronous methods due to the environment's limitations. This design ensures compatibility and smooth operation within Google's script-based ecosystem.
-
-#### Summary
-
-The `TemporarySessionManager` class provides a robust way to manage temporary sessions for users interacting with your Telegram bot. By leveraging Google Spreadsheet for session storage, it offers a straightforward approach to remember user data across messages or commands without relying on external databases. This functionality enriches user interaction, making it ideal for bots requiring stateful behavior in otherwise stateless HTTP contexts.
