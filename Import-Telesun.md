@@ -16,7 +16,7 @@
 1UEBSz8k-wBSBEBZ2mZUo09k8ethHHuo3eDnf1HGF_16aHMtDFrRqS2Rh
 ```
 
-> **`[BETA-V2] => V5 [⚡️ recommended]` Script Id :**
+> **`[BETA-V2] => V6 [⚡️ recommended]` Script Id :**
 ```JS
 1_Xc5k4pc1VE5tA8Yeecc-kEVi3VuzHDqxSJM0yP3LVbyZ7NKO5OeTKV_
 ```
