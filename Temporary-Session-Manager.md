@@ -11,9 +11,6 @@ bot.on("message", (ctx) => {
    //config 
    ctx.tmemory(CacheService);
 
-   //access temporary cache
-   ctx.tcache.setValue('name', 'abdi');
-
    //access temporary session
    ctx.tsession.setValue('id', '2232')
 });
