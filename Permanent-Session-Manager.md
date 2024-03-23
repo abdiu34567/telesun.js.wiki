@@ -6,27 +6,30 @@ First, connect your bot using the bot token:
 
 ```javascript
 const bot = new Telesun.connectBot("BOT_TOKEN")
-            .permanentMemory(PropertiesService);
 ```
 
 Then, interact with the session in your message handler:
 
 ```javascript
 bot.on("message", (ctx) => {
-   ctx.getPSession();
+    //config 
+    ctx.pmemory(PropertiesService)
+
+    //usage permanent session
+    ctx.psession.setValue('id', '2232')
 });
 ```
 
 #### Methods Overview
 
-- `getPSession()`: Retrieves the current session object for the user.
-- `getPSessionValue(key)`: Retrieves a specific value from the session using its key.
-- `setPSessionValue(key, value)`: Sets a specific value in the session.
-- `setPSessionValues(keyObj)`: Sets multiple session values based on the provided object.
-- `removePSessionValue(key)`: Removes a specific value from the session.
-- `deletePSession()`: Deletes the entire session for the user.
+- `getSession()`: Retrieves the current session object for the user.
+- `getValue(key)`: Retrieves a specific value from the session using its key.
+- `setValue(key, value)`: Sets a specific value in the session.
+- `setValues(keyObj)`: Sets multiple session values based on the provided object.
+- `removeValue(key)`: Removes a specific value from the session.
+- `delete()`: Deletes the entire session for the user.
 
-##### `getPSession`
+##### `getSession`
 
 **Usage:**
 
@@ -34,12 +37,15 @@ Retrieve the current session object, which contains all session data for the use
 
 ```javascript
 bot.on("message", (ctx) => {
-   const session = ctx.getPSession();
+   //config 
+   ctx.pmemory(PropertiesService)
+
+   const session = ctx.psession.getSession();
    // Use the session data here
 });
 ```
 
-##### `getPSessionValue(key)`
+##### `getValue(key)`
 
 **Usage:**
 
@@ -47,12 +53,15 @@ Retrieve a specific value from the user's session.
 
 ```javascript
 bot.on("message", (ctx) => {
-   const favoriteColor = ctx.getPSessionValue("favoriteColor");
+   //config 
+   ctx.pmemory(PropertiesService)
+ 
+   const favoriteColor = ctx.psession.getValue("favoriteColor");
    ctx.reply(`Your favorite color is ${favoriteColor}`);
 });
 ```
 
-##### `setPSessionValue(key, value)`
+##### `setValue(key, value)`
 
 **Usage:**
 
@@ -60,12 +69,15 @@ Set a specific session value.
 
 ```javascript
 bot.on("message", (ctx) => {
-   ctx.setPSessionValue("favoriteColor", "blue");
+   //config 
+   ctx.pmemory(PropertiesService)
+
+   ctx.psession.setValue("favoriteColor", "blue");
    ctx.reply("Your favorite color has been set to blue.");
 });
 ```
 
-##### `setPSessionValues(keyObj)`
+##### `setValues(keyObj)`
 
 **Usage:**
 
@@ -73,12 +85,15 @@ Set multiple session values at once.
 
 ```javascript
 bot.on("message", (ctx) => {
-   ctx.setPSessionValues({ favoriteColor: "blue", age: 30 });
+   //config 
+   ctx.pmemory(PropertiesService)
+
+   ctx.psession.setValues({ favoriteColor: "blue", age: 30 });
    ctx.reply("Your favorite color and age have been updated.");
 });
 ```
 
-##### `removePSessionValue(key)`
+##### `removeValue(key)`
 
 **Usage:**
 
@@ -86,12 +101,15 @@ Remove a specific value from the session.
 
 ```javascript
 bot.on("message", (ctx) => {
-   ctx.removePSessionValue("favoriteColor");
+   //config 
+   ctx.pmemory(PropertiesService)
+
+   ctx.psession.removeValue("favoriteColor");
    ctx.reply("Your favorite color has been removed from your session.");
 });
 ```
 
-##### `deletePSession`
+##### `delete`
 
 **Usage:**
 
@@ -99,11 +117,14 @@ Delete the entire session for the user.
 
 ```javascript
 bot.on("message", (ctx) => {
-   ctx.deletePSession();
+   //config 
+   ctx.pmemory(PropertiesService)
+
+   ctx.psession.delete();
    ctx.reply("Your session has been deleted.");
 });
 ```
 
 #### Summary
 
-The `PermanentSessionManager` provides essential functionality for managing session data in a Telegram bot, especially useful for creating personalized and stateful interactions within bots. By leveraging this class, developers can easily store, access, and manage user-specific data across bot sessions, enhancing the user experience. Remember, this library is designed for synchronous execution in Google Apps Script runtime, ensuring compatibility and ease of use within that environment.
+The `PermanentSessionManager` provides essential functionality for managing session data in a Telegram bot, especially useful for creating personalized and stateful interactions within bots. By leveraging this class, developers can easily store, access, and manage user-specific data across bot sessions, enhancing the user experience.
