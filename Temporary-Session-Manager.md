@@ -39,6 +39,8 @@ This setup enables your bot to start handling messages with session management c
 
 ```javascript
 bot.on("message", (ctx) => {
+   //config 
+   ctx.tmemory(CacheService);
    ctx.tsession.getSession(); // Initializes or retrieves the current session
 });
 ```
@@ -47,6 +49,9 @@ bot.on("message", (ctx) => {
 
 ```javascript
 bot.on("text", (ctx) => {
+  //config 
+   ctx.tmemory(CacheService);
+
   // Setting a session value
   ctx.tsession.setValue("username", ctx.from().username, 3600); // Expires in 1 hour
 
@@ -60,6 +65,9 @@ bot.on("text", (ctx) => {
 
 ```javascript
 bot.on("command", (ctx) => {
+   //config 
+   ctx.tmemory(CacheService);
+
   if (ctx.message.text === "/start") {
     ctx.tsession.setStage("welcome");
     ctx.reply("Welcome to the bot. What's your name?");
@@ -76,6 +84,9 @@ bot.on("command", (ctx) => {
 
 ```javascript
 bot.on("command", (ctx) => {
+  //config 
+   ctx.tmemory(CacheService);
+
   if (ctx.message.text === "/forgetme") {
     ctx.tsession.delete(); // Deletes the user's session
     ctx.reply("Your session has been cleared.");
@@ -83,6 +94,9 @@ bot.on("command", (ctx) => {
 });
 
 bot.on("text", (ctx) => {
+   //config 
+   ctx.tmemory(CacheService);
+
   if (ctx.message.text.startsWith("remove ")) {
     const key = ctx.message().text.split(" ")[1];
     ctx.tsession.removeValue(key);
