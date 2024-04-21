@@ -9,9 +9,11 @@ Below are detailed examples showcasing how to use the `EmailManager` within a Te
 ##### Basic Email Sending
 
 ```javascript
-const bot = new Telesun.connectBot("YOUR_BOT_TOKEN");
+const telesun = new Telesun.config({
+      telegram: '7172550832:AA******Vw',
+    });
 
-bot.on("message", (ctx) => {
+telesun.on("message", (ctx) => {
   const recipient = "example@example.com";
   const subject = "Welcome to Our Service";
   const body = "Hello there! Thank you for joining our service.";
@@ -22,7 +24,7 @@ bot.on("message", (ctx) => {
 ##### Sending Email with HTML Content
 
 ```javascript
-bot.on("message", (ctx) => {
+telesun.on("message", (ctx) => {
   const recipient = "example@example.com";
   const subject = "Your Weekly Newsletter";
   const body = "<h1>Weekly Newsletter</h1><p>Here's your weekly news roundup.</p>";
@@ -34,7 +36,7 @@ bot.on("message", (ctx) => {
 ##### Sending Email with CC and BCC
 
 ```javascript
-bot.on("message", (ctx) => {
+telesun.on("message", (ctx) => {
   const recipient = "primary@example.com";
   const subject = "Project Update";
   const body = "Please find attached the latest project update.";
@@ -49,7 +51,7 @@ bot.on("message", (ctx) => {
 ##### Sending Email with Attachment
 
 ```javascript
-bot.on("message", (ctx) => {
+telesun.on("message", (ctx) => {
   const recipient = "example@example.com";
   const subject = "Document Submission";
   const body = "Attached is the document you requested.";
