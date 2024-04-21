@@ -5,13 +5,13 @@ The `Permanent Cache Manager` facilitates seamless interaction with Google Apps 
 Here's how you might initialize your bot and use the `PermanentCacheManager` within an event listener:
 
 ```javascript
-const bot = new Telesun.connectBot("YOUR_BOT_TOKEN")
+const telesun = new Telesun.config({
+      telegram: '7172550832:AAEmrWIvLICZn-pAiIdNXbIr1s1P-GsLAVw',
+      pmemory: PropertiesService.getScriptProperties(),
+    });
 
-bot.on("message", (ctx) => {
-   //config
-   ctx.pmemory(PropertiesService)
-
-   const welcomeMessage = ctx.pcache.getValue('welcomeMessage');
+telesun.on("message", (ctx) => {
+   const welcomeMessage = ctx.pCache.getValue('welcomeMessage');
    ctx.reply(welcomeMessage);
 });
 ```
@@ -37,10 +37,7 @@ The `PermanentCacheManager` includes several methods for interacting with the ca
 **Example:**
 
 ```javascript
-//config
-ctx.pmemory(PropertiesService)
-
-let userSettings = ctx.pcache.getValue('userSettings');
+let userSettings = ctx.pCache.getValue('userSettings');
 if (!userSettings) {
   // Default settings or prompt user for settings
 }
@@ -55,10 +52,7 @@ if (!userSettings) {
 **Example:**
 
 ```javascript
-//config
-ctx.pmemory(PropertiesService)
-
-ctx.pcache.setValue('userSettings', JSON.stringify({ theme: 'dark', notifications: true }));
+ctx.pCache.setValue('userSettings', JSON.stringify({ theme: 'dark', notifications: true }));
 ```
 
 ##### `setValues`
@@ -69,10 +63,7 @@ ctx.pcache.setValue('userSettings', JSON.stringify({ theme: 'dark', notification
 **Example:**
 
 ```javascript
-//config
-ctx.pmemory(PropertiesService)
-
-ctx.pcache.setValues({
+ctx.pCache.setValues({
   userSettings: JSON.stringify({ theme: 'dark', notifications: true }),
   lastVisited: new Date().toISOString()
 });
@@ -86,9 +77,7 @@ ctx.pcache.setValues({
 **Example:**
 
 ```javascript
-//config
-ctx.pmemory(PropertiesService)
-ctx.pcache.removeValue('lastVisited');
+ctx.pCache.removeValue('lastVisited');
 ```
 
 #### Summary
