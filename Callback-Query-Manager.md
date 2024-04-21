@@ -38,7 +38,7 @@ ctx.answerCallbackQuery(ctx.callbackQuery.id, {
 });
 
 // Example of answering a callback query with an alert
-ctx.answerCallbackQuery(ctx.callbackQuery().id, {
+ctx.answerCallbackQuery(ctx.callbackQuery.id, {
   text: 'Please note this important information.',
   showAlert: true // This will show an alert dialog
 });
@@ -48,7 +48,7 @@ ctx.answerCallbackQuery(ctx.callbackQuery().id, {
 
 ```javascript
 // Example of answering a callback query and directing the user to a URL
-ctx.answerCallbackQuery(ctx.callbackQuery().id, {
+ctx.answerCallbackQuery(ctx.callbackQuery.id, {
   text: 'Check out this link for more information.',
   url: 'https://example.com',
   showAlert: true // Optional, based on whether you want to show the text as an alert
