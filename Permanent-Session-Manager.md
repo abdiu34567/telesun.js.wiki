@@ -5,18 +5,18 @@ The `PermanentSessionManager` is designed to handle session data for users inter
 First, connect your bot using the bot token:
 
 ```javascript
-const bot = new Telesun.connectBot("BOT_TOKEN")
+const telesun = new Telesun.config({
+      telegram: '7172550832:AA*****sLAVw',
+      pmemory: PropertiesService.getScriptProperties(),
+    });
 ```
 
 Then, interact with the session in your message handler:
 
 ```javascript
 bot.on("message", (ctx) => {
-    //config 
-    ctx.pmemory(PropertiesService)
-
     //usage permanent session
-    ctx.psession.setValue('id', '2232')
+    ctx.pSession.setValue('id', '2232')
 });
 ```
 
@@ -37,10 +37,7 @@ Retrieve the current session object, which contains all session data for the use
 
 ```javascript
 bot.on("message", (ctx) => {
-   //config 
-   ctx.pmemory(PropertiesService)
-
-   const session = ctx.psession.getSession();
+   const session = ctx.pSession.getSession();
    // Use the session data here
 });
 ```
@@ -53,10 +50,7 @@ Retrieve a specific value from the user's session.
 
 ```javascript
 bot.on("message", (ctx) => {
-   //config 
-   ctx.pmemory(PropertiesService)
- 
-   const favoriteColor = ctx.psession.getValue("favoriteColor");
+   const favoriteColor = ctx.pSession.getValue("favoriteColor");
    ctx.reply(`Your favorite color is ${favoriteColor}`);
 });
 ```
@@ -69,10 +63,7 @@ Set a specific session value.
 
 ```javascript
 bot.on("message", (ctx) => {
-   //config 
-   ctx.pmemory(PropertiesService)
-
-   ctx.psession.setValue("favoriteColor", "blue");
+   ctx.pSession.setValue("favoriteColor", "blue");
    ctx.reply("Your favorite color has been set to blue.");
 });
 ```
@@ -85,10 +76,7 @@ Set multiple session values at once.
 
 ```javascript
 bot.on("message", (ctx) => {
-   //config 
-   ctx.pmemory(PropertiesService)
-
-   ctx.psession.setValues({ favoriteColor: "blue", age: 30 });
+   ctx.pSession.setValues({ favoriteColor: "blue", age: 30 });
    ctx.reply("Your favorite color and age have been updated.");
 });
 ```
@@ -101,10 +89,7 @@ Remove a specific value from the session.
 
 ```javascript
 bot.on("message", (ctx) => {
-   //config 
-   ctx.pmemory(PropertiesService)
-
-   ctx.psession.removeValue("favoriteColor");
+   ctx.pSession.removeValue("favoriteColor");
    ctx.reply("Your favorite color has been removed from your session.");
 });
 ```
@@ -117,10 +102,7 @@ Delete the entire session for the user.
 
 ```javascript
 bot.on("message", (ctx) => {
-   //config 
-   ctx.pmemory(PropertiesService)
-
-   ctx.psession.delete();
+   ctx.pSession.delete();
    ctx.reply("Your session has been deleted.");
 });
 ```
