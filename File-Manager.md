@@ -19,10 +19,9 @@ This class offers methods to interact with files and media on the Telegram platf
 **Example Usage:**
 
 ```javascript
-bot.on("message", (ctx) => {
-  const userId = ctx.from().id;
+telesun.on("message", (ctx) => {
   const options = {
-    user_id: userId,
+    user_id: ctx.userId,
     offset: 0, // Optional
     limit: 5 // Optional
   };
@@ -40,8 +39,8 @@ bot.on("message", (ctx) => {
 **Example Usage:**
 
 ```javascript
-bot.on("document", (ctx) => {
-  const fileId = ctx.message().document.file_id;
+telesun.on("document", (ctx) => {
+  const fileId = ctx.message.document.file_id;
   const options = {
     file_id: fileId
   };
