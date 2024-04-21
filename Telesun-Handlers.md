@@ -9,7 +9,9 @@ Handlers in Telesun are designed to intercept and process different types of upd
 Handlers are registered using the Telesun instance. Here's a general structure for registering a handler:
 
 ```javascript
-const telesun = new Telesun.connectBot('<Your_Bot_Token>');
+const telesun = new Telesun.config({
+      telegram: '7172550832:AAEmrWIvLICZn-pAiIdNXbIr1s1P-GsLAVw',
+    });
 
 telesun.<HandlerMethod>(<Parameters>, (ctx, next) => {
   // Handler logic here
