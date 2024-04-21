@@ -5,8 +5,8 @@ This class is designed to provide a structured approach to handle inline queries
 Here's a basic example of how to use the `InlineQueryManager` within an event listener for inline queries:
 
 ```javascript
-bot.on('inline_query', (ctx) => {
-  const query = ctx.inlineQuery().query;
+telesun.on('inline_query', (ctx) => {
+  const query = ctx.inlineQuery.query;
   // Process the inline query here
   ctx.answerInlineQuery(/* results */);
 });
@@ -30,9 +30,7 @@ This method is used to respond to an inline query with a set of results that the
 
 ```javascript
 // Example of answering an inline query with a list of articles
-ctx.answerInlineQuery({
-  inline_query_id: ctx.inlineQuery().id
-  results: [
+const results = [
     {
       type: 'article',
       id: 'unique-id-1',
@@ -41,6 +39,9 @@ ctx.answerInlineQuery({
         message_text: 'Content of the message to be sent'
       }
     }
+    // Additional results can be added here
+  ],
+ctx.answerInlineQuery(ctx.inlineQuery().id, results, {
     // Additional results can be added here
   ],
   cache_time: 300, // 5 minutes cache time
@@ -59,12 +60,7 @@ This method is specifically for responding to inline queries that originate from
 
 ```javascript
 // Example usage is similar to answerInlineQuery but tailored for Web App contexts
-ctx.answerWebAppQuery({
-  web_app_query_id: "<web_app_query_id>",
-  results: [
-    // Results tailored for the web app
-  ]
-});
+ctx.answerWebAppQuery("<web_app_query_id>", results);
 ```
 
 #### Summary
