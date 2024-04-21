@@ -10,7 +10,7 @@ Handlers are registered using the Telesun instance. Here's a general structure f
 
 ```javascript
 const telesun = new Telesun.config({
-      telegram: '7172550832:AAEmrWIvLICZn-pAiIdNXbIr1s1P-GsLAVw',
+      telegram: '7172550832:AAEm*****Ir1s1P-GsLAVw',
     });
 
 telesun.<HandlerMethod>(<Parameters>, (ctx, next) => {
