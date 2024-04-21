@@ -79,12 +79,12 @@ Listens for specific update types, allowing the bot to react to a wide range of 
 ```javascript
 telesun.on('message', (ctx) => {
   // Code to handle new message
-  console.log(ctx.message().text);
+  console.log(ctx.message.text);
 });
 
 telesun.on('callback_query', (ctx) => {
   // Code to handle callback query
-  console.log(ctx.callbackQuery().data);
+  console.log(ctx.callbackQuery.data);
 });
 
 or:
@@ -107,7 +107,7 @@ Registers a middleware to handle text messages.
 **Example:**
 ```javascript
 telesun.text((ctx) => {
-  ctx.reply(`You said: ${ctx.message().text}`);
+  ctx.reply(`You said: ${ctx.message.text}`);
 });
 ```
 
@@ -123,7 +123,7 @@ Registers a middleware for a specific command.
 **Example:**
 ```javascript
 telesun.command('echo', (ctx) => {
-  const msg = ctx.message().text.split(' ').slice(1).join(' ');
+  const msg = ctx.message.text.split(' ').slice(1).join(' ');
   ctx.reply(msg);
 });
 ```
