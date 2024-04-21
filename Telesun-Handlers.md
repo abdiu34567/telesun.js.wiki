@@ -213,7 +213,7 @@ telesun.hears('hello', (ctx) => {
 
 // Using regular expression
 telesun.hears(/weather (\w+)/, (ctx) => {
-  const city = ctx.message().text.match[1]; // Capture group from the regex
+  const city = ctx.message.text.match[1]; // Capture group from the regex
   ctx.reply(`Looking up weather for ${city}...`);
 });
 ```
