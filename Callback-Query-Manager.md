@@ -5,11 +5,10 @@ The `CallbackQueryManager` is a specialized component aimed at managing callback
 Here's how you might use the `CallbackQueryManager` in conjunction with the bot event listener for callback queries:
 
 ```javascript
-bot.on('callback_query', (ctx) => {
-  const data = ctx.callbackQuery().data;
+telesun.on('callback_query', (ctx) => {
+  const data = ctx.callbackQuery.data;
   // Process the callback query here
-  ctx.answerCallbackQuery({
-      callback_query_id: ctx.callbackQuery().id,
+  ctx.answerCallbackQuery(ctx.callbackQuery.id, {
       text:'Received your request!',
       show_alert: true,
    });
@@ -33,15 +32,13 @@ The `answerCallbackQuery` method is central to the `CallbackQueryManager`, allow
 
 ```javascript
 // Example of answering a callback query with a simple notification
-ctx.answerCallbackQuery({
-  callback_query_id: ctx.callbackQuery().id,
+ctx.answerCallbackQuery(ctx.callbackQuery.id, {
   text: 'Thank you for your response!',
   showAlert: false // This will not show an alert, but a toast notification
 });
 
 // Example of answering a callback query with an alert
-ctx.answerCallbackQuery({
-  callback_query_id: ctx.callbackQuery().id,
+ctx.answerCallbackQuery(ctx.callbackQuery().id, {
   text: 'Please note this important information.',
   showAlert: true // This will show an alert dialog
 });
@@ -51,8 +48,7 @@ ctx.answerCallbackQuery({
 
 ```javascript
 // Example of answering a callback query and directing the user to a URL
-ctx.answerCallbackQuery({
-  callback_query_id: ctx.callbackQuery().id,
+ctx.answerCallbackQuery(ctx.callbackQuery().id, {
   text: 'Check out this link for more information.',
   url: 'https://example.com',
   showAlert: true // Optional, based on whether you want to show the text as an alert
