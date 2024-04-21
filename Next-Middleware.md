@@ -9,7 +9,9 @@ To utilize the `next` middleware functionality in Telesun, follow these steps:
 1. **Initialize your bot** with Telesun by connecting it to your bot token:
 
 ```javascript
-const telesun = new Telesun.connectBot("YOUR_BOT_TOKEN");
+const telesun = new Telesun.config({
+      telegram: '7172550832:AAEmrWIvLICZn-pAiIdNXbIr1s1P-GsLAVw',
+    });
 ```
 
 2. **Chain middleware** using the `next` function to control the flow of execution:
