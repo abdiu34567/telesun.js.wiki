@@ -41,7 +41,7 @@ const results = [
     }
     // Additional results can be added here
   ],
-ctx.answerInlineQuery(ctx.inlineQuery().id, results, {
+ctx.answerInlineQuery(ctx.inlineQuery.id, results, {
     // Additional results can be added here
   ],
   cache_time: 300, // 5 minutes cache time
