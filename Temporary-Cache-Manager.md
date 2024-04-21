@@ -5,14 +5,14 @@ The `TemporaryCacheManager` is designed to facilitate short-term data storage, m
 Before diving into the methods, here's how you might initialize your bot and use the `TemporaryCacheManager`:
 
 ```javascript
-const bot = new Telesun.connectBot("BOT_TOKEN")
+const telesun = new Telesun.config({
+      telegram: '7172550832:AAEmr****w',
+      tmemory: CacheService.getScriptCache()
+    });
                 
 
-bot.on("message", (ctx) => {
-  //config
-  ctx.tmemory(CacheService);
-
-  const value = ctx.getValue("someKey"); // Attempt to retrieve a value
+telesun.on("message", (ctx) => {
+  const value = ctx.tCache.getValue("someKey"); // Attempt to retrieve a value
   if (value) {
     ctx.reply(`Cached value: ${value}`);
   } else {
@@ -37,11 +37,8 @@ Here's an overview of the methods provided by the `TemporaryCacheManager`:
 **Setting a Cache Value:**
 
 ```javascript
-bot.on("message", (ctx) => {
-  //config
-  ctx.tmemory(CacheService);
-
-  ctx.tcache.setValue("userGreeting", "Hello there!", 300); // Cache value for 5 minutes
+telesun.on("message", (ctx) => {
+  ctx.tCache.setValue("userGreeting", "Hello there!", 300); // Cache value for 5 minutes
   ctx.reply("Your greeting is cached.");
 });
 ```
@@ -49,12 +46,9 @@ bot.on("message", (ctx) => {
 **Retrieving Multiple Cache Values:**
 
 ```javascript
-bot.on("command", (ctx) => {
-  //config
-  ctx.tmemory(CacheService);
-
+telesun.on("command", (ctx) => {
   const keys = ["userGreeting", "lastCommand"];
-  const values = ctx.tcache.getValues(keys);
+  const values = ctx.tCache.getValues(keys);
   ctx.reply(`Cached Values: ${JSON.stringify(values)}`);
 });
 ```
@@ -62,14 +56,12 @@ bot.on("command", (ctx) => {
 **Setting Multiple Cache Values:**
 
 ```javascript
-bot.on("setup", (ctx) => {
-   //config
-  ctx.tmemory(CacheService);
+telesun.on("setup", (ctx) => {
   const keyValuePairs = {
     userGreeting: "Welcome!",
     lastInteraction: new Date().toISOString()
   };
-  ctx.tcache.setValues(keyValuePairs, 600); // Cache values for 10 minutes
+  ctx.tCache.setValues(keyValuePairs, 600); // Cache values for 10 minutes
   ctx.reply("Your settings have been cached.");
 });
 ```
@@ -77,10 +69,8 @@ bot.on("setup", (ctx) => {
 **Removing a Cache Value:**
 
 ```javascript
-bot.on("logout", (ctx) => {
-    //config
-  ctx.tmemory(CacheService);
-  ctx.tcache.removeValue("userSession");
+telesun.on("logout", (ctx) => {
+  ctx.tCache.removeValue("userSession");
   ctx.reply("Your session has been cleared from the cache.");
 });
 ```
