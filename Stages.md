@@ -59,7 +59,7 @@ Stages can be implemented as follows:
  * @param {string | number} name - The name of the stage.
  * @param {Function} function - The function to execute at this stage.
  */
-bot.Stage(name, (ctx) => {});
+telesun.Stage(name, (ctx) => {});
 
 /**
  * Save a stage with a name or identifier.
