@@ -53,8 +53,9 @@ Telesun is a library that makes it simple for you to develop your own Telegram b
 
 ```js
 function initializeTelesunBot() {
-  // Initialize your bot with the provided token.
-  const telesun = new Telesun.connectBot("<your-bot-token>");
+  const telesun = new Telesun.config({
+      telegram: '7172550********sLAVw'
+    });
 
   // Default handler for any incoming messages.
   telesun.use((ctx) => ctx.reply("Welcome to our service!"));
@@ -85,10 +86,12 @@ function initializeTelesunBot() {
 ```js
 function demonstrateAdvancedFeatures() {
   // Advanced setup with spreadsheet connection and memory services.
-  const telesun = new Telesun.connectBot("<your-bot-token>")
-    .connectToSpreadSheet("<your-spreadsheet-id>")
-    .temporaryMemory(CacheService)
-    .permanentMemory(PropertiesService);
+const telesun = new Telesun.config({
+      telegram: '7172***********w',
+      spreadSheetId: "1CWOW*************Xkvhw",
+      pmemory: PropertiesService.getScriptProperties(),
+      tmemory: CacheService.getScriptCache()
+    });
 
   telesun.on("message", (ctx) => {
     // Handling message updates.
