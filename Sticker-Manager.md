@@ -2,7 +2,7 @@
 
 ##### Sending a Sticker
 ```javascript
-bot.sticker((ctx) => {
+telesun.sticker((ctx) => {
   ctx.sendSticker({
     chat_id: ctx.chat().id,
     sticker: 'FILE_ID_OR_URL'
@@ -14,7 +14,7 @@ bot.sticker((ctx) => {
 ##### Getting a Sticker Set
 ```javascript
 // Assuming getStickerSet is an async function
-bot.command('get_stickers',(ctx) => {
+telesun.command('get_stickers',(ctx) => {
   const stickerSetName = 'yourStickerSetName';
   const response = ctx.getStickerSet({ name: stickerSetName });
   // Process the response, for example, list stickers
@@ -26,7 +26,7 @@ bot.command('get_stickers',(ctx) => {
 ```javascript
 bot.command('create_sticker_set', (ctx) => {
   ctx.createNewStickerSet({
-    user_id: ctx.from().id,
+    user_id: ctx.from.id,
     name: 'unique_name_for_stickerset',
     title: 'Sticker Set Title',
     stickers: [{sticker:"<file_id>", emoji_list:"🍓🚗"}],
@@ -41,7 +41,7 @@ bot.command('create_sticker_set', (ctx) => {
 ```javascript
 bot.command('add_sticker', (ctx) => {
   ctx.addStickerToSet({
-    user_id: ctx.from().id,
+    user_id: ctx.from.id,
     name: 'existing_stickerset_name',
     sticker: [{sticker:"<file_id>", emoji_list:"🍓🚗"}],
     // Optional parameters can be included as needed
