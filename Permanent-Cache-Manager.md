@@ -6,7 +6,7 @@ Here's how you might initialize your bot and use the `PermanentCacheManager` wit
 
 ```javascript
 const telesun = new Telesun.config({
-      telegram: '7172550832:AAEmrWIvLICZn-pAiIdNXbIr1s1P-GsLAVw',
+      telegram: '7172550832:AAEmrW******1s1P-GsLAVw',
       pmemory: PropertiesService.getScriptProperties(),
     });
 
