@@ -80,18 +80,6 @@ bot.on('message', (ctx) => {
 });
 ```
 
-**Logging Out and Closing the Bot:**
-
-To log out from the bot API server before closing the bot instance:
-
-```javascript
-bot.on('shutdown', (ctx) => {
-  ctx.logOut();
-  ctx.close();
-  console.log('Bot logged out and closed.');
-});
-```
-
 #### Methods Overview
 
 The `BotInfoManager` class provides the following operations to manage bot information:
