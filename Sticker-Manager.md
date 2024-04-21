@@ -4,7 +4,7 @@
 ```javascript
 telesun.sticker((ctx) => {
   ctx.sendSticker({
-    chat_id: ctx.chat().id,
+    chat_id: ctx.chat.id,
     sticker: 'FILE_ID_OR_URL'
     // You can also specify other optional parameters here
   });
