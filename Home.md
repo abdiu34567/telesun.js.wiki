@@ -172,7 +172,9 @@ create a function, name it anything you like, but for production purposes, the f
 ```js
 function doPost() {
   // Bot initialization with your token.
-  const telesun = new Telesun.connectBot("<your-bot-token>");
+  const telesun = new Telesun.config({
+      telegram: '7172550********sLAVw'
+    });
 
   // handles inline_query updates.
   telesun
@@ -234,7 +236,9 @@ function formatGifsForInlineQuery(gifs) {
 ```js
 function doPost() {
   // Initialize the bot with your token.
-  const telesun = new Telesun.connectBot("<your-bot-token>");
+  const telesun = new Telesun.config({
+      telegram: '7172550********sLAVw'
+    });
 
   // Handle inline_query updates.
   telesun
@@ -267,7 +271,9 @@ Integrate the parameter `e` into both `doPost(e)` and `handleWebhook(e)` to elev
 ```js
 function doPost(e) {
   // Initialize the bot with your token.
-  const telesun = new Telesun.connectBot("<your-bot-token>");
+  const telesun = new Telesun.config({
+      telegram: '7172550********sLAVw'
+    });
 
   // Handle inline_query updates.
   telesun
