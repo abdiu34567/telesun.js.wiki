@@ -71,14 +71,11 @@ function initializeTelesunBot() {
   );
 
   // Handler for incoming photos.
-  telesun.photo((ctx) => ctx.replyWithPhoto({ photo: "<photo-url|photo-id>" }));
+  telesun.photo((ctx) => ctx.replyWithPhoto("<photo-url|photo-id>"));
 
   // Inline query handler.
   telesun.on("inline_query", (ctx) => {
-    ctx.answerInlineQuery({
-      results: [], // Specify the results array
-      inline_query_id: ctx.inlineQuery().id, // Correctly reference inline_query_id
-    });
+    ctx.answerInlineQuery(ctx.inlineQuery.id, []);
   });
 }
 ```
@@ -111,7 +108,7 @@ const telesun = new Telesun.config({
     );
 
     // Setting a temporary session value (with a default lifespan of 10 minutes).
-    ctx.setTSessionValue("key", "value");
+    ctx.tSession.setValue("key", "value");
   });
 }
 ```
@@ -255,9 +252,7 @@ function doPost() {
       // Reply to the inline query with the fetched results and set the next offset.
       const nextOffset = offset + limit;
 
-      ctx.answerInlineQuery({
-        results,
-        inline_query_id: inline_query.id,
+      ctx.answerInlineQuery(inline_query.id, results,{
         next_offset: nextOffset.toString(),
       });
     })
@@ -290,9 +285,7 @@ function doPost(e) {
       // Reply to the inline query with the fetched results and set the next offset.
       const nextOffset = offset + limit;
 
-      ctx.answerInlineQuery({
-        results,
-        inline_query_id: inline_query.id,
+      ctx.answerInlineQuery(inline_query.id, results, {
         next_offset: nextOffset.toString(),
       });
     })
@@ -317,9 +310,8 @@ After deploying your code and securing your `Web App URL`, execute the following
 
 ```js
 function SetWebhook() {
-  new Telesun.connectBot("<your-bot-token>").setWebhook({
-    url: "<your-web-app-url>",
-  });
+  const telesun = new Telesun.config({ telegram: <your-bot-token> });
+  telesun.setWebhook({ URL: <your-webhook-url> });
 }
 ```
 
