@@ -12,10 +12,10 @@ First, access the template by visiting the provided link. This will take you to 
 - > Go to `File` (Top, left side)
 - > Click on `Make a copy` 
 
-![Make a Copy](https://github.com/abdiu34567/telesun.js/blob/V2-beta/asset/TSN DB Template1.png)
+![Make a Copy](https://github.com/abdiu34567/telesun.js/blob/V2-beta/asset/TSN-DB-Template1.png)
 
 ## Step 3: again, click on `Make a copy`
-![Make a Copy](https://github.com/abdiu34567/telesun.js/blob/V2-beta/asset/TSN DB Template2.png)
+![Make a Copy](https://github.com/abdiu34567/telesun.js/blob/V2-beta/asset/TSN-DB-Template2.png)
 
 <br>
 <br>
