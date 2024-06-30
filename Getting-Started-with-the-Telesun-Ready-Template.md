@@ -5,6 +5,7 @@ This guide will walk you through the steps to get started with the Telesun ready
 First, access the template by visiting the provided link. This will take you to the template's page where you can begin the process of creating your own copy.
 
 [Google Sheet + Telesun Template](https://docs.google.com/spreadsheets/d/1knRk6oVLtMsO8xznbJrSSdRgt99HhC-dsQ8c13Mh9Ls/edit?usp=sharing)
+
 [Telesun Template](https://script.google.com/d/1FSHtg9EJn00A-prU-TF2WFiSkRUETfCIdKTGPG7eg62h-ZqANpKY6M3R/edit?usp=sharing)
 
 ## Step 2: Overview
