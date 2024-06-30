@@ -13,8 +13,11 @@ First, access the template by visiting the provided link. This will take you to 
 - > Click on `Make a copy` 
 - > again, click on `Make a copy`
 
+<br>
+<br>
 
-## Step 2: Overview
+
+## Step 2: Only Telesun Template
 
 Once the template page is open, click on the `Overview` tab from the sidebar to view the details of the template.
 
