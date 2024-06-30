@@ -7,6 +7,13 @@ First, access the template by visiting the provided link. This will take you to 
 - [Google Sheet + Telesun Template](https://docs.google.com/spreadsheets/d/1knRk6oVLtMsO8xznbJrSSdRgt99HhC-dsQ8c13Mh9Ls/edit?usp=sharing)
 - [Telesun Template](https://script.google.com/d/1FSHtg9EJn00A-prU-TF2WFiSkRUETfCIdKTGPG7eg62h-ZqANpKY6M3R/edit?usp=sharing)
 
+## Step 2: Google Sheet + Template
+- > open Template
+- > Go to `File` (Top, left side)
+- > Click on `Make a copy` 
+- > again, click on `Make a copy`
+
+
 ## Step 2: Overview
 
 Once the template page is open, click on the `Overview` tab from the sidebar to view the details of the template.
