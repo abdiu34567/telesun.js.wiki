@@ -163,9 +163,7 @@ Features to Get Excited About:
 
 Get Started
 
-> - **Create an App Script Project:** [Watch Tutorial](https://www.youtube.com/watch?v=3XsWZIAZd6g)
-> - **Import Telesun Libraries:** [Learn How](https://youtu.be/RUf4DWm8ihM)
-> - **Craft Your Bot:** [Begin Here](https://youtu.be/wu-x8Q3-6a4)
+> - **Go to Telesun Template:** [Create your own Telesun project](https://github.com/abdiu34567/telesun.js/wiki/Getting-Started-with-the-Telesun-Ready-Template)
 
 Activate Inline Queries with Bot Father
 
