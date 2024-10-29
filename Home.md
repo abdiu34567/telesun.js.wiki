@@ -50,6 +50,7 @@ Telesun is a powerful, user-friendly library designed to make Telegram bot devel
 
 - Full [Telegram Bot API 7.0](https://core.telegram.org/bots/api) support
 - Simpler 🌟
+- easier working across Google products like `Youtube`, `Drive`, `Gmail...`
 - per click `Deployment` on google cloud
 - Develop `100+` of your Bots
 - Fully `Typed` Support for `Autocompletion`
@@ -315,9 +316,7 @@ Ready to bring your bot to life? Just follow these simple steps:
 > - Ensure your primary script is named `code.gs`.
 > - Verify that `doPost(e)` is set as your main function.
 
-Next, deploy your code to obtain the `Web App URL`. Not sure how? Watch this quick guide:
-
-> [![GET WEB APP URL](https://img.youtube.com/vi/55Lb_COLR5U/maxresdefault.jpg)](https://youtu.be/55Lb_COLR5U)
+Next, deploy your code to obtain the `Web App URL`.
 
 After deploying your code and securing your `Web App URL`, execute the following:
 
