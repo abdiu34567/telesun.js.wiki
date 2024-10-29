@@ -21,12 +21,12 @@
   - [Message Manager](https://github.com/abdiu34567/telesun.js/wiki/Message-Manager)
 ---
 - Session:
-- [Temporary Session Manager](https://github.com/abdiu34567/telesun.js/wiki/Temporary-Session-Manager)
-- [Permanent Session Manager](https://github.com/abdiu34567/telesun.js/wiki/Permanent-Session-Manager)
+  - [Temporary Session Manager](https://github.com/abdiu34567/telesun.js/wiki/Temporary-Session-Manager)
+  - [Permanent Session Manager](https://github.com/abdiu34567/telesun.js/wiki/Permanent-Session-Manager)
 ---
 - Cache:
-- [Permanent Cache Manager](https://github.com/abdiu34567/telesun.js/wiki/Permanent-Cache-Manager)
-- [Temporary Cache Manager](https://github.com/abdiu34567/telesun.js/wiki/Temporary-Cache-Manager)
+  - [Permanent Cache Manager](https://github.com/abdiu34567/telesun.js/wiki/Permanent-Cache-Manager)
+  - [Temporary Cache Manager](https://github.com/abdiu34567/telesun.js/wiki/Temporary-Cache-Manager)
 ---
 - Mail:
   - [Email Manager](https://github.com/abdiu34567/telesun.js/wiki/Email-Manager)
