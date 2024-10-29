@@ -1,80 +1,65 @@
-The `TemporaryCacheManager` is designed to facilitate short-term data storage, making it easier to manage temporary state or information specific to user interactions. This can be particularly useful for scenarios like conversation states, caching results from API calls for a short duration, or temporarily storing user preferences during a bot session.
+### Temporary Cache Manager
 
-#### Usage Examples
+The `TemporaryCacheManager` provides a simple way to store and retrieve short-lived data in your Telesun bot, perfect for handling temporary values or settings without requiring a database. Here’s a setup example and a summary of the main methods.
 
-Before diving into the methods, here's how you might initialize your bot and use the `TemporaryCacheManager`:
+#### Example Setup with Telesun and `tCache` Access
 
 ```javascript
 const telesun = new Telesun.config({
-      telegram: '7172550832:AAEmr****w',
-      tmemory: CacheService.getScriptCache()
-    });
-                
+  telegram: "YOUR_TELEGRAM_TOKEN",
+  tmemory: CacheService.getScriptCache(),
+});
 
 telesun.on("message", (ctx) => {
-  const value = ctx.tCache.getValue("someKey"); // Attempt to retrieve a value
-  if (value) {
-    ctx.reply(`Cached value: ${value}`);
-  } else {
-    ctx.reply("No cached value found.");
-  }
+  ctx.tCache.setValue("status", "active");
 });
 ```
 
-#### Methods Overview
+### Key Methods in TemporaryCacheManager
 
-Here's an overview of the methods provided by the `TemporaryCacheManager`:
+1. **`getValue(key)`**
 
-- **`getValue(key)`**: Retrieves a value from the cache using a specific key.
-- **`setValue(key, value, time)`**: Sets a value in the cache with a specified expiration time.
-- **`getValues(arrayOfKeys)`**: Retrieves multiple values from the cache using an array of keys.
-- **`setValues(objectOfKeyValuePairs, time)`**: Sets multiple values in the cache with the same expiration time using an object containing key-value pairs.
-- **`removeValue(key)`**: Removes a specific key-value pair from the cache.
-- **`removeValues(arrayOfKeys)`**: Removes multiple key-value pairs from the cache based on an array of keys.
+   - **Purpose**: Retrieve a value from the temporary cache.
+   - **Example**:
+     ```javascript
+     const someValue = ctx.tCache.getValue("someKey");
+     ```
 
-##### Additional Usage Examples
+2. **`setValue(key, value, time)`**
 
-**Setting a Cache Value:**
+   - **Purpose**: Store a key-value pair in the cache, with an optional expiration time (default is 10 minutes).
+   - **Example**:
+     ```javascript
+     ctx.tCache.setValue("status", "active", 300); // Store for 5 minutes
+     ```
 
-```javascript
-telesun.on("message", (ctx) => {
-  ctx.tCache.setValue("userGreeting", "Hello there!", 300); // Cache value for 5 minutes
-  ctx.reply("Your greeting is cached.");
-});
-```
+3. **`getValues(arrayOfKeys)`**
 
-**Retrieving Multiple Cache Values:**
+   - **Purpose**: Retrieve multiple values from the cache using an array of keys.
+   - **Example**:
+     ```javascript
+     const values = ctx.tCache.getValues(["key1", "key2"]);
+     ```
 
-```javascript
-telesun.on("command", (ctx) => {
-  const keys = ["userGreeting", "lastCommand"];
-  const values = ctx.tCache.getValues(keys);
-  ctx.reply(`Cached Values: ${JSON.stringify(values)}`);
-});
-```
+4. **`setValues(objectOfKeyValuePairs, time)`**
 
-**Setting Multiple Cache Values:**
+   - **Purpose**: Store multiple key-value pairs in the cache with an optional expiration time.
+   - **Example**:
+     ```javascript
+     ctx.tCache.setValues({ page: 1, filter: "new" });
+     ```
 
-```javascript
-telesun.on("setup", (ctx) => {
-  const keyValuePairs = {
-    userGreeting: "Welcome!",
-    lastInteraction: new Date().toISOString()
-  };
-  ctx.tCache.setValues(keyValuePairs, 600); // Cache values for 10 minutes
-  ctx.reply("Your settings have been cached.");
-});
-```
+5. **`removeValue(key)`**
 
-**Removing a Cache Value:**
+   - **Purpose**: Remove a specific key and its value from the cache.
+   - **Example**:
+     ```javascript
+     ctx.tCache.removeValue("status");
+     ```
 
-```javascript
-telesun.on("logout", (ctx) => {
-  ctx.tCache.removeValue("userSession");
-  ctx.reply("Your session has been cleared from the cache.");
-});
-```
-
-#### Summary
-
-The `TemporaryCacheManager` provides a convenient and efficient way to handle temporary data storage directly within your Telesun bot application, tailored for Google Apps Script environments. By leveraging these caching capabilities, developers can create more dynamic and responsive bot interactions without the need for complex database integrations or persistent storage solutions.
+6. **`removeValues(arrayOfKeys)`**
+   - **Purpose**: Remove multiple keys and their values from the cache.
+   - **Example**:
+     ```javascript
+     ctx.tCache.removeValues(["key1", "key2"]);
+     ```
