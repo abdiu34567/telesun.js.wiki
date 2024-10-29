@@ -1,112 +1,66 @@
-The `PermanentSessionManager` is designed to handle session data for users interacting with a Telegram bot. This data is stored persistently, so it can be accessed across different sessions and bot restarts, enabling a personalized user experience.
+### Permanent Session Manager
 
-#### Example Usage
+The `PermanentSessionManager` in Telesun helps store and retrieve user-specific data for each bot session. Below are the main methods and examples of how to use them.
 
-First, connect your bot using the bot token:
+#### Example of Setting Up Telesun with `pSession` Access
 
 ```javascript
 const telesun = new Telesun.config({
-      telegram: '7172550832:AA*****sLAVw',
-      pmemory: PropertiesService.getScriptProperties(),
-    });
-```
+  telegram: "YOUR_TELEGRAM_TOKEN",
+  pmemory: PropertiesService.getScriptProperties(),
+});
 
-Then, interact with the session in your message handler:
-
-```javascript
-bot.on("message", (ctx) => {
-    //usage permanent session
-    ctx.pSession.setValue('id', '2232')
+telesun.on("message", (ctx) => {
+  // Store user session data
+  ctx.pSession.setValue("id", "2232");
 });
 ```
 
-#### Methods Overview
+### Key Methods in PermanentSessionManager
 
-- `getSession()`: Retrieves the current session object for the user.
-- `getValue(key)`: Retrieves a specific value from the session using its key.
-- `setValue(key, value)`: Sets a specific value in the session.
-- `setValues(keyObj)`: Sets multiple session values based on the provided object.
-- `removeValue(key)`: Removes a specific value from the session.
-- `delete()`: Deletes the entire session for the user.
+1. **`getSession()`**
 
-##### `getSession`
+   - **Purpose**: Retrieve the current session data for a user.
+   - **Example**:
+     ```javascript
+     const sessionData = ctx.pSession.getSession();
+     ```
 
-**Usage:**
+2. **`getValue(key)`**
 
-Retrieve the current session object, which contains all session data for the user.
+   - **Purpose**: Retrieve a specific value from the user's session.
+   - **Example**:
+     ```javascript
+     const userId = ctx.pSession.getValue("id");
+     ```
 
-```javascript
-bot.on("message", (ctx) => {
-   const session = ctx.pSession.getSession();
-   // Use the session data here
-});
-```
+3. **`setValue(key, value)`**
 
-##### `getValue(key)`
+   - **Purpose**: Store a key-value pair in the user’s session.
+   - **Example**:
+     ```javascript
+     ctx.pSession.setValue("favoriteColor", "blue");
+     ```
 
-**Usage:**
+4. **`setValues(objectOfKeyValuePairs)`**
 
-Retrieve a specific value from the user's session.
+   - **Purpose**: Store multiple key-value pairs in the user’s session.
+   - **Example**:
+     ```javascript
+     ctx.pSession.setValues({ age: 25, location: "New York" });
+     ```
 
-```javascript
-bot.on("message", (ctx) => {
-   const favoriteColor = ctx.pSession.getValue("favoriteColor");
-   ctx.reply(`Your favorite color is ${favoriteColor}`);
-});
-```
+5. **`removeValue(key)`**
 
-##### `setValue(key, value)`
+   - **Purpose**: Remove a specific key from the user’s session.
+   - **Example**:
+     ```javascript
+     ctx.pSession.removeValue("favoriteColor");
+     ```
 
-**Usage:**
-
-Set a specific session value.
-
-```javascript
-bot.on("message", (ctx) => {
-   ctx.pSession.setValue("favoriteColor", "blue");
-   ctx.reply("Your favorite color has been set to blue.");
-});
-```
-
-##### `setValues(keyObj)`
-
-**Usage:**
-
-Set multiple session values at once.
-
-```javascript
-bot.on("message", (ctx) => {
-   ctx.pSession.setValues({ favoriteColor: "blue", age: 30 });
-   ctx.reply("Your favorite color and age have been updated.");
-});
-```
-
-##### `removeValue(key)`
-
-**Usage:**
-
-Remove a specific value from the session.
-
-```javascript
-bot.on("message", (ctx) => {
-   ctx.pSession.removeValue("favoriteColor");
-   ctx.reply("Your favorite color has been removed from your session.");
-});
-```
-
-##### `delete`
-
-**Usage:**
-
-Delete the entire session for the user.
-
-```javascript
-bot.on("message", (ctx) => {
-   ctx.pSession.delete();
-   ctx.reply("Your session has been deleted.");
-});
-```
-
-#### Summary
-
-The `PermanentSessionManager` provides essential functionality for managing session data in a Telegram bot, especially useful for creating personalized and stateful interactions within bots. By leveraging this class, developers can easily store, access, and manage user-specific data across bot sessions, enhancing the user experience.
+6. **`delete()`**
+   - **Purpose**: Clear all session data for the current user.
+   - **Example**:
+     ```javascript
+     ctx.pSession.delete();
+     ```
