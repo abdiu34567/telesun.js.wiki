@@ -16,36 +16,46 @@ A Telegram bot is a program that offers functions and automations that Telegram 
 
 Telesun is a library that makes it simple for you to develop your own Telegram bots using JavaScript and [Apps Script](https://developers.google.com/apps-script)
 
+## Why Choose Telesun?
+
+Telesun is a powerful, user-friendly library designed to make Telegram bot development on Google Apps Script straightforward and accessible for developers at any level. Here’s why Telesun stands out:
+
+### Key Benefits
+
+**🚀 Easy & Free Deployment**
+
+- Instantly deploy bots on Google Cloud without any hosting costs, making it simple and affordable.
+
+**📊 Google Sheets as a Database**
+
+- Utilize Google Sheets as a real-time, fully integrated database for your bot’s data storage.
+
+**💻 Built for JavaScript Developers**
+
+- No need for complex programming languages. Telesun uses basic JavaScript, allowing you to focus on bot logic.
+
+**🔗 Smooth Google Ecosystem Integration**
+
+- Access and interact with YouTube, Drive, Gmail, and more directly within Telesun.
+
+**🌐 Full Telegram Bot API Support**
+
+- Enjoy the latest Telegram Bot API features with a library that supports quick updates and customizations.
+
+**💡 Simple Yet Powerful**
+
+- Telesun’s design is straightforward yet allows you to handle everything from message handling to inline queries effortlessly.
+
 ### Features
 
 - Full [Telegram Bot API 7.0](https://core.telegram.org/bots/api) support
 - Simpler 🌟
 - easier working across Google products like `Youtube`, `Drive`, `Gmail...`
 - per click `Deployment` on google cloud
-- `Real-Time Database` (Google sheet) already integrated
 - Develop `100+` of your Bots
-- `Basic Javascript` is enough
 - Fully `Typed` Support for `Autocompletion`
 - `DevHook`
 - `Long Polling` Support
-
----
-
-## Setting Up &amp; Getting Started With Apps Script
-
-[![Getting Started With Apps Script](https://img.youtube.com/vi/3XsWZIAZd6g/maxresdefault.jpg)](https://www.youtube.com/watch?v=3XsWZIAZd6g)
-
----
-
-## CREATE TELEGRAM BOT USING BOT FATHER
-
-[![CREATE TELEGRAM BOT USING BOT FATHER](https://img.youtube.com/vi/wu-x8Q3-6a4/maxresdefault.jpg)](https://youtu.be/wu-x8Q3-6a4)
-
----
-
-## ADD TELESUN LIBRARY
-
-[![ADD TELESUN LIBRARY](https://img.youtube.com/vi/RUf4DWm8ihM/maxresdefault.jpg)](https://youtu.be/RUf4DWm8ihM)
 
 ---
 
@@ -53,9 +63,9 @@ Telesun is a library that makes it simple for you to develop your own Telegram b
 
 ```js
 function initializeTelesunBot() {
-  const telesun = new Telesun.config({
-      telegram: '7172550********sLAVw'
-    });
+  const telesun = new Telesun({
+    telegram: "7172550********sLAVw",
+  });
 
   // Default handler for any incoming messages.
   telesun.use((ctx) => ctx.reply("Welcome to our service!"));
@@ -83,12 +93,12 @@ function initializeTelesunBot() {
 ```js
 function demonstrateAdvancedFeatures() {
   // Advanced setup with spreadsheet connection and memory services.
-const telesun = new Telesun.config({
-      telegram: '7172***********w',
-      spreadSheetId: "1CWOW*************Xkvhw",
-      pmemory: PropertiesService.getScriptProperties(),
-      tmemory: CacheService.getScriptCache()
-    });
+  const telesun = new Telesun({
+    telegram: "7172***********w",
+    spreadSheetId: "1CWOW*************Xkvhw",
+    pmemory: PropertiesService.getScriptProperties(),
+    tmemory: CacheService.getScriptCache(),
+  });
 
   telesun.on("message", (ctx) => {
     // Handling message updates.
@@ -119,7 +129,7 @@ For additional bot examples see [examples](https://github.com/abdiu34567/telesun
 
 - **[Telegram Group](https://t.me/telesunjs)**
 - **[GitHub Discussions](https://github.com/abdiu34567/telesn.js/discussions)**
-- **[Documentation](https://github.com/abdiu34567/telesun.js/wiki)**
+- **[Documentation](https://telesun-doc.vercel.app/)**
 
 <br>
 
@@ -172,9 +182,9 @@ create a function, name it anything you like, but for production purposes, the f
 ```js
 function doPost() {
   // Bot initialization with your token.
-  const telesun = new Telesun.config({
-      telegram: '7172550********sLAVw'
-    });
+  const telesun = new Telesun({
+    telegram: "7172550********sLAVw",
+  });
 
   // handles inline_query updates.
   telesun
@@ -236,9 +246,9 @@ function formatGifsForInlineQuery(gifs) {
 ```js
 function doPost() {
   // Initialize the bot with your token.
-  const telesun = new Telesun.config({
-      telegram: '7172550********sLAVw'
-    });
+  const telesun = new Telesun({
+    telegram: "7172550********sLAVw",
+  });
 
   // Handle inline_query updates.
   telesun
@@ -256,7 +266,7 @@ function doPost() {
       // Reply to the inline query with the fetched results and set the next offset.
       const nextOffset = offset + limit;
 
-      ctx.answerInlineQuery(inline_query.id, results,{
+      ctx.answerInlineQuery(inline_query.id, results, {
         next_offset: nextOffset.toString(),
       });
     })
@@ -271,9 +281,9 @@ Integrate the parameter `e` into both `doPost(e)` and `handleWebhook(e)` to elev
 ```js
 function doPost(e) {
   // Initialize the bot with your token.
-  const telesun = new Telesun.config({
-      telegram: '7172550********sLAVw'
-    });
+  const telesun = new Telesun({
+    telegram: "7172550********sLAVw",
+  });
 
   // Handle inline_query updates.
   telesun
@@ -316,7 +326,7 @@ After deploying your code and securing your `Web App URL`, execute the following
 
 ```js
 function SetWebhook() {
-  const telesun = new Telesun.config({ telegram: <your-bot-token> });
+  const telesun = new Telesun({ telegram: <your-bot-token> });
   telesun.setWebhook({ URL: <your-webhook-url> });
 }
 ```
