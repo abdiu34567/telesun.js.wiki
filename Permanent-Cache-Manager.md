@@ -1,4 +1,4 @@
-### Permanent Cache Manager Overview
+### Permanent Cache Manager
 
 The `PermanentCacheManager` in Telesun is used for storing and retrieving data with Google Apps Script’s `PropertiesService`. Here’s a quick guide to the main methods available:
 
