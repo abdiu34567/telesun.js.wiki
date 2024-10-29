@@ -1,85 +1,66 @@
-The `Permanent Cache Manager` facilitates seamless interaction with Google Apps Script's Cache Service, providing methods to get, set, and remove values in a persistent manner.
+### Permanent Cache Manager Overview
 
-#### Example Usage
+The `PermanentCacheManager` in Telesun is used for storing and retrieving data with Google Apps Script’s `PropertiesService`. Here’s a quick guide to the main methods available:
 
-Here's how you might initialize your bot and use the `PermanentCacheManager` within an event listener:
+#### Example of Setting Up Telesun with `pCache` Access
 
 ```javascript
 const telesun = new Telesun.config({
-      telegram: '7172550832:AAEmrW******1s1P-GsLAVw',
-      pmemory: PropertiesService.getScriptProperties(),
-    });
+  telegram: "YOUR_TELEGRAM_TOKEN",
+  pmemory: PropertiesService.getScriptProperties(),
+});
 
 telesun.on("message", (ctx) => {
-   const welcomeMessage = ctx.pCache.getValue('welcomeMessage');
-   ctx.reply(welcomeMessage);
+  const welcomeMessage = ctx.pCache.getValue("welcomeMessage");
+  ctx.reply(welcomeMessage);
 });
 ```
 
-#### Methods Overview
+### Key Methods in PermanentCacheManager
 
-The `PermanentCacheManager` includes several methods for interacting with the cache:
+1. **`getValue(key)`**
 
-- `getValue(key)`: Retrieves a value from the cache using its key.
-- `getCache()`: Retrieves all key-value pairs stored in the permanent cache.
-- `setValue(key, value)`: Stores a value in the cache under the specified key.
-- `setValues(objectOfKeyValuePairs)`: Stores multiple key-value pairs in the cache at once.
-- `removeValue(key)`: Removes a specific key-value pair from the cache.
-- `delete()`: Clears all data stored in the permanent cache.
+   - **Purpose**: Retrieve a value based on a key from memory.
+   - **Example**:
+     ```javascript
+     const value = ctx.pCache.getValue("someKey");
+     ```
 
-#### Detailed Method Usage
+2. **`getCache()`**
 
-##### `getValue`
+   - **Purpose**: Retrieve all stored properties.
+   - **Example**:
+     ```javascript
+     const allData = ctx.pCache.getCache();
+     ```
 
-**Parameters:**
-- `key`: The key for the cache value to retrieve.
+3. **`setValue(key, value)`**
 
-**Example:**
+   - **Purpose**: Store a single key-value pair.
+   - **Example**:
+     ```javascript
+     ctx.pCache.setValue("newKey", "newValue");
+     ```
 
-```javascript
-let userSettings = ctx.pCache.getValue('userSettings');
-if (!userSettings) {
-  // Default settings or prompt user for settings
-}
-```
+4. **`setValues(objectOfKeyValuePairs)`**
 
-##### `setValue`
+   - **Purpose**: Store multiple key-value pairs.
+   - **Example**:
+     ```javascript
+     ctx.pCache.setValues({ key1: "value1", key2: "value2" });
+     ```
 
-**Parameters:**
-- `key`: The key under which to store the value.
-- `value`: The value to store in the cache.
+5. **`removeValue(key)`**
 
-**Example:**
+   - **Purpose**: Remove a specific key from memory.
+   - **Example**:
+     ```javascript
+     ctx.pCache.removeValue("keyToRemove");
+     ```
 
-```javascript
-ctx.pCache.setValue('userSettings', JSON.stringify({ theme: 'dark', notifications: true }));
-```
-
-##### `setValues`
-
-**Parameters:**
-- `objectOfKeyValuePairs`: An object containing keys and values to store in the cache.
-
-**Example:**
-
-```javascript
-ctx.pCache.setValues({
-  userSettings: JSON.stringify({ theme: 'dark', notifications: true }),
-  lastVisited: new Date().toISOString()
-});
-```
-
-##### `removeValue`
-
-**Parameters:**
-- `key`: The key of the cache value to remove.
-
-**Example:**
-
-```javascript
-ctx.pCache.removeValue('lastVisited');
-```
-
-#### Summary
-
-The `PermanentCacheManager` is an essential tool for developers working with Telegram bots on the Google Apps Script platform, providing a robust and flexible way to manage persistent data storage. Its suite of methods enables bots to remember information about users, sessions, or any other data that needs to be retained over time, thus enhancing the overall user experience and functionality of the bot.
+6. **`delete()`**
+   - **Purpose**: Clear all stored data.
+   - **Example**:
+     ```javascript
+     ctx.pCache.delete();
+     ```
