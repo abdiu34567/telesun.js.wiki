@@ -50,7 +50,6 @@ Telesun is a powerful, user-friendly library designed to make Telegram bot devel
 
 - Full [Telegram Bot API 7.0](https://core.telegram.org/bots/api) support
 - Simpler 🌟
-- easier working across Google products like `Youtube`, `Drive`, `Gmail...`
 - per click `Deployment` on google cloud
 - Develop `100+` of your Bots
 - Fully `Typed` Support for `Autocompletion`
