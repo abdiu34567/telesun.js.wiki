@@ -1,5 +1,5 @@
 - [Telesun](https://github.com/abdiu34567/telesun.js/wiki/Home)
-- [Telesun Template](https://github.com/abdiu34567/telesun.js/wiki/Getting-Started-with-the-Telesun-Ready-Template)
+- [**Telesun Template**](https://github.com/abdiu34567/telesun.js/wiki/Getting-Started-with-the-Telesun-Ready-Template)
 - [Import Telesun](https://github.com/abdiu34567/telesun.js/wiki/Import-Telesun)
 - [Telesun-Handlers](https://github.com/abdiu34567/telesun.js/wiki/Telesun-Handlers)
 - [Context Object](https://github.com/abdiu34567/telesun.js/wiki/Context-Object)
