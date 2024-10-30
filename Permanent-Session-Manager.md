@@ -5,7 +5,7 @@ The `PermanentSessionManager` in Telesun helps store and retrieve user-specific 
 #### Example of Setting Up Telesun with `pSession` Access
 
 ```javascript
-const telesun = new Telesun.config({
+const telesun = new Telesun({
   telegram: "YOUR_TELEGRAM_TOKEN",
   pmemory: PropertiesService.getScriptProperties(),
 });
