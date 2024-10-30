@@ -13,13 +13,13 @@ First, access the template by visiting the provided link. This will take you to 
 
 ### Google Sheet + Template
 
-- > open Template
-- > Go to `File` (Top, left side)
-- > Click on `Make a copy`
+1. Open Template
+2. Go to `File` (Top, left side)
+3. Click on `Make a copy`
 
 ![Make a Copy](https://github.com/abdiu34567/telesun.js/blob/V2-beta/asset/TSN%20DB%20Template1.png)
 
-## Step 3: again, click on `Make a copy`
+4. again, click on `Make a copy`
 
 ![Make a Copy](https://github.com/abdiu34567/telesun.js/blob/V2-beta/asset/TSN%20DB%20Template2.png)
 
@@ -28,16 +28,13 @@ First, access the template by visiting the provided link. This will take you to 
 
 ---
 
-<br>
-<br>
-
-## Only Telesun Template
+### Only Telesun Template
 
 Once the template page is open, click on the `Overview` tab from the sidebar to view the details of the template.
 
 ![Overview Step](https://github.com/abdiu34567/telesun.js/blob/V2-beta/asset/step1.png)
 
-## Step 3: Copy the Template
+#### Copy the Template
 
 With the overview open, you'll see a `copy` icon near the top of the page. Click on this icon to create a copy of the template.
 
