@@ -5,7 +5,7 @@ The `PermanentCacheManager` in Telesun is used for storing and retrieving data w
 #### Example of Setting Up Telesun with `pCache` Access
 
 ```javascript
-const telesun = new Telesun.config({
+const telesun = new Telesun({
   telegram: "YOUR_TELEGRAM_TOKEN",
   pmemory: PropertiesService.getScriptProperties(),
 });
