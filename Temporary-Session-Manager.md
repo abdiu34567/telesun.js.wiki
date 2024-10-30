@@ -5,7 +5,7 @@ The `TemporarySessionManager` is used to handle short-lived session data stored 
 #### Example of Setting Up Telesun with `tSession` Access
 
 ```javascript
-const telesun = new Telesun.config({
+const telesun = new Telesun({
   telegram: "YOUR_TELEGRAM_TOKEN",
   tmemory: CacheService.getScriptCache(),
 });
