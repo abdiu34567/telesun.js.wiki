@@ -8,8 +8,8 @@ To get started, connect your bot to Telesun and specify the Google Sheet ID (if 
 
 ```javascript
 const telesun = new Telesun({
-  telegram: 'YOUR_BOT_TOKEN',
-  spreadSheetId: 'YOUR_SHEET_ID',
+  telegram: "YOUR_BOT_TOKEN",
+  spreadSheetId: "YOUR_SHEET_ID",
 });
 
 telesun.on("message", (ctx) => {
@@ -24,33 +24,40 @@ Replace `YOUR_BOT_TOKEN` and `YOUR_SHEET_ID` with your actual bot token and shee
 Here’s a breakdown of key operations you can perform on your sheet:
 
 #### Adding and Managing Data
+
 - **`appendRow(dataArray)`**: Adds a new row at the bottom of the sheet.
 - **`clear()`**: Clears all data from the sheet.
 - **`clearByRange(row, col, numCol, numRow)`**: Clears data in a specific range.
 - **`clearValue(row, col)`**: Clears a single cell.
 
 #### Searching Data
+
 - **`findOne(query)`**: Finds the first cell that matches the query.
 - **`findAll(query)`**: Finds all cells that match the query.
 
 #### Deleting Rows and Columns
+
 - **`deleteRow(rowNum)`** / **`deleteRows(rowIndex, howMany)`**: Deletes rows.
 - **`deleteColumn(colNum)`** / **`deleteColumns(colIndex, howMany)`**: Deletes columns.
 
 #### Getting Data
+
 - **`getSheetData()`**: Returns all data as a 2D array.
 - **`getLastColumn()`**: Gets the last column with data.
 - **`getLastRow()`**: Gets the last row with data.
 
 #### Inserting Rows and Columns
+
 - **`insertRowAfter(rowNum)`** / **`insertRowBefore(rowNum)`**: Adds rows at specific positions.
 - **`insertColumnAfter(colNum)`** / **`insertColumnBefore(colNum)`**: Adds columns at specific positions.
 
 #### Moving Content
+
 - **`moveColumns(range, destinationIndex)`**: Moves a column range.
 - **`moveRows(range, destinationIndex)`**: Moves a row range.
 
 #### Sorting and Naming
+
 - **`sortByColumn(columnPosition, ascending)`**: Sorts the sheet by a column.
 - **`setName(name)`**: Renames the sheet.
 
@@ -79,7 +86,7 @@ ctx.sheet("Sheet1").sortByColumn(1, true); // Sorts by the first column in ascen
 
 ```javascript
 const results = ctx.sheet("Sheet1").findAll("search term");
-results.forEach(cell => {
+results.forEach((cell) => {
   // Process each matched cell here
 });
 ```
