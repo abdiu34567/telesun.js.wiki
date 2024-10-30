@@ -1,248 +1,199 @@
-The Context Object (often referred to as `ctx` within code examples) is a central part of the bot framework, providing a wide array of methods for interacting with the bot API, managing messages, queries, games, payments, chats, stickers, and more. It encapsulates the current state and context in which the bot operates, allowing for responsive and dynamic interactions with users.
+## Telesun Context Object
 
-## Usage Example
+The Context Object (`ctx`) is at the core of Telesun’s framework, allowing you to manage interactions with users, handle messages, and perform operations across Google Sheets, session management, and the Telegram API. Here’s a simplified guide to help you get started.
+
+### Quick Start Example
 
 ```javascript
-bot.on("message", (ctx) => {
+telesun.on("message", (ctx) => {
   ctx.reply("Welcome to the bot!");
 });
 ```
 
-## Available Methods
+---
 
-The Context Object offers a comprehensive suite of methods categorized by their purpose and functionality:
+### Key Functional Categories
 
-### Update Management
-- update
-- messageUpdate
-- editedMessageUpdate
-- channelPostUpdate
-- editedChannelPostUpdate
-- inlineQueryUpdate
-- chosenInlineResultUpdate
-- callbackQueryUpdate
-- shippingQueryUpdate
-- preCheckoutQueryUpdate
-- pollUpdate
-- pollAnswerUpdate
-- myChatMemberUpdate
-- chatMemberUpdate
-- chatJoinRequestUpdate
-- messageReactionUpdate
-- messageReactionCountUpdate
-- chatBoostUpdate
-- removedChatBoostUpdate
-- updateType
-- chat
-- from
-- message
-- chatId
-- userId
-- messageId
+#### 1. **Update Management**
 
-### Callback Query Management
-- answerCallbackQuery
+Handle various update types from Telegram:
 
-### Inline Query Management
-- answerInlineQuery
-- answerWebAppQuery
+```javascript
+telesun.on("message", (ctx) => {
+  const message = ctx.message; // Accesses the current message
+  ctx.reply(`Received message: ${message.text}`);
+});
+```
 
-### Bot Information Management
-- getWebhookInfo
-- deleteMyCommands
-- setMyCommands
-- getMyCommands
-- setMyName
-- getMyName
-- setMyDescription
-- getMyDescription
-- setMyShortDescription
-- getMyShortDescription
-- setMyDefaultAdministratorRights
-- getMyDefaultAdministratorRights
-- getMe
-- logOut
-- close
+- **Update Types**: `ctx.update`, `ctx.chat`, `ctx.userId`, etc.
 
-### Sticker Management
-- sendSticker
-- getStickerSet
-- getCustomEmojiStickers
-- uploadStickerFile
-- createNewStickerSet
-- addStickerToSet
-- setStickerPositionInSet
-- deleteStickerFromSet
-- setStickerEmojiList
-- setStickerKeywords
-- setStickerMaskPosition
-- setStickerSetTitle
-- setStickerSetThumbnail
-- setCustomEmojiStickerSetThumbnail
-- deleteStickerSet
+#### 2. **Callback Queries**
 
-### Forum Management
-- getForumTopicIconStickers
-- createForumTopic
-- editForumTopic
-- closeForumTopic
-- reopenForumTopic
-- deleteForumTopic
-- unpinAllForumTopicMessages
-- editGeneralForumTopic
-- closeGeneralForumTopic
-- reopenGeneralForumTopic
-- hideGeneralForumTopic
-- unhideGeneralForumTopic
-- unpinAllGeneralForumTopicMessages
+For handling interactive callback buttons:
 
-### File Management
-- getUserProfilePhotos
-- getFile
+```javascript
+telesun.on("callback_query", (ctx) => {
+  ctx.answerCallbackQuery("Button clicked!");
+});
+```
 
-### Game Management
-- sendGame
-- setGameScore
-- getGameHighScores
+#### 3. **Inline Queries**
 
-### Payement Management
-- sendInvoice
-- createInvoiceLink
-- answerShippingQuery
-- answerPreCheckoutQuery
+To handle search-like queries:
 
-### Chat Management
-- banChatMember
-- unbanChatMember
-- restrictChatMember
-- promoteChatMember
-- setChatAdministratorCustomTitle
-- banChatSenderChat
-- unbanChatSenderChat
-- setChatPermissions
-- exportChatInviteLink
-- createChatInviteLink
-- editChatInviteLink
-- revokeChatInviteLink
-- approveChatJoinRequest
-- declineChatJoinRequest
-- setChatPhoto
-- deleteChatPhoto
-- setChatTitle
-- setChatDescription
-- pinChatMessage
-- unpinChatMessage
-- unpinAllChatMessages
-- leaveChat
-- getChat
-- getChatAdministrators
-- getChatMemberCount
-- getChatMember
-- setChatStickerSet
-- deleteChatStickerSet
-- setChatMenuButton
-- getChatMenuButton
-- getUserChatBoosts
+```javascript
+telesun.on("inline_query", (ctx) => {
+  ctx.answerInlineQuery(ctx.inlineQuery.id, []);
+});
+```
 
-### Message Management
-- reply
-- replyWithHtml
-- replyWithMarkdown
-- replyWithPhoto
-- replyWithChatAction
-- replyWithEditedMessage
-- sendMessage
-- forwardMessage
-- forwardMessages
-- copyMessage
-- copyMessages
-- sendPhoto
-- sendAudio
-- sendDocument
-- sendVideo
-- sendAnimation
-- sendVoice
-- sendVideoNote
-- sendMediaGroup
-- sendLocation
-- sendVenue
-- sendContact
-- sendPoll
-- stopPoll
-- sendDice
-- sendChatAction
-- setMessageReaction
-- deleteMessage
-- deleteMessages
-- editMessageText
-- editMessageCaption
-- editMessageMedia
-- editMessageReplyMarkup
-- stopMessageLiveLocation
-- editMessageLiveLocation
+#### 4. **Bot Information**
 
-## Sheet Management
-- appendRow
-- clear
-- clearByRange
-- clearValue
-- findOne
-- findAll
-- deleteColumn
-- deleteColumns
-- deleteRow
-- deleteRows
-- getSheetData
-- getLastColumn
-- getLastRow
-- insertColumnAfter
-- insertColumnBefore
-- insertColumns
-- insertColumnsAfter
-- insertColumnsBefore
-- insertRowAfter
-- insertRowBefore
-- insertRows
-- insertRowsAfter
-- insertRowsBefore
-- moveColumns
-- moveRows
-- setName
-- sortByColumn
-- saveOne
-- saveMany
-- getValue
-- getValues
+Manage and retrieve bot details:
 
-## Temporary Session Management
-- getTSession
-- getTSessionValue
-- setTSessionValue
-- setTSessionValues
-- removeTSessionValue
-- deleteTSession
+```javascript
+ctx.getMyCommands(); // Retrieves the bot's set commands
+```
 
-## Permanent Session Management
-- getPSession
-- getPSessionValue
-- setPSessionValue
-- setPSessionValues
-- removePSessionValue
-- deletePSession
+#### 5. **Sticker Management**
 
-## Cache Management (Permanent and Temporary)
-- getPCacheValue
-- getPCache
-- setPCacheValue
-- setPCacheValues
-- removePCacheValue
-- deletePCache
-- getTCacheValue
-- setTCacheValue
-- getTCacheValues
-- setTCacheValues
-- removeTCacheValue
-- removeTCacheValues
+Send and manage stickers:
 
-## Note
-This list provides a quick overview of the available methods within the Context Object for interacting with various aspects of the bot framework and Telegram API. For detailed usage, parameters, and examples, refer to the specific method documentation within the bot framework's documentation resources.
+```javascript
+ctx.sendSticker("<sticker_id>");
+```
+
+#### 6. **Forum Management**
+
+Control forum-related actions, useful for groups:
+
+```javascript
+ctx.createForumTopic("Discussion");
+```
+
+#### 7. **File Management**
+
+Retrieve files and user profile photos:
+
+```javascript
+ctx.getUserProfilePhotos(ctx.userId);
+```
+
+#### 8. **Game Management**
+
+Create and manage games within Telegram:
+
+```javascript
+ctx.sendGame("<game_short_name>");
+```
+
+#### 9. **Payments**
+
+Create invoices and manage payments:
+
+```javascript
+ctx.sendInvoice(
+  "<chat_id>",
+  "Product Name",
+  "Description",
+  "Payload",
+  "<provider_token>",
+  "<currency>",
+  "<prices>"
+);
+```
+
+#### 10. **Chat Management**
+
+Handle chat settings, permissions, and invitations:
+
+```javascript
+ctx.setChatTitle("New Chat Title");
+```
+
+#### 11. **Message Management**
+
+Send, edit, and delete messages with ease:
+
+```javascript
+ctx.sendMessage("Hello, world!");
+ctx.replyWithPhoto("<photo_url>");
+ctx.deleteMessage(ctx.messageId);
+```
+
+---
+
+### Google Sheets as a Database
+
+Easily integrate Google Sheets as a backend database for your bot:
+
+```javascript
+const sheet = ctx.sheet("Sheet1");
+sheet.appendRow(["User1", "Action1"]);
+```
+
+**Common Sheet Methods:**
+
+- **appendRow**: Add new data to the sheet.
+- **clear**: Remove all data from the sheet.
+- **findOne**: Search for a specific entry.
+
+---
+
+### Session Management
+
+#### Temporary Session
+
+Store short-lived data using temporary sessions:
+
+```javascript
+ctx.tSession.setValue("tempKey", "tempValue");
+```
+
+#### Permanent Session
+
+For data that needs to persist longer:
+
+```javascript
+ctx.pSession.setValue("permKey", "permValue");
+```
+
+---
+
+### Cache Management
+
+Temporary and permanent caches for quick-access data:
+
+```javascript
+// Temporary cache
+ctx.tCache.setValue("cacheKey", "cacheValue");
+
+// Permanent cache
+ctx.pCache.setValue("permCacheKey", "permCacheValue");
+```
+
+---
+
+### Additional Example
+
+Here’s a simple bot setup that uses some of the core methods to manage messages and sessions:
+
+```javascript
+const telesun = new Telesun({
+  telegram: "<your_bot_token>",
+  tmemory: CacheService.getScriptCache(),
+  pmemory: PropertiesService.getScriptProperties(),
+});
+
+telesun.on("message", (ctx) => {
+  // Greet the user
+  ctx.reply("Welcome! How can I assist you today?");
+
+  // Set a temporary session value
+  ctx.tSession.setValue("lastMessage", ctx.message.text);
+
+  // Access Google Sheets
+  const sheet = ctx.sheet("UserLogs");
+  sheet.appendRow([ctx.userId, ctx.message.text]);
+});
+```
