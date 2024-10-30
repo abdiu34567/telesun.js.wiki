@@ -1,103 +1,92 @@
-The `BotInfoManager` class is crucial for managing the bot's information and settings, including webhook configurations, commands, and bot descriptions.
+The `BotInfoManager` class helps you manage your bot’s settings and information, such as webhooks, commands, and descriptions, making it easy to customize and interact with your bot.
 
-#### Usage Examples
+### Quick Examples
 
-**Getting Webhook Information:**
+#### Webhook Information
 
-To retrieve the current webhook status and information:
+Retrieve current webhook details:
 
 ```javascript
-bot.on('message', (ctx) => {
+bot.on("message", (ctx) => {
   const webHookInfo = ctx.getWebhookInfo();
-  // Process webhook info here
   console.log(webHookInfo);
 });
 ```
 
-**Setting Bot Commands:**
+#### Setting Commands
 
-To define a list of commands that the bot supports:
+Define bot commands to guide users:
 
 ```javascript
-bot.on('start', (ctx) => {
+bot.on("start", (ctx) => {
   ctx.setMyCommands([
-    { command: 'start', description: 'Start the bot' },
-    { command: 'help', description: 'Get help' }
+    { command: "start", description: "Start the bot" },
+    { command: "help", description: "Get help" },
   ]);
-  ctx.reply('Commands set successfully.');
+  ctx.reply("Commands set successfully.");
 });
 ```
 
-**Getting Bot Commands:**
+#### Retrieving Commands
 
-To retrieve the list of commands set for the bot:
+Access the list of set commands:
 
 ```javascript
-bot.on('help', (ctx) => {
+bot.on("help", (ctx) => {
   const commands = ctx.getMyCommands();
-  // Process and list commands here
   console.log(commands);
 });
 ```
 
-**Updating Bot's Name:**
+#### Updating Bot’s Name
 
-To update the bot's name:
+Set a new name for your bot:
 
 ```javascript
-bot.on('message', (ctx) => {
-  ctx.setMyName({ name: 'NewBotName' });
-  ctx.reply('Bot name updated.');
+bot.on("message", (ctx) => {
+  ctx.setMyName({ name: "NewBotName" });
+  ctx.reply("Bot name updated.");
 });
 ```
 
-**Retrieving Bot's Current Name:**
+#### Checking Bot’s Current Name
 
-To get the bot's current name:
+Retrieve your bot’s current name:
 
 ```javascript
-bot.on('message', (ctx) => {
+bot.on("message", (ctx) => {
   const name = ctx.getMyName();
   ctx.reply(`My current name is: ${name}`);
 });
 ```
 
-**Setting and Getting Bot's Description:**
+#### Setting and Getting the Bot’s Description
 
-To set and then get the bot's description:
+Update and retrieve your bot’s description:
 
 ```javascript
-// Setting the bot's description
-bot.on('message', (ctx) => {
-  ctx.setMyDescription({ description: 'This is a sample bot.' });
-  ctx.reply('Bot description updated.');
+// Set description
+bot.on("message", (ctx) => {
+  ctx.setMyDescription({ description: "This is a sample bot." });
+  ctx.reply("Bot description updated.");
 });
 
-// Getting the bot's description
-bot.on('message', (ctx) => {
+// Get description
+bot.on("message", (ctx) => {
   const description = ctx.getMyDescription();
   ctx.reply(`My description is: ${description}`);
 });
 ```
 
-#### Methods Overview
+### Overview of Key Methods
 
-The `BotInfoManager` class provides the following operations to manage bot information:
+- **`getWebhookInfo`**: Get current webhook details.
+- **`setMyCommands` / `getMyCommands`**: Manage commands available to users.
+- **`setMyName` / `getMyName`**: Change and retrieve the bot’s name.
+- **`setMyDescription` / `getMyDescription`**: Update and get the bot’s description.
+- **`setMyShortDescription` / `getMyShortDescription`**: Manage a short description.
+- **`setMyDefaultAdministratorRights` / `getMyDefaultAdministratorRights`**: Set and view admin rights.
+- **`getMe`**: Get basic bot information.
+- **`logOut` / `close`**: Log out or close the bot.
 
-- `getWebhookInfo`
-- `deleteMyCommands`
-- `setMyCommands`
-- `getMyCommands`
-- `setMyName`
-- `getMyName`
-- `setMyDescription`
-- `getMyDescription`
-- `setMyShortDescription`
-- `getMyShortDescription`
-- `setMyDefaultAdministratorRights`
-- `getMyDefaultAdministratorRights`
-- `getMe`
-- `logOut`
-- `close`
-
-Each method in the `BotInfoManager` enables specific interactions with the Telegram Bot API for managing various aspects of the bot's configuration and metadata, enhancing the bot's functionality and user experience.
+These methods provide simple ways to adjust bot settings and manage how users interact with your bot.
