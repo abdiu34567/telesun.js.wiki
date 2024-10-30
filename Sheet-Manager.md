@@ -5,7 +5,7 @@ The `SheetManager` class is designed to facilitate interaction with Google Sheet
 Before utilizing the `SheetManager`, establish a connection with your Telegram bot and specify the Google Sheet ID as shown:
 
 ```javascript
-const telesun = new Telesun.config({
+const telesun = new Telesun({
       telegram: '7172550832:AA*********Vw',
       spreadSheetId: "1CWOWH********kvhw",
     });
