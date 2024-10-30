@@ -9,7 +9,7 @@ Handlers in Telesun are designed to intercept and process different types of upd
 Handlers are registered using the Telesun instance. Here's a general structure for registering a handler:
 
 ```javascript
-const telesun = new Telesun.config({
+const telesun = new Telesun({
       telegram: '7172550832:AAEm*****Ir1s1P-GsLAVw',
     });
 
