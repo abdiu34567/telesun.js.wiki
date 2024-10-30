@@ -1,5 +1,3 @@
-## Update Manager
-
 The Update Manager in Telesun lets your bot respond to various types of user interactions, from basic messages to complex queries and payments. It helps handle every kind of interaction your bot might receive, making it easy to respond with the right actions.
 
 ### Basic Usage Example
