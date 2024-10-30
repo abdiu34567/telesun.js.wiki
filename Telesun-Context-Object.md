@@ -1,5 +1,3 @@
-## Telesun Context Object
-
 The Context Object (`ctx`) is at the core of Telesun’s framework, allowing you to manage interactions with users, handle messages, and perform operations across Google Sheets, session management, and the Telegram API. Here’s a simplified guide to help you get started.
 
 ### Quick Start Example
