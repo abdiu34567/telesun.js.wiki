@@ -9,7 +9,7 @@
   - [Update Manager](https://github.com/abdiu34567/telesun.js/wiki/Update-Manager)
   - [Callback Query Manager](https://github.com/abdiu34567/telesun.js/wiki/Callback-Query-Manager)
   - [Inline Query Manager](https://github.com/abdiu34567/telesun.js/wiki/Inline-Query-Manager)
-  - [BotInfoManager](https://github.com/abdiu34567/telesun.js/wiki/BotInfoManager)
+  - [Bot Info Manager](https://github.com/abdiu34567/telesun.js/wiki/BotInfoManager)
   - [Sticker Manager](https://github.com/abdiu34567/telesun.js/wiki/Sticker-Manager)
   - [Forum Manager](https://github.com/abdiu34567/telesun.js/wiki/Forum-Manager)
   - [File Manager](https://github.com/abdiu34567/telesun.js/wiki/File-Manager)
