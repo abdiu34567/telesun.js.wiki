@@ -5,7 +5,7 @@ The `TemporaryCacheManager` provides a simple way to store and retrieve short-li
 #### Example Setup with Telesun and `tCache` Access
 
 ```javascript
-const telesun = new Telesun.config({
+const telesun = new Telesun({
   telegram: "YOUR_TELEGRAM_TOKEN",
   tmemory: CacheService.getScriptCache(),
 });
