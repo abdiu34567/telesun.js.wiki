@@ -1,48 +1,49 @@
-The `next` middleware in Telesun is a powerful feature designed to control the flow of middleware execution within your bot application. It allows for precise management of how registered handlers are executed, their order, and the permissions required for each to run. By utilizing `next()`, developers can create a chain of middleware, where each middleware has the option to pass control to the next one in the sequence.
+## `next` Middleware in Telesun
 
-This mechanism enables the construction of complex logic flows and ensures that middleware can be modular and reusable, with each performing its dedicated task before optionally handing over to the next piece of middleware.
+The `next` middleware in Telesun helps you control the order and flow of middleware (handlers) in your bot. This means each function can decide if it should allow the next function in the chain to execute, or stop there. This is useful for creating organized and layered bot logic.
 
-### How to Use `next` Middleware
+### Example Usage of `next`
 
-To utilize the `next` middleware functionality in Telesun, follow these steps:
+1. **Initialize Your Bot**  
+   Start by setting up Telesun with your bot token:
 
-1. **Initialize your bot** with Telesun by connecting it to your bot token:
+   ```javascript
+   const telesun = new Telesun({
+     telegram: "7172550832:AAEmrWIvLICZn-pAiIdNXbIr1s1P-GsLAVw",
+   });
+   ```
 
-```javascript
-const telesun = new Telesun.config({
-      telegram: '7172550832:AAEmrWIvLICZn-pAiIdNXbIr1s1P-GsLAVw',
-    });
-```
+2. **Chain Middleware with `next()`**  
+   Use `next()` to control when each handler is executed:
 
-2. **Chain middleware** using the `next` function to control the flow of execution:
+   ```javascript
+   // First middleware handles text messages, then calls `next()`
+   telesun.text((ctx, next) => {
+     ctx.reply("Text message received.");
+     next(); // Passes control to the next middleware
+   });
 
-```javascript
-// Calls the next middleware in the chain
-telesun.text((ctx, next) => {
-  // Perform some actions
-  next(); // Pass control to the next middleware
-});
+   // Second middleware reacts to any message, after `next()` is called above
+   telesun.on("message", (ctx) => {
+     ctx.reply("This is a general message handler.");
+   });
 
-// This middleware will be executed after bot.text(), provided the next() was called
-telesun.on('message', (ctx) => {
-  // This function will execute and its actions performed
-});
+   // A middleware without `next()` stops the flow
+   telesun.use((ctx) => {
+     ctx.reply("This middleware stops here.");
+     // No `next()` call, so nothing after this will run
+   });
+   ```
 
-// This middleware is never executed because the previous middleware does not call next()
-telesun.use((ctx) => {
-  // Actions here are not reached
-});
-```
+### How It Works
 
-In the example above:
-- The first middleware function handles text messages and then calls `next()` to pass control.
-- The second middleware reacts to any message, performing its logic since it follows a call to `next()`.
-- The third middleware is not executed because the middleware before it does not pass control forward with `next()`.
+- **`next()` in a Middleware**: Calling `next()` in a function passes control to the next handler in line. If `next()` isn’t called, the chain stops there.
+- **Order of Execution**: Handlers run in the order they’re added. If a middleware doesn’t call `next()`, anything registered after it won’t run.
 
-### Important Considerations
+### Key Points to Remember
 
-- The `next` function allows for flexible and dynamic control over the execution of middleware, enabling a "non-stop" execution flow if desired.
-- Middleware are executed in the order they are registered unless the flow is explicitly altered with `next()`.
-- Omitting a call to `next()` in a middleware will stop the chain of execution, making it a powerful tool for conditional middleware execution and access control.
+- **Flexible Control**: Use `next()` to choose which parts of your code should run after each middleware.
+- **Organized Flow**: Control your bot’s flow by ordering functions and conditionally stopping or continuing with `next()`.
+- **Conditional Execution**: If a condition isn’t met, omit `next()` to stop the chain—useful for access control or specific conditions.
 
-By understanding and utilizing the `next` middleware, you can create more structured, maintainable, and efficient Telegram bots using Telesun.
+With `next()`, you can create well-structured and flexible bot logic, making each middleware responsible for a specific part of the interaction. This keeps your bot code clean and maintainable.
