@@ -1,95 +1,89 @@
-The `SheetManager` class is designed to facilitate interaction with Google Sheets, allowing a Telegram bot to perform various operations such as reading, writing, and manipulating data within a specified Google Sheet. This class leverages the Google Apps Script environment, ensuring seamless integration with Google's suite of services.
+The `SheetManager` class makes it easy for your Telegram bot to interact with Google Sheets, performing operations like reading, writing, and organizing data within a Google Sheet. This class works in the Google Apps Script environment, so your bot can directly use Google Sheets without extra configuration.
 
-#### Usage Examples
+**Note**: You don't need to provide a `spreadSheetId` if the sheet is embedded within the same Google Apps Script project as your bot.
 
-Before utilizing the `SheetManager`, establish a connection with your Telegram bot and specify the Google Sheet ID as shown:
+### Quick Start
+
+To get started, connect your bot to Telesun and specify the Google Sheet ID (if it's external):
 
 ```javascript
 const telesun = new Telesun({
-      telegram: '7172550832:AA*********Vw',
-      spreadSheetId: "1CWOWH********kvhw",
-    });
+  telegram: 'YOUR_BOT_TOKEN',
+  spreadSheetId: 'YOUR_SHEET_ID',
+});
 
 telesun.on("message", (ctx) => {
-   ctx.sheet("Sheet1").appendRow(["Data1", "Data2", "Data3"]);
+  ctx.sheet("Sheet1").appendRow(["Data1", "Data2", "Data3"]);
 });
 ```
 
-**Important**: Replace `"YOUR_BOT_TOKEN"` and `"YOUR_SHEET_ID"` with your actual bot token and Google Sheet ID, respectively. Ensure that `"Sheet1"` is replaced with the actual name of your sheet, which cannot be `"____SHEET____"` as it's a placeholder for demonstration purposes.
+Replace `YOUR_BOT_TOKEN` and `YOUR_SHEET_ID` with your actual bot token and sheet ID. Also, make sure to replace `"Sheet1"` with the name of your Google Sheet.
 
-### Sheet Operations
+### Main Operations
 
-#### Appending Rows
-- **`appendRow(arrayOfValues)`**: Adds a new row at the bottom of the sheet with the specified array of values.
+Here’s a breakdown of key operations you can perform on your sheet:
 
-#### Clearing Data
+#### Adding and Managing Data
+- **`appendRow(dataArray)`**: Adds a new row at the bottom of the sheet.
 - **`clear()`**: Clears all data from the sheet.
-- **`clearByRange(row, col, numCol, numRow)`**: Clears a specific range within the sheet, specified by its starting row and column, along with the number of columns and rows to clear.
-- **`clearValue(row, col)`**: Clears the content of a specific cell.
+- **`clearByRange(row, col, numCol, numRow)`**: Clears data in a specific range.
+- **`clearValue(row, col)`**: Clears a single cell.
 
-#### Finding Data
-- **`findOne(query)`**: Uses a text finder to locate the next cell that matches the specified query.
-- **`findAll(query)`**: Finds all cells that match the query and returns them.
+#### Searching Data
+- **`findOne(query)`**: Finds the first cell that matches the query.
+- **`findAll(query)`**: Finds all cells that match the query.
 
-#### Deleting Content
-- **`deleteColumn(colNum)`**: Deletes the column at the specified column number.
-- **`deleteColumns(colIndex, howMany)`**: Deletes a specified number of columns starting from the given column index.
-- **`deleteRow(rowNum)`**: Deletes the row at the specified row number.
-- **`deleteRows(rowIndex, howMany)`**: Deletes a specified number of rows starting from the given row index.
+#### Deleting Rows and Columns
+- **`deleteRow(rowNum)`** / **`deleteRows(rowIndex, howMany)`**: Deletes rows.
+- **`deleteColumn(colNum)`** / **`deleteColumns(colIndex, howMany)`**: Deletes columns.
 
-#### Sheet Data and Structure
-- **`getSheetData()`**: Returns all the data in the sheet as a 2D array.
-- **`getLastColumn()`**: Returns the number of the last column that has content.
-- **`getLastRow()`**: Returns the number of the last row that has content.
+#### Getting Data
+- **`getSheetData()`**: Returns all data as a 2D array.
+- **`getLastColumn()`**: Gets the last column with data.
+- **`getLastRow()`**: Gets the last row with data.
 
-#### Inserting Columns and Rows
-- **`insertColumnAfter(indexCol)`**: Inserts a new column directly after the specified column index.
-- **`insertColumnBefore(indexCol)`**: Inserts a new column directly before the specified column index.
-- **`insertColumns(indexCol, howMany)`**: Inserts a specified number of columns starting from the given column index.
-- **`insertRowAfter(afterPosition)`**: Inserts a new row directly after the specified row position.
-- **`insertRowBefore(beforePosition)`**: Inserts a new row directly before the specified row position.
-- **`insertRows(rowIndex, numRows)`**: Inserts a specified number of rows starting from the given row index.
+#### Inserting Rows and Columns
+- **`insertRowAfter(rowNum)`** / **`insertRowBefore(rowNum)`**: Adds rows at specific positions.
+- **`insertColumnAfter(colNum)`** / **`insertColumnBefore(colNum)`**: Adds columns at specific positions.
 
 #### Moving Content
-- **`moveColumns(range, destinationIndex)`**: Moves a column range to the specified destination index.
-- **`moveRows(range, destinationIndex)`**: Moves a row range to the specified destination index.
+- **`moveColumns(range, destinationIndex)`**: Moves a column range.
+- **`moveRows(range, destinationIndex)`**: Moves a row range.
 
-#### Miscellaneous Operations
-- **`setName(name)`**: Sets or changes the name of the sheet.
-- **`sortByColumn(columnPosition, ascending)`**: Sorts the sheet based on the specified column. The sorting can be ascending (`true`) or descending (`false`).
-- **`saveOne(value, row, col)`**: Saves a single value to the specified cell.
-- **`saveMany(arrayOfRows, row, col)`**: Saves multiple values starting from the specified cell, useful for updating multiple cells at once.
-- **`getValue(row, col)`**: Retrieves the value of a specific cell.
-- **`getValues(row, col, numRow, numCol)`**: Retrieves a range of values from the specified starting cell, defined by the number of rows and columns to include.
+#### Sorting and Naming
+- **`sortByColumn(columnPosition, ascending)`**: Sorts the sheet by a column.
+- **`setName(name)`**: Renames the sheet.
 
-### Example Usage
+### Example: User Registration
 
-For a practical example, consider appending a row with user input from a Telegram message:
+To capture user input in a Google Sheet, you could use the following code:
 
 ```javascript
 telesun.on("message", (ctx) => {
-   const messageText = ctx.update.message.text; // Get the text from the incoming message.
-   ctx.sheet("YourSheetName").appendRow([messageText]);
+  const userMessage = ctx.update.message.text;
+  ctx.sheet("UserResponses").appendRow([userMessage]);
 });
 ```
 
-#### Advanced Usage
+### Advanced Operations
 
-Performing complex operations such as sorting, finding, or manipulating data can significantly enhance your bot's interaction with Google Sheets. For example, sorting data by a specific column:
+For more specific tasks, like sorting or finding data, here’s what you can do:
+
+**Sorting Data:**
 
 ```javascript
-ctx.sheet("Sheet1").sortByColumn(1, true);
+ctx.sheet("Sheet1").sortByColumn(1, true); // Sorts by the first column in ascending order.
 ```
 
-Or finding and processing data within the sheet:
+**Finding Data:**
 
 ```javascript
-let foundCells = ctx.sheet("Sheet1").findAll("SearchQuery");
-foundCells.forEach(cell => {
-   // Process each found cell
+const results = ctx.sheet("Sheet1").findAll("search term");
+results.forEach(cell => {
+  // Process each matched cell here
 });
 ```
 
-#### Conclusion
+### In Summary
 
-The `SheetManager` class offers a robust and intuitive way to manage Google Sheets within a Telegram bot environment, especially tailored for Google Apps Script. Through its comprehensive set of operations, bots can seamlessly read, write, and manipulate sheet data, enhancing the bot's capabilities and interaction with users.
+The `SheetManager` class simplifies Google Sheet integration in your Telegram bot. By using this, your bot can effortlessly handle data from Sheets, allowing you to focus on creating interactive experiences for your users.
